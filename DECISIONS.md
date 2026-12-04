@@ -16,6 +16,31 @@ responses are in `test/fixtures/`.
 | `market_chart` `interval=daily` | 31 days | 31 midnight points plus one intraday point | The trailing intraday point is dropped |
 | `COINGECKO_API_KEY` | `.env` uses `CG_API_KEY` | The supplied `.env` used `COINGECKO_API_KEY` | Both names are accepted; `CG_API_KEY` wins |
 
+## Universe and data cleaning
+
+The raw `solana-ecosystem` category is headed by USDT ($172B) and USDC ($68B) and includes
+multichain tokens at their global market caps. Used as is, stablecoin volume would swamp the
+benchmark turnover and bridged majors would dominate several segments. So:
+
+- **Universe** = `solana-ecosystem` pages (8 × 250) plus members of configured segment categories that have a Solana mint.
+- **Excluded categories** (set in `config/segments.json`): `stablecoins`, `wrapped-tokens`.
+- **Mostly-off-Solana tokens** are excluded: market cap of at least $5M and a Solana-side supply value (`fdv_usd` on-chain) under 5% of it. In the live data this separates LINK, AAVE, SUSHI and PAXG (about 0-1%) from native Solana tokens (about 90% or more).
+- First live run: 2,872 tokens kept; 69 off-Solana, 61 stablecoin and 20 wrapped tokens excluded.
+
+## Scoring model
+
+| Topic | Choice |
+|---|---|
+| One token's 30-day gain | Capped at +200% inside the market-cap-weighted average. One $0.1M token reporting +2,872,366% turned Pump.fun's weighted change into +216% while 83% of its tokens were down more than 20% |
+| History coverage | Share of the segment's market cap covered by tokens with 30 days of history |
+| Dormant share | Among tokens with on-chain data: no trade in the top pool in 24h, or under $1k of on-chain 24h volume |
+| Benchmark | The whole universe, with the two relative components dropped and weights renormalised. Its volume trend uses every token with history |
+| Ecosystem score | The benchmark's health score |
+| Liquidity change | Compares only tokens present in both snapshots, so membership changes do not look like liquidity leaving |
+| "About 7 days ago" | The snapshot nearest to 7 days old, accepted only between 3.5 and 10.5 days old |
+| Flag confidence | The segment's confidence, lowered to Low when the component rests on fewer than 5 samples |
+| Trend | Improving at +5 or more, Worsening at -5 or less, otherwise Stable |
+
 ## Setup
 
 - **`CG_PLAN` defaults to `pro`.** Set `CG_PLAN=demo` for a Demo key.

@@ -1,12 +1,12 @@
 // The segment sheet, deep linked at /segment/:key. It repaints in place, keeping the tab, scroll and focus.
 import {
   h, usd, count, pct, signed, formatValue, dateTime, day, isNum, STATUS, statusIcon, statusPill, statusFor, confidenceChip,
-  trendChip, verdictBadge, scoreRing, card, stat, stateCard, skeleton, skeletonRows, dropdown, extLink, setBusy, toast,
+  trendChip, verdictBadge, scoreRing, card, stat, stateCard, skeleton, skeletonRows, dropdown, extLink, toast,
 } from './ui.js';
 import { state, link, navigate, segmentKey, segmentDetail, flagName } from './core.js';
-import { openLayer, openDialog } from './overlay.js';
+import { openLayer } from './overlay.js';
 import { spider, historyChart, concentrationBar, stressBar } from './charts.js';
-import { attestationBadge, saveWatch, unwatch } from './actions.js';
+import { attestationBadge, noteDialog, confirmUnwatch } from './actions.js';
 import { provenance } from './shell.js';
 
 /** Components at or above this stress become flags. Mirrors the server's threshold. */
@@ -25,37 +25,6 @@ const close = () => navigate('/');
 const closeButton = () => h('button', { type: 'button', class: 'icon-btn close', id: 'sheet-close', 'aria-label': 'Close segment', title: 'Close (Esc)', onclick: close }, '✕');
 
 /* ---------- header ---------- */
-
-function noteDialog(segment, watch) {
-  const input = h('textarea', { id: 'watch-note', rows: 4, maxlength: 500, placeholder: 'What are you checking, and why? (optional)', 'aria-label': 'Investigation note' });
-  input.value = watch?.note ?? '';
-  const problem = h('p', { class: 'form-error', role: 'alert' });
-  const save = async () => {
-    setBusy(submit, true, 'Saving');
-    problem.textContent = '';
-    try {
-      await saveWatch(segment.key, input.value);
-      dialog.close();
-      toast(watch ? 'Note saved.' : `${segment.name} marked as investigating.`, 'ok');
-    } catch (err) {
-      setBusy(submit, false, 'Save');
-      problem.textContent = `Not saved. ${err.message}`;
-    }
-  };
-  const submit = h('button', { type: 'button', class: 'primary', id: 'watch-save', onclick: save }, h('span', { class: 'btn-label' }, 'Save'));
-  input.addEventListener('keydown', (e) => (e.metaKey || e.ctrlKey) && e.key === 'Enter' && save());
-  const dialog = openDialog(watch ? `Note on ${segment.name}` : `Mark ${segment.name} as investigating`, {
-    cls: 'note',
-    foot: provenance(state.data.app),
-    body: [
-      !watch && h('p', { class: 'muted' }, `Today’s score of ${segment.score} becomes the baseline, so later snapshots show whether the segment recovers.`),
-      input,
-      problem,
-      h('div', { class: 'row end' }, h('button', { type: 'button', class: 'ghost', onclick: () => dialog.close() }, 'Cancel'), submit),
-    ],
-  });
-  input.focus();
-}
 
 function sheetActions({ segment, watch }) {
   const { app } = state.data;
@@ -158,7 +127,7 @@ function watchCard({ segment, watch }) {
       'div',
       { class: 'card-head' },
       h('div', { class: 'row' }, h('h2', null, 'Under investigation'), verdictBadge(watch.verdict)),
-      h('div', { class: 'row' }, !state.data.app.readOnly && h('button', { type: 'button', class: 'small danger', onclick: () => unwatch(segment.key) }, 'Stop watching'), link('/watch', { class: 'button small' }, 'Open watchlist →')),
+      h('div', { class: 'row' }, !state.data.app.readOnly && h('button', { type: 'button', class: 'small danger', id: 'unwatch-button', onclick: () => confirmUnwatch(watch) }, 'Stop watching'), link('/watch', { class: 'button small' }, 'Open watchlist →')),
     ),
     h(
       'p',

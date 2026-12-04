@@ -1,5 +1,5 @@
 // Things the user does: refresh, attest, verify and manage the watchlist.
-import { h, s, api, dateTime, shortHash, toast, setBusy, copyButton, copyText, extLink, skeleton } from './ui.js';
+import { h, s, api, dateTime, day, shortHash, toast, setBusy, copyButton, copyText, extLink, skeleton } from './ui.js';
 import { state, hooks, forgetDetails } from './core.js';
 import { openDialog } from './overlay.js';
 import { provenance, progressBar, refreshButton } from './shell.js';
@@ -227,4 +227,52 @@ export async function unwatch(key) {
   }
   forgetDetails();
   await hooks.load();
+}
+
+export function noteDialog(segment, watch) {
+  const input = h('textarea', { id: 'watch-note', rows: 4, maxlength: 500, placeholder: 'What are you checking, and why? (optional)', 'aria-label': 'Investigation note' });
+  input.value = watch?.note ?? '';
+  const problem = h('p', { class: 'form-error', role: 'alert' });
+  const save = async () => {
+    setBusy(submit, true, 'Saving');
+    problem.textContent = '';
+    try {
+      await saveWatch(segment.key, input.value);
+      dialog.close();
+      toast(watch ? 'Note saved.' : `${segment.name} marked as investigating.`, 'ok');
+    } catch (err) {
+      setBusy(submit, false, 'Save');
+      problem.textContent = `Not saved. ${err.message}`;
+    }
+  };
+  const submit = h('button', { type: 'button', class: 'primary', id: 'watch-save', onclick: save }, h('span', { class: 'btn-label' }, 'Save'));
+  input.addEventListener('keydown', (e) => (e.metaKey || e.ctrlKey) && e.key === 'Enter' && save());
+  const dialog = openDialog(watch ? `Note on ${segment.name}` : `Mark ${segment.name} as investigating`, {
+    cls: 'note',
+    foot: provenance(state.data.app),
+    body: [
+      !watch && h('p', { class: 'muted' }, `Today’s score of ${segment.score} becomes the baseline, so later snapshots show whether the segment recovers.`),
+      input,
+      problem,
+      h('div', { class: 'row end' }, h('button', { type: 'button', class: 'ghost', onclick: () => dialog.close() }, 'Cancel'), submit),
+    ],
+  });
+  input.focus();
+}
+
+/** Stopping throws the baseline away, so it asks first. */
+export function confirmUnwatch(watch) {
+  const dialog = openDialog(`Stop watching ${watch.name}?`, {
+    cls: 'note',
+    body: [
+      h('p', { class: 'muted' }, `The baseline of ${watch.baselineScore} from ${day(watch.flaggedAt)} and your note are discarded.`),
+      h(
+        'div',
+        { class: 'row end' },
+        h('button', { type: 'button', class: 'ghost', onclick: () => dialog.close() }, 'Keep watching'),
+        h('button', { type: 'button', class: 'danger', id: 'unwatch-confirm', onclick: () => (dialog.close(), unwatch(watch.key)) }, 'Stop watching'),
+      ),
+    ],
+    foot: provenance(state.data.app),
+  });
 }

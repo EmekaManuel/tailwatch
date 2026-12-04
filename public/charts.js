@@ -69,12 +69,11 @@ export function sparkline(series, { width = 132, height = 36, label = 'Score his
 }
 
 /** Score since a segment was flagged, against the baseline taken at that moment. */
-export function watchChart(series, baseline) {
+export function watchChart(series, baseline, width = 380) {
   const data = series.filter((p) => isNum(p.score));
   if (data.length < 2 || !isNum(baseline)) return h('p', { class: 'muted small watch-chart-empty' }, 'The line since flagging appears after the next snapshot.');
-  const width = 380;
-  const height = 100;
-  const pad = { l: 5, r: 78, t: 12, b: 17 };
+  const height = width > 560 ? 148 : 112;
+  const pad = { l: 6, r: 88, t: 14, b: 20 };
   const scores = [...data.map((p) => p.score), baseline];
   const lo = Math.max(0, Math.min(...scores) - 8);
   const hi = Math.min(100, Math.max(...scores) + 8);
@@ -93,7 +92,7 @@ export function watchChart(series, baseline) {
     { viewBox: `0 0 ${width} ${height}`, class: 'watch-chart', role: 'img', 'aria-label': `Score since flagged: baseline ${baseline}, now ${last.score}` },
     s('line', { x1: pad.l, x2: width - pad.r, y1: baseY, y2: baseY, class: 'baseline-ref' }),
     s('text', { x: width - pad.r + 8, y: baseY + (crowded ? (endY > baseY ? -4 : 12) : 4), class: 'tick' }, `baseline ${baseline}`),
-    s('polyline', { points: points(line), class: 'series-line' }),
+    s('polyline', { points: points(line), class: 'series-line', pathLength: 1 }),
     s('circle', { cx: line.at(-1)[0], cy: endY, r: 4.5, class: 'series-dot ringed' }),
     s('text', { x: width - pad.r + 8, y: endY + (crowded ? (endY > baseY ? 12 : -4) : 4), class: 'tick strong' }, `now ${last.score}`),
     s('text', { x: pad.l, y: height - 3, class: 'tick' }, `flagged ${day(data[0].createdAt)}`),

@@ -126,7 +126,7 @@ export const confidenceMeter = (level, { label = level, title = null } = {}) =>
     { class: 'confidence', title: title ?? `${level} confidence. It reflects token count and data coverage.` },
     h('span', { class: 'dots', 'aria-hidden': 'true' }, [1, 2, 3].map((n) => h('i', { class: n <= DOTS[level] ? 'on' : null }))),
     h('span', null, label),
-    h('span', { class: 'sr-only' }, ' confidence'),
+    !label.includes('confidence') && h('span', { class: 'sr-only' }, ' confidence'),
   );
 export const confidenceChip = (level) => confidenceMeter(level, { label: `${level} confidence` });
 
@@ -151,13 +151,13 @@ export const verdictBadge = (verdict, { big = false } = {}) =>
 
 export const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-export function countUp(node, to, duration = 600) {
+export function countUp(node, to, duration = 600, from = 0) {
   if (!isNum(to) || reducedMotion()) return;
   const start = performance.now();
-  node.textContent = '0';
+  node.textContent = String(from);
   const frame = (now) => {
     const t = Math.min(1, (now - start) / duration);
-    node.textContent = String(Math.round(to * (1 - (1 - t) ** 3)));
+    node.textContent = String(Math.round(from + (to - from) * (1 - (1 - t) ** 3)));
     if (t < 1) requestAnimationFrame(frame);
   };
   requestAnimationFrame(frame);

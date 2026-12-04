@@ -1,0 +1,328 @@
+[
+ {
+  "id": "stablecoins",
+  "name": "Stablecoins",
+  "market_cap": 277204039775.61804,
+  "market_cap_change_24h": -0.20065734156004536,
+  "top_3_coins_id": [
+   "tether",
+   "usd-coin",
+   "usds"
+  ],
+  "top_3_coins": [
+   "https://coin-images.coingecko.com/coins/images/325/small/Tether.png",
+   "https://coin-images.coingecko.com/coins/images/6319/small/USDC.png",
+   "https://coin-images.coingecko.com/coins/images/39926/small/usds.webp"
+  ],
+  "volume_24h": 138618288434.70728,
+  "updated_at": "2026-12-04T16:54:40.000Z",
+  "content": ""
+ },
+ {
+  "id": "real-world-assets-rwa",
+  "name": "Real World Assets (RWA)",
+  "market_cap": 68797455501.47545,
+  "market_cap_change_24h": -1.8003377583054214,
+  "top_3_coins_id": [
+   "figure-heloc",
+   "chainlink",
+   "stellar"
+  ],
+  "top_3_coins": [
+   "https://coin-images.coingecko.com/coins/images/68480/small/figure.png",
+   "https://coin-images.coingecko.com/coins/images/877/small/Chainlink_Logo_500.png",
+   "https://coin-images.coingecko.com/coins/images/100/small/fmpFRHHQ_400x400.jpg"
+  ],
+  "volume_24h": 3504409862.2901497,
+  "updated_at": "2026-12-04T16:54:40.000Z",
+  "content": ""
+ },
+ {
+  "id": "decentralized-finance-defi",
+  "name": "Decentralized Finance (DeFi)",
+  "market_cap": 52195407048.02218,
+  "market_cap_change_24h": -3.291432175969897,
+  "top_3_coins_id": [
+   "staked-ether",
+   "hyperliquid",
+   "wrapped-steth"
+  ],
+  "top_3_coins": [
+   "https://coin-images.coingecko.com/coins/images/13442/small/steth_logo.png",
+   "https://coin-images.coingecko.com/coins/images/50882/small/hyperliquid.jpg",
+   "https://coin-images.coingecko.com/coins/images/18834/small/wstETH.png"
+  ],
+  "volume_24h": 6003553906.705143,
+  "updated_at": "2026-12-04T16:54:40.000Z",
+  "content": ""
+ },
+ {
+  "id": "decentralized-exchange",
+  "name": "Decentralized Exchange (DEX)",
+  "market_cap": 24162639387.41222,
+  "market_cap_change_24h": -4.788638522214394,
+  "top_3_coins_id": [
+   "hyperliquid",
+   "uniswap",
+   "aster-2"
+  ],
+  "top_3_coins": [
+   "https://coin-images.coingecko.com/coins/images/50882/small/hyperliquid.jpg",
+   "https://coin-images.coingecko.com/coins/images/12504/small/uniswap-logo.png",
+   "https://coin-images.coingecko.com/coins/images/69040/small/_ASTER.png"
+  ],
+  "volume_24h": 3325461745.4740105,
+  "updated_at": "2026-12-04T16:54:40.000Z",
+  "content": ""
+ },
+ {
+  "id": "meme-token",
+  "name": "Meme",
+  "market_cap": 18710174647.51097,
+  "market_cap_change_24h": -2.4125126088434588,
+  "top_3_coins_id": [
+   "dogecoin",
+   "shiba-inu",
+   "memecore"
+  ],
+  "top_3_coins": [
+   "https://coin-images.coingecko.com/coins/images/5/small/dogecoin.png",
+   "https://coin-images.coingecko.com/coins/images/11939/small/shiba.png",
+   "https://coin-images.coingecko.com/coins/images/53247/small/square-bg-transparent.png"
+  ],
+  "volume_24h": 2123046151.7972388,
+  "updated_at": "2026-12-04T16:54:40.000Z",
+  "content": ""
+ },
+ {
+  "id": "infrastructure",
+  "name": "Infrastructure",
+  "market_cap": 18053278450.862034,
+  "market_cap_change_24h": -4.449411361235002,
+  "top_3_coins_id": [
+   "chainlink",
+   "litecoin",
+   "quant-network"
+  ],
+  "top_3_coins": [
+   "https://coin-images.coingecko.com/coins/images/877/small/Chainlink_Logo_500.png",
+   "https://coin-images.coingecko.com/coins/images/2/small/litecoin.png",
+   "https://coin-images.coingecko.com/coins/images/3370/small/5ZOu7brX_400x400.jpg"
+  ],
+  "volume_24h": 1934223742.086906,
+  "updated_at": "2026-12-04T16:54:40.000Z",
+  "content": ""
+ },
+ {
+  "id": "artificial-intelligence",
+  "name": "Artificial Intelligence (AI)",
+  "market_cap": 15981398479.629652,
+  "market_cap_change_24h": -4.560192140291202,
+  "top_3_coins_id": [
+   "near",
+   "bittensor",
+   "staked-tao-root"
+  ],
+  "top_3_coins": [
+   "https://coin-images.coingecko.com/coins/images/10365/small/near.jpg",
+   "https://coin-images.coingecko.com/coins/images/28452/small/ARUsPeNQ_400x400.jpeg",
+   "https://coin-images.coingecko.com/coins/images/66305/small/bittensor.jpg"
+  ],
+  "volume_24h": 2159916296.621612,
+  "updated_at": "2026-12-04T16:54:40.000Z",
+  "content": ""
+ },
+ {
+  "id": "depin",
+  "name": "DePIN",
+  "market_cap": 6747703619.69556,
+  "market_cap_change_24h": -4.655889005563471,
+  "top_3_coins_id": [
+   "bittensor",
+   "render-token",
+   "beldex"
+  ],
+  "top_3_coins": [
+   "https://coin-images.coingecko.com/coins/images/28452/small/ARUsPeNQ_400x400.jpeg",
+   "https://coin-images.coingecko.com/coins/images/11636/small/rndr.png",
+   "https://coin-images.coingecko.com/coins/images/5111/small/Beldex.png"
+  ],
+  "volume_24h": 492200943.28832465,
+  "updated_at": "2026-12-04T16:54:40.000Z",
+  "content": ""
+ },
+ {
+  "id": "lending-borrowing",
+  "name": "Lending/Borrowing Protocols",
+  "market_cap": 3564490725.355104,
+  "market_cap_change_24h": -3.6316548641721376,
+  "top_3_coins_id": [
+   "aave",
+   "morpho",
+   "olympus"
+  ],
+  "top_3_coins": [
+   "https://coin-images.coingecko.com/coins/images/12645/small/aave-token-round.png",
+   "https://coin-images.coingecko.com/coins/images/29837/small/Morpho-token-icon.png",
+   "https://coin-images.coingecko.com/coins/images/14483/small/token_OHM_(1).png"
+  ],
+  "volume_24h": 354559847.75104505,
+  "updated_at": "2026-12-04T16:54:40.000Z",
+  "content": ""
+ },
+ {
+  "id": "gaming",
+  "name": "Gaming (GameFi)",
+  "market_cap": 2541029922.384608,
+  "market_cap_change_24h": -4.452690819624164,
+  "top_3_coins_id": [
+   "beam-2",
+   "floki",
+   "gmt-token"
+  ],
+  "top_3_coins": [
+   "https://coin-images.coingecko.com/coins/images/32417/small/cgicon.png",
+   "https://coin-images.coingecko.com/coins/images/16746/small/PNG_image.png",
+   "https://coin-images.coingecko.com/coins/images/15662/small/GoMining_Logo.webp"
+  ],
+  "volume_24h": 376695648.24625295,
+  "updated_at": "2026-12-04T16:54:40.000Z",
+  "content": ""
+ },
+ {
+  "id": "ai-agents",
+  "name": "AI Agents",
+  "market_cap": 2508184134.537457,
+  "market_cap_change_24h": -3.5964461242511563,
+  "top_3_coins_id": [
+   "venice-token",
+   "fetch-ai",
+   "kite-2"
+  ],
+  "top_3_coins": [
+   "https://coin-images.coingecko.com/coins/images/54023/small/VVV_Token_Transparent.png",
+   "https://coin-images.coingecko.com/coins/images/5681/small/ASI.png",
+   "https://coin-images.coingecko.com/coins/images/70426/small/KITE-ICON.png"
+  ],
+  "volume_24h": 252035184.06655008,
+  "updated_at": "2026-12-04T16:54:40.000Z",
+  "content": ""
+ },
+ {
+  "id": "solana-meme-coins",
+  "name": "Solana Meme",
+  "market_cap": 1762643285.5356574,
+  "market_cap_change_24h": -5.46600791933312,
+  "top_3_coins_id": [
+   "pudgy-penguins",
+   "official-trump",
+   "bonk"
+  ],
+  "top_3_coins": [
+   "https://coin-images.coingecko.com/coins/images/52622/small/PUDGY_PENGUINS_PENGU_PFP.png",
+   "https://coin-images.coingecko.com/coins/images/53746/small/trump.png",
+   "https://coin-images.coingecko.com/coins/images/28600/small/bonk.jpg"
+  ],
+  "volume_24h": 491575820.3978174,
+  "updated_at": "2026-12-04T16:54:40.000Z",
+  "content": ""
+ },
+ {
+  "id": "pump-fun",
+  "name": "Pump.fun Ecosystem",
+  "market_cap": 709614696.1652294,
+  "market_cap_change_24h": -5.246907554701306,
+  "top_3_coins_id": [
+   "fartcoin",
+   "comedian",
+   "jelly-my-jelly"
+  ],
+  "top_3_coins": [
+   "https://coin-images.coingecko.com/coins/images/50891/small/fart.jpg",
+   "https://coin-images.coingecko.com/coins/images/51100/small/ban.jpg",
+   "https://coin-images.coingecko.com/coins/images/54087/small/jellyjelly-logo.webp"
+  ],
+  "volume_24h": 146227355.45365465,
+  "updated_at": "2026-12-04T16:54:40.000Z",
+  "content": ""
+ },
+ {
+  "id": "liquid-staking-governance-tokens",
+  "name": "Liquid Staking Governance Tokens",
+  "market_cap": 608539646.9950165,
+  "market_cap_change_24h": -6.7984926106809285,
+  "top_3_coins_id": [
+   "lido-dao",
+   "jito-governance-token",
+   "bedrock-token"
+  ],
+  "top_3_coins": [
+   "https://coin-images.coingecko.com/coins/images/13573/small/Lido_DAO.png",
+   "https://coin-images.coingecko.com/coins/images/33228/small/jto.png",
+   "https://coin-images.coingecko.com/coins/images/54908/small/BR_200px.png"
+  ],
+  "volume_24h": 84631001.97052044,
+  "updated_at": "2026-12-04T16:54:40.000Z",
+  "content": ""
+ },
+ {
+  "id": "liquid-staking-tokens",
+  "name": "Liquid Staking Tokens",
+  "market_cap": 37329697.26184908,
+  "market_cap_change_24h": 0.07413014999717893,
+  "top_3_coins_id": [
+   "staked-ether",
+   "wrapped-steth",
+   "wrapped-beacon-eth"
+  ],
+  "top_3_coins": [
+   "https://coin-images.coingecko.com/coins/images/13442/small/steth_logo.png",
+   "https://coin-images.coingecko.com/coins/images/18834/small/wstETH.png",
+   "https://coin-images.coingecko.com/coins/images/30061/small/wbeth-icon.png"
+  ],
+  "volume_24h": 364999084.5597892,
+  "updated_at": "2026-12-04T16:54:40.000Z",
+  "content": ""
+ },
+ {
+  "id": "wrapped-tokens",
+  "name": "Wrapped-Tokens",
+  "market_cap": 7488609.983443281,
+  "market_cap_change_24h": 2.1652490423457027,
+  "top_3_coins_id": [
+   "wrapped-steth",
+   "wrapped-beacon-eth",
+   "wrapped-bitcoin"
+  ],
+  "top_3_coins": [
+   "https://coin-images.coingecko.com/coins/images/18834/small/wstETH.png",
+   "https://coin-images.coingecko.com/coins/images/30061/small/wbeth-icon.png",
+   "https://coin-images.coingecko.com/coins/images/7598/small/WBTCLOGO.png"
+  ],
+  "volume_24h": 3712313629.933878,
+  "updated_at": "2026-12-04T16:54:40.000Z",
+  "content": ""
+ },
+ {
+  "id": "solana-ecosystem",
+  "name": "Solana Ecosystem",
+  "market_cap": null,
+  "market_cap_change_24h": null,
+  "top_3_coins_id": [],
+  "top_3_coins": [],
+  "volume_24h": null,
+  "updated_at": null,
+  "content": ""
+ },
+ {
+  "id": "0g-ecosystem",
+  "name": "0g Ecosystem",
+  "market_cap": null,
+  "market_cap_change_24h": null,
+  "top_3_coins_id": [],
+  "top_3_coins": [],
+  "volume_24h": null,
+  "updated_at": null,
+  "content": ""
+ }
+]

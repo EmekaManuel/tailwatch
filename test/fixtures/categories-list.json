@@ -1,0 +1,74 @@
+[
+ {
+  "category_id": "0g-ecosystem",
+  "name": "0g Ecosystem"
+ },
+ {
+  "category_id": "ai-agents",
+  "name": "AI Agents"
+ },
+ {
+  "category_id": "artificial-intelligence",
+  "name": "Artificial Intelligence (AI)"
+ },
+ {
+  "category_id": "decentralized-exchange",
+  "name": "Decentralized Exchange (DEX)"
+ },
+ {
+  "category_id": "decentralized-finance-defi",
+  "name": "Decentralized Finance (DeFi)"
+ },
+ {
+  "category_id": "depin",
+  "name": "DePIN"
+ },
+ {
+  "category_id": "gaming",
+  "name": "Gaming (GameFi)"
+ },
+ {
+  "category_id": "infrastructure",
+  "name": "Infrastructure"
+ },
+ {
+  "category_id": "lending-borrowing",
+  "name": "Lending/Borrowing Protocols"
+ },
+ {
+  "category_id": "liquid-staking-governance-tokens",
+  "name": "Liquid Staking Governance Tokens"
+ },
+ {
+  "category_id": "liquid-staking-tokens",
+  "name": "Liquid Staking Tokens"
+ },
+ {
+  "category_id": "meme-token",
+  "name": "Meme"
+ },
+ {
+  "category_id": "pump-fun",
+  "name": "Pump.fun Ecosystem"
+ },
+ {
+  "category_id": "real-world-assets-rwa",
+  "name": "Real World Assets (RWA)"
+ },
+ {
+  "category_id": "solana-ecosystem",
+  "name": "Solana Ecosystem"
+ },
+ {
+  "category_id": "solana-meme-coins",
+  "name": "Solana Meme"
+ },
+ {
+  "category_id": "stablecoins",
+  "name": "Stablecoins"
+ },
+ {
+  "category_id": "wrapped-tokens",
+  "name": "Wrapped-Tokens"
+ }
+]

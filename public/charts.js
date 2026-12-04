@@ -1,79 +1,54 @@
-// Hand-rolled SVG charts: radar scope, sparkline, spider, score history, concentration bar.
+// Hand-rolled SVG charts: radar sweep, sparkline, spider, score history, concentration bar.
 import { h, s, isNum, usd, day, dateTime, statusFor, STATUS, showTip, hideTip, withTip } from './ui.js';
 
 const polar = (cx, cy, r, angle) => [cx + r * Math.sin(angle), cy - r * Math.cos(angle)];
 const points = (list) => list.map((p) => p.map((v) => v.toFixed(1)).join(',')).join(' ');
 const clsFor = (score) => STATUS[statusFor(score)].cls;
 
-const SHORT = { 'Pump.fun launches': 'Pump.fun', 'AI & agents': 'AI & agents', 'Liquid staking': 'Liquid stake', Infrastructure: 'Infra' };
-
-/** One blip per segment. Distance from the centre is stress: 100 minus the health score. */
-export function radarScope(segments, onOpen) {
-  const width = 400;
-  const height = 300;
-  const cx = width / 2;
-  const cy = height / 2;
-  const R = 112;
-  const radius = (score) => R * (0.14 + 0.86 * ((100 - score) / 100));
+/** The header motif: a slow sweep over one blip per segment. Further from the centre is more stress. */
+export function radarSweep(segments, onOpen) {
+  const size = 168;
+  const c = size / 2;
+  const R = c - 4;
+  const radius = (score) => R * (0.16 + 0.8 * ((100 - score) / 100));
   const step = (Math.PI * 2) / Math.max(1, segments.length);
-
-  const rings = [70, 50, 35].map((score) => s('circle', { cx, cy, r: radius(score), class: 'ring' }));
-  const sweep = s(
-    'g',
-    { class: 'sweep' },
-    s('path', { d: `M${cx} ${cy} L${polar(cx, cy, R, -0.7).join(' ')} A${R} ${R} 0 0 1 ${polar(cx, cy, R, 0).join(' ')} Z`, class: 'sweep-wedge' }),
-    s('line', { x1: cx, y1: cy, x2: cx, y2: cy - R, class: 'sweep-line' }),
-  );
-
-  const spokes = [];
-  const blips = [];
-  segments.forEach((segment, i) => {
-    const angle = i * step + step / 2;
-    const [ex, ey] = polar(cx, cy, R, angle);
-    spokes.push(s('line', { x1: cx, y1: cy, x2: ex, y2: ey, class: 'spoke' }));
-    const [lx, ly] = polar(cx, cy, R + 13, angle);
-    const side = Math.sin(angle);
-    spokes.push(
-      s(
-        'text',
-        { x: lx, y: ly + 4 - Math.cos(angle) * 2, class: 'scope-label', 'text-anchor': side > 0.25 ? 'start' : side < -0.25 ? 'end' : 'middle' },
-        SHORT[segment.name] ?? segment.name,
-      ),
-    );
-    if (!isNum(segment.score)) return;
-    const [x, y] = polar(cx, cy, radius(segment.score), angle);
+  const blips = segments.map((segment, i) => {
+    if (!isNum(segment.score)) return null;
+    const [x, y] = polar(c, c, radius(segment.score), i * step + step / 2);
+    const status = STATUS[segment.status] ?? STATUS['No data'];
     const blip = s(
       'g',
       {
-        class: `blip ${clsFor(segment.score)} ${segment.score < 50 ? 'pulse' : ''}`,
+        class: `blip ${status.cls}`,
         tabindex: 0,
         role: 'button',
         'aria-label': `${segment.name}: ${segment.score}, ${segment.status}`,
         onclick: () => onOpen(segment.key),
         onkeydown: (e) => e.key === 'Enter' && onOpen(segment.key),
       },
-      s('circle', { cx: x, cy: y, r: 13, class: 'hit' }),
-      segment.score < 50 && s('circle', { cx: x, cy: y, r: 6, class: 'halo' }),
-      s('circle', { cx: x, cy: y, r: 5.5, class: 'dot' }),
+      s('circle', { cx: x, cy: y, r: 11, class: 'hit' }),
+      segment.status === 'Stressed' && s('circle', { cx: x, cy: y, r: 7, class: 'halo' }),
+      s('g', { transform: `translate(${(x - 5.5).toFixed(1)} ${(y - 5.5).toFixed(1)}) scale(0.69)` }, status.glyph()),
     );
-    blips.push(withTip(blip, [segment.name, `Health ${segment.score} · ${segment.status}`, `${segment.confidence} confidence`]));
+    return withTip(blip, [segment.name, `Health ${segment.score} · ${segment.status}`, `${segment.confidence} confidence`]);
   });
-
-  return s(
-    'svg',
-    { class: 'scope', viewBox: `0 0 ${width} ${height}`, role: 'group', 'aria-label': 'Radar scope: segments further from the centre are under more stress' },
-    s('circle', { cx, cy, r: R, class: 'scope-face' }),
-    rings,
-    spokes,
-    sweep,
-    blips,
-    s('circle', { cx, cy, r: 2.5, class: 'scope-centre' }),
+  return h(
+    'div',
+    { class: 'mini-radar' },
+    h('div', { class: 'radar-sweep', 'aria-hidden': 'true' }),
+    s(
+      'svg',
+      { viewBox: `0 0 ${size} ${size}`, role: 'group', 'aria-label': 'Radar: one mark per segment. Marks further from the centre are under more stress.' },
+      [1, 0.68, 0.36].map((k) => s('circle', { cx: c, cy: c, r: R * k, class: 'radar-ring' })),
+      s('path', { d: `M${c} ${c - R}V${c + R}M${c - R} ${c}H${c + R}`, class: 'radar-ring' }),
+      blips,
+    ),
   );
 }
 
-export function sparkline(series, { width = 132, height = 36, label = 'Score history' } = {}) {
+export function sparkline(series, { width = 132, height = 36, label = 'Score history', draw = false } = {}) {
   const data = series.filter((p) => isNum(p.score));
-  if (data.length < 2) return h('span', { class: 'spark-empty' }, 'history starts here');
+  if (data.length < 2) return h('span', { class: 'spark-empty' }, 'History starts here');
   const scores = data.map((p) => p.score);
   const lo = Math.max(0, Math.min(...scores) - 6);
   const hi = Math.min(100, Math.max(...scores) + 6);
@@ -84,9 +59,9 @@ export function sparkline(series, { width = 132, height = 36, label = 'Score his
   return withTip(
     s(
       'svg',
-      { class: 'spark', viewBox: `0 0 ${width} ${height}`, width, height, role: 'img', 'aria-label': `${label}: from ${data[0].score} to ${last.score}` },
+      { class: `spark ${draw ? 'draw' : ''}`, viewBox: `0 0 ${width} ${height}`, width, height, role: 'img', 'aria-label': `${label}: from ${data[0].score} to ${last.score}` },
       s('polygon', { points: points([[line[0][0], height - 2], ...line, [line.at(-1)[0], height - 2]]), class: 'spark-area' }),
-      s('polyline', { points: points(line), class: 'spark-line' }),
+      s('polyline', { points: points(line), class: 'spark-line', pathLength: 1 }),
       s('circle', { cx: line.at(-1)[0], cy: line.at(-1)[1], r: 3.5, class: `spark-end ${clsFor(last.score)}` }),
     ),
     [label, `${day(data[0].createdAt)}: ${data[0].score}`, `${day(last.createdAt)}: ${last.score}`],

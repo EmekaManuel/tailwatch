@@ -141,14 +141,14 @@ export function spider(segment, benchmark) {
 
   return h(
     'figure',
-    { class: 'chart' },
+    { class: `chart spider-chart ${STATUS[segment.status]?.cls ?? 'nodata'}` },
     s(
       'svg',
       { viewBox: `0 0 ${width} ${height}`, class: 'spider', role: 'img', 'aria-label': `Indicator scores for ${segment.name} against the Solana benchmark. Higher is healthier.` },
       grid,
       axes.map((_, i) => s('line', { x1: cx, y1: cy, x2: at(i, 100)[0], y2: at(i, 100)[1], class: 'web' })),
       s('polygon', { points: points(shape(benchmark.indicators)), class: 'bench-shape' }),
-      s('polygon', { points: points(shape(segment.indicators)), class: 'series-shape' }),
+      s('polygon', { points: points(shape(segment.indicators)), class: 'series-shape', pathLength: 1 }),
       labels,
       markers,
     ),
@@ -211,7 +211,7 @@ export function historyChart(history, { watchedSince = null, flagTitle = (id) =>
       s('text', { x: watchX + 4, y: y(0) - 6, class: 'tick watch-text' }, 'flagged'),
     ],
     s('polygon', { points: points([[line[0][0], y(0)], ...line, [line.at(-1)[0], y(0)]]), class: 'series-area' }),
-    s('polyline', { points: points(line), class: 'series-line' }),
+    s('polyline', { points: points(line), class: 'series-line', pathLength: 1 }),
     marks,
     s('circle', { cx: line.at(-1)[0], cy: line.at(-1)[1], r: 4.5, class: 'series-dot ringed' }),
     cross,
@@ -288,8 +288,13 @@ export function concentrationBar(concentration) {
     h(
       'div',
       { class: 'effective' },
-      h('strong', null, concentration.effectiveProjects.toFixed(1)),
-      h('span', null, 'effective projects. Liquidity behaves as if only this many exist, ', `out of ${concentration.tokensWithLiquidity} with on-chain liquidity.`),
+      h('strong', { class: 'num', 'aria-hidden': 'true' }, concentration.effectiveProjects.toFixed(1)),
+      h(
+        'div',
+        null,
+        h('p', null, `Liquidity behaves as if ${concentration.effectiveProjects < concentration.tokensWithLiquidity / 2 ? 'only ' : ''}${concentration.effectiveProjects.toFixed(1)} projects exist.`),
+        h('p', { class: 'hint' }, `${concentration.tokensWithLiquidity} tokens have on-chain liquidity. The figure is 1 ÷ the Herfindahl index of their shares.`),
+      ),
     ),
     h(
       'div',

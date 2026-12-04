@@ -1,6 +1,6 @@
 // Things the user does: refresh, attest, verify and manage the watchlist.
 import { h, s, api, dateTime, shortHash, toast, setBusy, copyButton, copyText, extLink, skeleton } from './ui.js';
-import { state, hooks } from './core.js';
+import { state, hooks, forgetDetails } from './core.js';
 import { openDialog } from './overlay.js';
 import { provenance, progressBar, refreshButton } from './shell.js';
 
@@ -214,6 +214,7 @@ export async function verify(snapshotId, trigger = null) {
 
 export async function saveWatch(key, note) {
   await api('/api/watch', { method: 'POST', body: { key, note } });
+  forgetDetails();
   await hooks.load();
 }
 
@@ -224,5 +225,6 @@ export async function unwatch(key) {
   } catch (err) {
     toast(err.message, 'error');
   }
+  forgetDetails();
   await hooks.load();
 }

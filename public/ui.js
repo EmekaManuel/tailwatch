@@ -39,7 +39,9 @@ export const signed = (x) => (isNum(x) ? `${x > 0 ? '+' : x < 0 ? MINUS : '±'}$
 export function pct(x, digits = 2) {
   if (!isNum(x)) return '–';
   const d = Math.abs(x) >= 1000 ? 0 : digits;
-  return `${x > 0 ? '+' : x < 0 ? MINUS : ''}${Math.abs(x).toLocaleString('en-US', { maximumFractionDigits: d, minimumFractionDigits: d })}%`;
+  const text = Math.abs(x).toLocaleString('en-US', { maximumFractionDigits: d, minimumFractionDigits: d });
+  // A move too small to show carries no sign.
+  return `${!/[1-9]/.test(text) ? '' : x > 0 ? '+' : MINUS}${text}%`;
 }
 
 export function formatValue(value, unit) {

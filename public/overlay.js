@@ -47,6 +47,7 @@ export function openLayer({ kind, label, labelledby = null, onClose = null }) {
   document.getElementById('overlay-root').append(host);
 
   const layer = {
+    kind,
     host,
     panel,
     closed: false,
@@ -76,6 +77,7 @@ export function openLayer({ kind, label, labelledby = null, onClose = null }) {
 }
 
 export const layerOpen = () => stack.length > 0;
+export const dialogOpen = () => stack.some((layer) => layer.kind === 'dialog');
 
 /** A centred dialog with a title bar. `render` may be called again to replace the content. */
 export function openDialog(title, { body = [], foot = null, cls = '' } = {}) {

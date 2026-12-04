@@ -1,7 +1,7 @@
 // Chain Health Radar front end: boot, routing and keyboard. No framework, no build step.
 import { h, api, isNum, statusIcon, tickTimes, hideTip, stateCard } from './ui.js';
 import { state, hooks, navigate, openSegment, segmentKey, pageName } from './core.js';
-import { openDialog, layerOpen } from './overlay.js';
+import { openDialog, layerOpen, dialogOpen } from './overlay.js';
 import { chrome, footer, progressBar } from './shell.js';
 import { startRefresh, follow, isRefreshing } from './actions.js';
 import { dashboard, dashboardSkeleton, enterHeatmap } from './dashboard.js';
@@ -33,7 +33,7 @@ async function render() {
   } else content = dashboard();
 
   const intro = state.intro && page === 'radar' && Boolean(state.data.snapshot);
-  const main = h('main', { id: 'main', class: `${page} ${intro ? 'intro' : ''}` }, [content].flat().filter(Boolean));
+  const main = h('main', { id: 'main', class: `view-${page} ${intro ? 'intro' : ''}` }, [content].flat().filter(Boolean));
   // Re-rendering must not move the page or drop the keyboard.
   const { scrollY } = window;
   const focused = app.contains(document.activeElement) ? document.activeElement.id : null;
@@ -134,7 +134,6 @@ window.addEventListener('keydown', (e) => {
     return jump();
   }
   if (e.metaKey || e.ctrlKey || e.altKey) return;
-  if (e.key === 'Escape' && !layerOpen() && segmentKey()) return navigate('/');
   if (layerOpen() || segmentKey() || e.target.closest?.('input, textarea, select, [contenteditable]')) return;
   if (e.key === '/') {
     e.preventDefault();
@@ -152,7 +151,7 @@ setInterval(async () => {
     if (next.refresh.running) {
       state.data.refresh = next.refresh;
       follow();
-    } else if (next.snapshot?.id !== state.data.snapshot?.id && !layerOpen() && !['TEXTAREA', 'INPUT'].includes(document.activeElement?.tagName)) {
+    } else if (next.snapshot?.id !== state.data.snapshot?.id && !dialogOpen() && !['TEXTAREA', 'INPUT'].includes(document.activeElement?.tagName)) {
       state.data = next;
       state.fresh = next.snapshot?.id ?? null;
       await render();

@@ -1,90 +1,288 @@
-// Segment detail.
-import { h, api, usd, count, pct, formatValue, dateTime, day, isNum, statusIcon, statusPill, statusFor, confidenceChip, trendChip, verdictBadge, toast } from './ui.js';
-import { state, hooks, link, navigate, segmentKey, flagName } from './core.js';
+// The segment sheet, deep linked at /segment/:key. It repaints in place, keeping the tab, scroll and focus.
+import {
+  h, usd, count, pct, signed, formatValue, dateTime, day, isNum, STATUS, statusIcon, statusPill, statusFor, confidenceChip,
+  trendChip, verdictBadge, scoreRing, card, stat, stateCard, skeleton, skeletonRows, dropdown, extLink, setBusy, toast,
+} from './ui.js';
+import { state, link, navigate, segmentKey, segmentDetail, flagName } from './core.js';
+import { openLayer, openDialog } from './overlay.js';
 import { spider, historyChart, concentrationBar, stressBar } from './charts.js';
-import { attestationBadge, unwatch } from './actions.js';
-import { attribution } from './shell.js';
+import { attestationBadge, saveWatch, unwatch } from './actions.js';
+import { provenance } from './shell.js';
 
-const $ = (id) => document.getElementById(id);
-state.table = { sort: 'marketCap', dir: -1, query: '', all: false };
+/** Components at or above this stress become flags. Mirrors the server's threshold. */
+const FLAG_THRESHOLD = 0.6;
+const PAGE_SIZE = 25;
+const TABS = [
+  ['overview', 'Overview'],
+  ['flags', 'Flags'],
+  ['indicators', 'Indicators'],
+  ['tokens', 'Tokens'],
+];
 
-/* ---------- segment drawer ---------- */
+let sheet = null; // { key, layer, tab, folds, table, detail, intro }
 
-function watchPanel(detail) {
-  const { segment, watch } = detail;
-  if (segment.key === 'benchmark' || state.data.app.readOnly) return null;
-  const input = h('textarea', { rows: watch ? 1 : 2, maxlength: 500, id: 'watch-note', placeholder: 'What are you checking, and why? (optional)' });
-  if (watch) input.value = watch.note;
+const close = () => navigate('/');
+const closeButton = () => h('button', { type: 'button', class: 'icon-btn close', id: 'sheet-close', 'aria-label': 'Close segment', title: 'Close (Esc)', onclick: close }, '✕');
+
+/* ---------- header ---------- */
+
+function noteDialog(segment, watch) {
+  const input = h('textarea', { id: 'watch-note', rows: 4, maxlength: 500, placeholder: 'What are you checking, and why? (optional)', 'aria-label': 'Investigation note' });
+  input.value = watch?.note ?? '';
+  const problem = h('p', { class: 'form-error', role: 'alert' });
   const save = async () => {
+    setBusy(submit, true, 'Saving');
+    problem.textContent = '';
     try {
-      await api('/api/watch', { method: 'POST', body: { key: segment.key, note: input.value } });
-      toast(watch ? 'Note saved' : `${segment.name} marked as investigating`, 'ok');
-      await hooks.load();
+      await saveWatch(segment.key, input.value);
+      dialog.close();
+      toast(watch ? 'Note saved.' : `${segment.name} marked as investigating.`, 'ok');
     } catch (err) {
-      toast(err.message, 'error');
+      setBusy(submit, false, 'Save');
+      problem.textContent = `Not saved. ${err.message}`;
     }
   };
+  const submit = h('button', { type: 'button', class: 'primary', id: 'watch-save', onclick: save }, h('span', { class: 'btn-label' }, 'Save'));
+  input.addEventListener('keydown', (e) => (e.metaKey || e.ctrlKey) && e.key === 'Enter' && save());
+  const dialog = openDialog(watch ? `Note on ${segment.name}` : `Mark ${segment.name} as investigating`, {
+    cls: 'note',
+    foot: provenance(state.data.app),
+    body: [
+      !watch && h('p', { class: 'muted' }, `Today’s score of ${segment.score} becomes the baseline, so later snapshots show whether the segment recovers.`),
+      input,
+      problem,
+      h('div', { class: 'row end' }, h('button', { type: 'button', class: 'ghost', onclick: () => dialog.close() }, 'Cancel'), submit),
+    ],
+  });
+  input.focus();
+}
+
+function sheetActions({ segment, watch }) {
+  const { app } = state.data;
+  const key = segment.key;
   return h(
-    'section',
-    { class: `panel watch-panel ${watch ? 'watching' : ''}` },
-    watch
-      ? h('div', { class: 'row spread' }, h('h3', null, '◉ Under investigation'), verdictBadge(watch.verdict))
-      : h('h3', null, 'Investigate this segment'),
-    watch && h('p', null, `Flagged ${day(watch.flaggedAt)} at `, h('b', null, watch.baselineScore), '. Now ', h('b', null, watch.currentScore ?? '–'), ` (${watch.change > 0 ? '+' : ''}${watch.change ?? '–'}), ${watch.daysSince} days on.`),
-    h('label', { for: 'watch-note', class: 'sr-only' }, 'Investigation note'),
-    input,
-    h('div', { class: 'row' }, h('button', { class: watch ? '' : 'primary', id: 'watch-button', onclick: save }, watch ? 'Save note' : 'Mark as investigating'), watch && h('button', { class: 'ghost', onclick: () => unwatch(segment.key) }, 'Stop watching'), watch && link('/watch', { class: 'button' }, 'Watchlist →')),
+    'div',
+    { class: 'sheet-actions' },
+    !app.readOnly &&
+      key !== 'benchmark' &&
+      h('button', { type: 'button', class: watch ? '' : 'primary', id: 'watch-button', onclick: () => noteDialog(segment, watch) }, watch ? 'Edit note' : 'Mark as investigating'),
+    dropdown('Export', [
+      { label: 'Segment brief', note: 'Printable report', href: `/api/brief/${key}?format=html`, external: true },
+      { label: 'Markdown', note: 'Download the brief as .md', href: `/api/brief/${key}?format=md&download=1` },
+      key !== 'benchmark' && { label: 'CSV', note: 'Every token in this segment', href: `/api/export/${key}.csv` },
+    ]),
+    closeButton(),
   );
 }
 
-function flagCard(flag, open) {
-  const e = flag.evidence;
-  return h(
-    'article',
-    { class: 'flag-card' },
-    h('div', { class: 'row spread' }, h('h4', null, '⚑ ', flag.title), h('span', { class: 'row' }, h('span', { class: 'tag' }, flag.indicatorLabel), confidenceChip(flag.confidence))),
-    h('p', { class: 'observation' }, flag.observation),
-    h(
-      'div',
-      { class: 'evidence' },
-      h('span', null, 'Value ', h('b', { class: 'num' }, formatValue(e.value, e.unit))),
-      e.benchmark !== null && h('span', null, 'Benchmark ', h('b', { class: 'num' }, formatValue(e.benchmark, e.unit))),
-      h('span', null, 'Stress ', h('b', { class: 'num' }, e.stress.toFixed(2)), ` (ramp ${formatValue(e.lo, e.unit)} → ${formatValue(e.hi, e.unit)})`),
-      h('span', null, 'Samples ', h('b', { class: 'num' }, e.sampleSize)),
-    ),
-    h(
-      'details',
-      { open: open || null },
-      h('summary', null, 'Possible explanations and on-chain checks'),
-      h('div', { class: 'two' }, h('div', null, h('h5', null, 'Could mean'), h('ul', null, flag.couldMean.map((x) => h('li', null, x)))), h('div', null, h('h5', null, 'Check on-chain'), h('ul', { class: 'checks' }, flag.checkOnChain.map((x) => h('li', null, x))))),
-    ),
-  );
+function selectTab(id, { focus = true } = {}) {
+  sheet.tab = id;
+  paint(sheet.detail, { top: true });
+  if (focus) document.getElementById(`tab-${id}`)?.focus({ preventScroll: true });
 }
 
-function breakdown(segment, threshold) {
+function tabList(segment) {
+  const counts = { flags: segment.flags.length, tokens: segment.tokenCount };
   return h(
-    'section',
-    { class: 'panel' },
-    h('h3', null, 'Indicator breakdown'),
-    Object.values(segment.indicators).map((indicator) =>
+    'div',
+    {
+      class: 'tabs',
+      role: 'tablist',
+      'aria-label': 'Segment detail',
+      onkeydown: (e) => {
+        const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+        if (!step) return;
+        e.preventDefault();
+        const at = TABS.findIndex(([id]) => id === sheet.tab);
+        selectTab(TABS[(at + step + TABS.length) % TABS.length][0]);
+      },
+    },
+    TABS.map(([id, label]) =>
       h(
-        'div',
-        { class: 'indicator' },
-        h('div', { class: 'indicator-head' }, statusIcon(statusFor(indicator.score), 15), h('h4', null, indicator.label), h('strong', { class: 'num' }, indicator.score ?? 'n/a'), h('span', { class: 'muted small' }, `${Math.round(indicator.coverage * 100)}% of weight available`)),
-        indicator.components.map((c) =>
-          h(
-            'div',
-            { class: `component ${c.available ? '' : 'dropped'}` },
-            h('div', { class: 'component-name' }, h('b', null, c.label), h('span', { class: 'muted small' }, `weight ${c.weight}`)),
-            h('div', { class: 'component-value' }, h('span', { class: 'num' }, formatValue(c.value, c.unit)), h('span', { class: 'muted small' }, c.benchmark === null ? ' ' : `bench ${formatValue(c.benchmark, c.unit)}`)),
-            stressBar(c, threshold),
-            h('p', { class: 'component-evidence' }, c.evidence),
-          ),
-        ),
+        'button',
+        { type: 'button', role: 'tab', id: `tab-${id}`, 'aria-selected': String(sheet.tab === id), 'aria-controls': 'sheet-panel', tabindex: sheet.tab === id ? 0 : -1, onclick: () => selectTab(id) },
+        label,
+        id in counts && h('span', { class: 'badge' }, counts[id]),
       ),
     ),
   );
 }
+
+const header = (detail) =>
+  h(
+    'div',
+    { class: 'sheet-head' },
+    provenance(state.data.app),
+    h(
+      'div',
+      { class: 'sheet-title' },
+      h('h2', { id: 'sheet-title' }, detail.segment.name),
+      statusPill(detail.segment.status),
+      confidenceChip(detail.segment.confidence),
+      sheetActions(detail),
+    ),
+    tabList(detail.segment),
+  );
+
+/* ---------- overview ---------- */
+
+function summary({ segment, snapshot }) {
+  const change = segment.performance?.change7d;
+  const share = (x) => `${Math.round(x * 100)}%`;
+  return card(
+    { class: 'summary' },
+    scoreRing(segment.score, segment.status, { size: 104, count: sheet.intro, label: `${segment.name} health` }),
+    h(
+      'div',
+      { class: 'summary-text' },
+      trendChip(segment.trend, { long: true }),
+      h(
+        'div',
+        { class: 'stats' },
+        isNum(change) && stat('7d price', h('strong', { class: `num ${change > 0 ? 'up' : change < 0 ? 'down' : ''}` }, pct(change)), 'cap-weighted'),
+        stat('Market cap', h('strong', { class: 'num' }, usd(segment.totals.marketCap))),
+        stat('24h volume', h('strong', { class: 'num' }, usd(segment.totals.volume24h))),
+        stat('On-chain liquidity', h('strong', { class: 'num' }, usd(segment.totals.liquidity))),
+      ),
+      h('p', { class: 'hint' }, `${count(segment.tokenCount)} tokens · ${share(segment.coverage.onchain)} with on-chain data · ${share(segment.coverage.history)} of market cap with 30-day history · snapshot ${dateTime(snapshot.createdAt)}`),
+    ),
+  );
+}
+
+function watchCard({ segment, watch }) {
+  if (!watch) return null;
+  return h(
+    'section',
+    { class: 'card investigating' },
+    h(
+      'div',
+      { class: 'card-head' },
+      h('div', { class: 'row' }, h('h2', null, 'Under investigation'), verdictBadge(watch.verdict)),
+      h('div', { class: 'row' }, !state.data.app.readOnly && h('button', { type: 'button', class: 'small danger', onclick: () => unwatch(segment.key) }, 'Stop watching'), link('/watch', { class: 'button small' }, 'Open watchlist →')),
+    ),
+    h(
+      'p',
+      null,
+      `Flagged ${day(watch.flaggedAt)} at `,
+      h('b', { class: 'num' }, watch.baselineScore),
+      '. Now ',
+      h('b', { class: 'num' }, watch.currentScore ?? '–'),
+      isNum(watch.change) && h('span', { class: 'muted' }, ` (${signed(watch.change)})`),
+      `, ${watch.daysSince} day${watch.daysSince === 1 ? '' : 's'} on.`,
+    ),
+    watch.note && h('blockquote', null, watch.note),
+  );
+}
+
+function topFlags(segment) {
+  if (!segment.flags.length) return null;
+  const open = (flag) => {
+    sheet.folds.add(`${flag.id}:could`);
+    selectTab('flags', { focus: false });
+    document.getElementById(`flag-${flag.component}`)?.scrollIntoView({ block: 'start' });
+    document.getElementById(`flag-${flag.component}`)?.focus({ preventScroll: true });
+  };
+  return card(
+    {
+      title: 'Worth investigating first',
+      class: 'top-flags',
+      actions: h('button', { type: 'button', class: 'small', id: 'all-flags', onclick: () => selectTab('flags') }, `All ${segment.flags.length} flag${segment.flags.length === 1 ? '' : 's'} →`),
+    },
+    h(
+      'ul',
+      null,
+      segment.flags.slice(0, 3).map((flag) =>
+        h('li', null, h('button', { type: 'button', class: 'top-flag', id: `top-${flag.component}`, onclick: () => open(flag) }, h('b', null, flag.title), h('span', null, flag.observation))),
+      ),
+    ),
+  );
+}
+
+function overview(detail) {
+  const { segment, benchmark, history, watch } = detail;
+  const titles = Object.fromEntries(segment.flags.map((f) => [f.component, f.title]));
+  const flagTitle = (id) => titles[id.split(':')[1]] ?? flagName(id);
+  return [
+    summary(detail),
+    watchCard(detail),
+    h(
+      'div',
+      { class: `chart-row ${sheet.intro ? 'draw' : ''}` },
+      card({ title: 'Shape against the benchmark' }, spider(segment, benchmark)),
+      card({ title: 'Score history' }, historyChart(history, { watchedSince: watch?.flaggedAt ?? null, flagTitle })),
+    ),
+    segment.concentration && card({ title: 'Liquidity concentration' }, concentrationBar(segment.concentration)),
+    topFlags(segment),
+  ];
+}
+
+/* ---------- flags ---------- */
+
+function fold(id, label, items, cls = '') {
+  const node = h('details', { class: 'fold', open: sheet.folds.has(id) }, h('summary', { id: `fold-${id}` }, label), h('ul', { class: cls }, items.map((x) => h('li', null, x))));
+  node.addEventListener('toggle', () => (node.open ? sheet.folds.add(id) : sheet.folds.delete(id)));
+  return node;
+}
+
+function flagCard(flag) {
+  const e = flag.evidence;
+  const fact = (label, value) => h('div', null, h('dt', null, label), h('dd', { class: 'num' }, value));
+  return h(
+    'article',
+    { class: 'card flag-card', id: `flag-${flag.component}`, tabindex: -1 },
+    h('div', { class: 'row spread' }, h('h3', null, flag.title), h('div', { class: 'row' }, h('span', { class: 'tag' }, flag.indicatorLabel), confidenceChip(flag.confidence))),
+    h('p', { class: 'observation' }, flag.observation),
+    h(
+      'dl',
+      { class: 'evidence' },
+      fact('Value', formatValue(e.value, e.unit)),
+      e.benchmark !== null && fact('Benchmark', formatValue(e.benchmark, e.unit)),
+      fact('Stress', e.stress.toFixed(2)),
+      fact('Ramp', `${formatValue(e.lo, e.unit)} → ${formatValue(e.hi, e.unit)}`),
+      fact('Samples', count(e.sampleSize)),
+    ),
+    h('div', { class: 'folds' }, fold(`${flag.id}:could`, 'Could mean', flag.couldMean), fold(`${flag.id}:check`, 'Check on-chain', flag.checkOnChain, 'checks')),
+  );
+}
+
+const flags = ({ segment }) =>
+  segment.flags.length
+    ? [h('p', { class: 'hint' }, 'Each flag is an indicator that may suggest weakness. None of them is a conclusion on its own.'), ...segment.flags.map(flagCard)]
+    : [stateCard({ title: 'No flags in this snapshot', body: 'No component has reached the flag threshold.' })];
+
+/* ---------- indicators ---------- */
+
+function component(c) {
+  return h(
+    'div',
+    { class: `component ${c.available ? '' : 'dropped'}` },
+    h('div', { class: 'component-name' }, h('b', null, c.label), h('span', { class: 'hint' }, `weight ${c.weight}`)),
+    h('div', { class: 'component-value' }, h('strong', { class: 'num' }, formatValue(c.value, c.unit)), h('span', { class: 'hint' }, c.benchmark === null ? 'no benchmark' : ['benchmark ', h('span', { class: 'num' }, formatValue(c.benchmark, c.unit))])),
+    stressBar(c, FLAG_THRESHOLD),
+    h('p', { class: 'component-evidence' }, c.evidence),
+  );
+}
+
+const indicators = ({ segment }) => [
+  h('p', { class: 'hint' }, `Stress runs from 0 to 1. The tick at ${FLAG_THRESHOLD} is where a component becomes a flag. Scores are 100 × (1 − stress).`),
+  ...Object.values(segment.indicators).map((indicator) => {
+    const status = statusFor(indicator.score);
+    return card(
+      { class: `indicator ${STATUS[status].cls}` },
+      h(
+        'div',
+        { class: 'indicator-head' },
+        statusIcon(status, 14),
+        h('h3', null, indicator.label),
+        h('strong', { class: 'num' }, indicator.score ?? 'n/a'),
+        h('span', { class: 'hint coverage' }, `${Math.round(indicator.coverage * 100)}% of weight available`),
+      ),
+      indicator.components.map(component),
+    );
+  }),
+];
+
+/* ---------- tokens ---------- */
 
 const COLUMNS = [
   ['name', 'Token', (t) => t.name],
@@ -96,148 +294,171 @@ const COLUMNS = [
   ['liquidityToMcap', 'Liq ÷ mcap', (t) => t.liquidityToMcap],
   ['trades24h', 'Trades 24h', (t) => t.trades24h],
 ];
-const PAGE_SIZE = 25;
 
-function tokenTable(segment) {
+function tokenRow(token) {
   const demo = state.data.app.mode === 'demo';
-  const body = h('tbody');
-  const more = h('div', { class: 'row' });
+  const names = [h('b', null, token.symbol), h('span', null, token.name)];
+  const change = (v) => h('td', { class: `num ${v > 0 ? 'up' : v < 0 ? 'down' : ''}` }, pct(v));
+  const anchor = demo ? null : extLink(`https://www.coingecko.com/en/coins/${encodeURIComponent(token.id)}`, names, { class: 'token-name', title: 'Open on CoinGecko' });
+  return h(
+    'tr',
+    anchor ? { class: 'linked', onclick: (e) => !e.target.closest('a') && anchor.click() } : { title: 'Sample token: it has no CoinGecko page' },
+    h(
+      'th',
+      { scope: 'row' },
+      h(
+        'div',
+        { class: 'token' },
+        anchor ?? h('span', { class: 'token-name' }, names),
+        token.thin && h('span', { class: 'tag thin', title: 'Under $50k of on-chain liquidity' }, 'thin'),
+        token.dormant && h('span', { class: 'tag dormant', title: 'No trade in the top pool, or under $1k on-chain volume, in 24h' }, 'dormant'),
+      ),
+    ),
+    h('td', { class: 'num' }, usd(token.marketCap)),
+    change(token.change7d),
+    change(token.change30d),
+    h('td', { class: 'num' }, isNum(token.volumeTrend) ? `${token.volumeTrend.toFixed(2)}×` : '–'),
+    h('td', { class: 'num' }, usd(token.liquidity)),
+    h('td', { class: 'num' }, isNum(token.liquidityToMcap) ? `${(token.liquidityToMcap * 100).toFixed(2)}%` : '–'),
+    h('td', { class: 'num', title: isNum(token.traders24h) ? `${count(token.traders24h)} unique traders in the top pool` : 'No pool data' }, count(token.trades24h)),
+  );
+}
+
+function tokens({ segment }) {
+  if (!segment.tokens) return [stateCard({ title: 'No token list', body: 'This view covers the whole universe.' })];
+  const view = sheet.table;
   const head = h('tr');
-  function paint() {
-    const { sort, dir, query, all } = state.table;
-    const getter = COLUMNS.find((c) => c[0] === sort)[2];
-    const q = query.trim().toLowerCase();
+  const body = h('tbody');
+  const foot = h('div', { class: 'row spread' });
+  const sortBy = (key) => {
+    view.dir = view.sort === key ? -view.dir : key === 'name' ? 1 : -1;
+    view.sort = key;
+    fill();
+    document.getElementById(`sort-${key}`)?.focus({ preventScroll: true });
+  };
+  function fill() {
+    const read = COLUMNS.find(([key]) => key === view.sort)[2];
+    const query = view.query.trim().toLowerCase();
     const rows = segment.tokens
-      .filter((t) => !q || t.name.toLowerCase().includes(q) || t.symbol.toLowerCase().includes(q))
+      .filter((t) => !query || t.name.toLowerCase().includes(query) || t.symbol.toLowerCase().includes(query))
       .sort((a, b) => {
-        const x = getter(a);
-        const y = getter(b);
+        const [x, y] = [read(a), read(b)];
         if (x === null || x === undefined) return 1;
         if (y === null || y === undefined) return -1;
-        return typeof x === 'string' ? x.localeCompare(y) * dir : (x - y) * dir;
+        return typeof x === 'string' ? x.localeCompare(y) * view.dir : (x - y) * view.dir;
       });
-    const change = (v) => h('td', { class: `num ${v > 0 ? 'up' : v < 0 ? 'down' : ''}` }, pct(v));
-    body.replaceChildren(
-      ...rows.slice(0, all ? rows.length : PAGE_SIZE).map((t) => {
-        const label = [h('b', null, t.symbol), h('span', { class: 'muted' }, t.name)];
-        return h(
-          'tr',
-          null,
-          h(
-            'td',
-            { class: 'token' },
-            demo
-              ? h('span', { class: 'token-link', title: 'Sample token: no CoinGecko page' }, label)
-              : h('a', { class: 'token-link', href: `https://www.coingecko.com/en/coins/${encodeURIComponent(t.id)}`, target: '_blank', rel: 'noopener noreferrer', title: 'Open on CoinGecko' }, label, h('span', { class: 'ext' }, '↗')),
-            t.thin && h('span', { class: 'tag thin', title: 'Under $50k of on-chain liquidity' }, 'thin'),
-            t.dormant && h('span', { class: 'tag dormant', title: 'No trade in the top pool, or under $1k on-chain volume, in 24h' }, 'dormant'),
-          ),
-          h('td', { class: 'num' }, usd(t.marketCap)),
-          change(t.change7d),
-          change(t.change30d),
-          h('td', { class: 'num' }, isNum(t.volumeTrend) ? `${t.volumeTrend.toFixed(2)}×` : '–'),
-          h('td', { class: 'num' }, usd(t.liquidity)),
-          h('td', { class: 'num' }, isNum(t.liquidityToMcap) ? `${(t.liquidityToMcap * 100).toFixed(2)}%` : '–'),
-          h('td', { class: 'num', title: isNum(t.traders24h) ? `${t.traders24h} unique traders in the top pool` : 'No pool data' }, count(t.trades24h)),
-        );
-      }),
-    );
-    if (!rows.length) body.append(h('tr', null, h('td', { class: 'muted', colspan: COLUMNS.length }, q ? 'No token matches that filter.' : 'No tokens in this segment.')));
+    const shown = view.all ? rows : rows.slice(0, PAGE_SIZE);
     head.replaceChildren(
       ...COLUMNS.map(([key, label]) =>
         h(
           'th',
-          { 'aria-sort': sort === key ? (dir > 0 ? 'ascending' : 'descending') : 'none' },
-          h('button', { onclick: () => ((state.table.dir = sort === key ? -dir : key === 'name' ? 1 : -1), (state.table.sort = key), paint()) }, label, sort === key ? (dir > 0 ? ' ▲' : ' ▼') : ''),
+          { scope: 'col', 'aria-sort': view.sort === key ? (view.dir > 0 ? 'ascending' : 'descending') : 'none' },
+          h('button', { type: 'button', id: `sort-${key}`, onclick: () => sortBy(key) }, label, h('span', { 'aria-hidden': 'true' }, view.sort === key ? (view.dir > 0 ? '↑' : '↓') : '')),
         ),
       ),
     );
-    more.replaceChildren(
-      h('span', { class: 'muted small' }, `Showing ${Math.min(rows.length, all ? rows.length : PAGE_SIZE)} of ${rows.length} tokens. “Trades 24h” counts the top pool.`),
-      rows.length > PAGE_SIZE ? h('button', { class: 'ghost', onclick: () => ((state.table.all = !all), paint()) }, all ? 'Show fewer' : 'Show all') : '',
+    body.replaceChildren(...shown.map(tokenRow));
+    if (!rows.length) body.append(h('tr', null, h('td', { class: 'muted', colspan: COLUMNS.length }, query ? 'No token matches that filter.' : 'No tokens in this segment.')));
+    foot.replaceChildren(
+      h('span', { class: 'hint' }, `Showing ${shown.length} of ${rows.length}. Trades count the top pool.`),
+      rows.length > PAGE_SIZE ? h('button', { type: 'button', class: 'small', id: 'show-all', onclick: () => ((view.all = !view.all), fill()) }, view.all ? 'Show fewer' : 'Show all') : '',
     );
   }
-  paint();
-  const search = h('input', { type: 'search', placeholder: 'Filter tokens', 'aria-label': 'Filter tokens', oninput: (e) => ((state.table.query = e.target.value), paint()) });
-  search.value = state.table.query;
-  return h('section', { class: 'panel' }, h('div', { class: 'row spread' }, h('h3', null, 'Tokens'), h('span', { class: 'row' }, search, h('a', { class: 'button', href: `/api/export/${segment.key}.csv` }, 'Export CSV'))), h('div', { class: 'scroll-x' }, h('table', { class: 'tokens' }, h('thead', null, head), body)), more);
-}
-
-function drawerContent(detail) {
-  const { segment, benchmark, snapshot, history: scores, watch } = detail;
-  const app = detail.app;
-  const titles = Object.fromEntries(segment.flags.map((f) => [f.component, f.title]));
-  const flagTitle = (id) => titles[id.split(':')[1]] ?? flagName(id);
+  fill();
+  const search = h('input', { type: 'search', id: 'token-search', placeholder: 'Filter tokens', 'aria-label': 'Filter tokens', oninput: (e) => ((view.query = e.target.value), fill()) });
+  search.value = view.query;
   return [
-    h(
-      'div',
-      { class: 'drawer-head' },
-      h('div', { class: 'row spread' }, h('div', { class: 'row' }, h('h2', { id: 'drawer-title' }, segment.name), statusPill(segment.status), confidenceChip(segment.confidence)), h('button', { class: 'ghost close', onclick: () => navigate('/'), 'aria-label': 'Close' }, '✕')),
-      h('div', { class: 'row spread' }, h('div', { class: 'row' }, attribution(app), h('span', { class: 'muted small' }, 'Indicators, not proof of on-chain activity or project health.')), h('span', { class: 'muted small' }, `Snapshot ${dateTime(snapshot.createdAt)}`)),
-    ),
-    h(
-      'div',
-      { class: 'drawer-body' },
-      h(
-        'div',
-        { class: 'summary' },
-        h('div', { class: 'big' }, h('strong', { class: 'num-big' }, segment.score ?? '–'), h('span', null, '/100')),
-        h('div', null, trendChip(segment.trend, { long: true }), h('p', { class: 'muted small' }, `${count(segment.tokenCount)} tokens · ${Math.round(segment.coverage.onchain * 100)}% with on-chain data · ${Math.round(segment.coverage.history * 100)}% of market cap with 30-day history`), h('p', { class: 'muted small' }, `Market cap ${usd(segment.totals.marketCap)} · 24h volume ${usd(segment.totals.volume24h)} · on-chain liquidity ${usd(segment.totals.liquidity)}`)),
-        h('div', { class: 'row export' }, h('a', { class: 'button primary', href: `/api/brief/${segment.key}?format=html`, target: '_blank', rel: 'noopener' }, 'Export brief ↗'), h('a', { class: 'button', href: `/api/brief/${segment.key}?format=md&download=1` }, '.md')),
-      ),
-      watchPanel(detail),
-      h(
-        'div',
-        { class: 'chart-row' },
-        h('section', { class: 'panel' }, h('h3', null, 'Shape against the benchmark'), spider(segment, benchmark)),
-        h('section', { class: 'panel' }, h('h3', null, 'Score history'), historyChart(scores, { watchedSince: watch?.flaggedAt ?? null, flagTitle })),
-      ),
-      h('section', { class: 'panel' }, h('h3', null, `Flags (${segment.flags.length})`, h('span', { class: 'muted small' }, ' indicators worth investigating')), segment.flags.length ? segment.flags.map((f, i) => flagCard(f, i === 0)) : h('p', { class: 'muted' }, 'No component has reached the flag threshold in this snapshot.')),
-      breakdown(segment, 0.6),
-      segment.concentration && h('section', { class: 'panel' }, h('h3', null, 'Liquidity concentration'), concentrationBar(segment.concentration)),
-      segment.tokens && tokenTable(segment),
-      h(
-        'section',
-        { class: 'panel quiet' },
-        h('p', { class: 'muted small' }, `Categories: ${(segment.categories ?? []).map((c) => c.name).join(', ') || 'whole universe'}.`, segment.unresolved?.length ? ` Unresolved and skipped: ${segment.unresolved.join(', ')}.` : ''),
-        attestationBadge(snapshot.attestation, snapshot.id),
-      ),
+    card(
+      { title: 'Tokens', hint: 'Sortable by any column', class: 'token-card', actions: search },
+      h('div', { class: 'table-scroll', tabindex: 0, role: 'region', 'aria-label': `${segment.name} tokens` }, h('table', { class: 'tokens' }, h('thead', null, head), body)),
+      foot,
     ),
   ];
 }
 
-let lastFocus = null;
-export async function syncDrawer() {
-  const key = segmentKey();
-  const root = $('drawer-root');
-  if (!key) {
-    if (root.childElementCount) {
-      root.replaceChildren();
-      document.body.classList.remove('drawer-open');
-      lastFocus?.focus?.();
-    }
-    state.drawer = null;
-    return;
-  }
-  const fresh = state.drawer?.key !== key;
-  if (fresh) {
-    lastFocus = document.activeElement;
-    state.drawer = { key };
-    Object.assign(state.table, { sort: 'marketCap', dir: -1, query: '', all: false });
-    root.replaceChildren(h('div', { class: 'scrim', onclick: () => navigate('/') }), h('aside', { class: 'drawer', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'drawer-title' }, h('p', { class: 'muted loading' }, 'Loading segment…')));
-    document.body.classList.add('drawer-open');
-  }
-  try {
-    const detail = await api(`/api/segment/${encodeURIComponent(key)}`);
-    if (segmentKey() !== key) return;
-    const panel = root.querySelector('.drawer');
-    const scroll = panel.scrollTop;
-    panel.replaceChildren(...drawerContent(detail).filter(Boolean));
-    panel.scrollTop = fresh ? 0 : scroll;
-    if (fresh) panel.querySelector('.close')?.focus({ preventScroll: true });
-  } catch (err) {
-    toast(err.message, 'error');
-    navigate('/');
-  }
+/* ---------- body ---------- */
+
+const PANELS = { overview, flags, indicators, tokens };
+
+function sources({ segment, snapshot }) {
+  const latest = state.data.snapshot;
+  const attestation = latest?.id === snapshot.id ? latest.attestation : snapshot.attestation;
+  return h(
+    'section',
+    { class: 'sources' },
+    h(
+      'p',
+      { class: 'hint' },
+      `Categories: ${(segment.categories ?? []).map((c) => c.name).join(', ') || 'whole universe'}.`,
+      segment.unresolved?.length ? ` Not found and skipped: ${segment.unresolved.join(', ')}.` : '',
+    ),
+    attestationBadge(attestation, snapshot.id),
+  );
 }
 
+function paint(detail, { top = false } = {}) {
+  const { panel } = sheet.layer;
+  const scrolled = panel.querySelector('.sheet-body')?.scrollTop ?? 0;
+  const focused = panel.contains(document.activeElement) ? document.activeElement.id : null;
+  sheet.detail = detail;
+  const body = h(
+    'div',
+    { class: `sheet-body ${sheet.intro ? 'intro' : ''}` },
+    h('div', { class: 'sheet-panel', id: 'sheet-panel', role: 'tabpanel', 'aria-labelledby': `tab-${sheet.tab}` }, PANELS[sheet.tab](detail)),
+    sources(detail),
+  );
+  panel.replaceChildren(header(detail), body);
+  body.scrollTop = top ? 0 : scrolled;
+  if (focused) document.getElementById(focused)?.focus({ preventScroll: true });
+  else if (sheet.intro) panel.focus({ preventScroll: true });
+  sheet.intro = false;
+}
+
+/** A sheet without data still carries its banners and a way out. */
+function placeholder(content) {
+  sheet.layer.panel.replaceChildren(
+    h('div', { class: 'sheet-head' }, provenance(state.data.app), h('div', { class: 'sheet-title' }, h('h2', { id: 'sheet-title' }, state.data.snapshot?.segments.find((s) => s.key === sheet.key)?.name ?? 'Segment'), h('div', { class: 'sheet-actions' }, closeButton()))),
+    h('div', { class: 'sheet-body' }, content),
+  );
+}
+
+const loading = () =>
+  h('div', { class: 'sheet-panel' }, h('span', { class: 'sr-only', role: 'status' }, 'Loading the segment'), card({ class: 'summary' }, skeleton('circle'), h('div', { class: 'summary-text' }, skeletonRows(3, 1))), h('div', { class: 'chart-row' }, card({}, skeleton('chart')), card({}, skeleton('chart'))), card({}, skeletonRows(4, 4)));
+
+function failed(error) {
+  const missing = error.status === 404;
+  return stateCard({
+    kind: 'error',
+    title: missing ? 'There is no segment at this address' : 'This segment did not load',
+    body: error.message,
+    actions: [
+      !missing && h('button', { type: 'button', class: 'primary', onclick: () => (placeholder(loading()), syncDrawer({ force: true })) }, 'Retry'),
+      h('button', { type: 'button', onclick: close }, 'Back to the radar'),
+    ],
+  });
+}
+
+export async function syncDrawer({ force = false } = {}) {
+  const key = segmentKey();
+  if (!key) {
+    sheet?.layer.close();
+    sheet = null;
+    return;
+  }
+  if (sheet?.key !== key) {
+    const layer = sheet?.layer ?? openLayer({ kind: 'sheet', labelledby: 'sheet-title', onClose: close });
+    sheet = { key, layer, tab: 'overview', folds: new Set(), table: { sort: 'marketCap', dir: -1, query: '', all: false }, detail: null, intro: true };
+    placeholder(loading());
+    layer.panel.focus({ preventScroll: true });
+  }
+  const current = sheet;
+  try {
+    const detail = await segmentDetail(key, { force });
+    if (sheet === current && segmentKey() === key) paint(detail);
+  } catch (err) {
+    // Keep a loaded sheet on screen if only the update failed.
+    if (sheet !== current) return;
+    if (current.detail) toast(`Could not update this segment. ${err.message}`, 'error', { action: { label: 'Retry', run: () => syncDrawer({ force: true }) } });
+    else placeholder(failed(err));
+  }
+}

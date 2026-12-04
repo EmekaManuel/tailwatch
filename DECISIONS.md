@@ -41,6 +41,16 @@ benchmark turnover and bridged majors would dominate several segments. So:
 | Flag confidence | The segment's confidence, lowered to Low when the component rests on fewer than 5 samples |
 | Trend | Improving at +5 or more, Worsening at -5 or less, otherwise Stable |
 
+## Solana attestation
+
+| Topic | Choice |
+|---|---|
+| What is hashed | The whole snapshot record except its `attestation` block, which is written afterwards |
+| Canonical form | Sorted keys; integers as integers; other numbers at 12 fixed decimals, so very small prices and ratios are not flattened to zero |
+| Verify | Recomputes the hash from the stored file, reads the memo from the transaction, and also checks the recorded signer |
+| Retry | A refresh attests the new snapshot and up to 4 older unattested ones. A transaction that was sent but not confirmed is checked before anything is re-sent |
+| Devnet airdrop | On 4 Dec 2026 `api.devnet.solana.com` answered airdrops with `410 Gone: The RPC faucet is closed on this cluster`. The app still tries, then asks you to fund the address at https://faucet.solana.com |
+
 ## Setup
 
 - **`CG_PLAN` defaults to `pro`.** Set `CG_PLAN=demo` for a Demo key.

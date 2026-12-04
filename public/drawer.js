@@ -161,7 +161,7 @@ function topFlags(segment) {
       'ul',
       null,
       segment.flags.slice(0, 3).map((flag) =>
-        h('li', null, h('button', { type: 'button', class: 'top-flag', id: `top-${flag.component}`, onclick: () => open(flag) }, h('b', null, flag.title), h('span', null, flag.observation))),
+        h('li', null, h('button', { type: 'button', class: 'lead-flag', id: `top-${flag.component}`, onclick: () => open(flag) }, h('b', null, flag.title), h('span', null, flag.observation))),
       ),
     ),
   );

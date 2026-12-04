@@ -277,7 +277,9 @@ export function toHtml(blocks, title = 'Chain Health Radar brief') {
 @page{margin:16mm 14mm 18mm;@bottom-left{content:"${running}";font:9px sans-serif;color:#64748b}@bottom-right{content:counter(page);font:9px sans-serif;color:#64748b}}
 </style></head><body>
 <header class="mast">${GLYPH}<span>Chain Health Radar</span><small>Print or save as PDF with Ctrl+P or ⌘P</small></header>
+<main>
 ${body}
+</main>
 </body></html>
 `;
 }

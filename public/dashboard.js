@@ -134,7 +134,7 @@ function heatRow(segment, index, { benchmark = false } = {}) {
     h('th', { scope: 'row', role: 'rowheader', tabindex: -1, id: `heat-${segment.key}` }, h('span', { class: 'name' }, name), segment.watched && h('span', { class: 'eye', title: 'On the watchlist' }, 'watching')),
     h(
       'td',
-      { class: `heat overall ${status.cls}`, id: `heat-${segment.key}-overall`, role: 'gridcell', tabindex: -1, 'aria-label': `${name}, overall health: ${segment.score}, ${segment.status}`, style: heatStyle(segment.score) },
+      { class: `heat overall ${status.cls}`, id: `heat-${segment.key}-overall`, role: 'gridcell', tabindex: -1, 'aria-label': `${name}: ${segment.score} ${segment.status}, overall health`, style: heatStyle(segment.score) },
       h('span', { class: 'cell' }, statusIcon(segment.status, 11), h('strong', { class: 'num' }, segment.score ?? '–'), h('span', { class: 'word' }, segment.status)),
     ),
     INDICATORS.map(([key]) => heatCell(segment, name, segment.indicators.find((i) => i.key === key))),

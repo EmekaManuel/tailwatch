@@ -50,11 +50,11 @@ export function chrome({ onRefresh, onJump }) {
   const nav = (href, label, id, badge) =>
     link(href, { class: pageName() === id ? 'active' : null, 'aria-current': pageName() === id ? 'page' : null }, label, badge ? h('span', { class: 'badge' }, badge) : null);
   return h(
-    'div',
+    'header',
     { class: 'chrome' },
     sampleBar(app),
     h(
-      'header',
+      'div',
       { class: 'topbar' },
       link('/', { class: 'brand', 'aria-label': 'Chain Health Radar, home' }, glyph(), h('span', null, 'Chain Health Radar')),
       h('nav', { 'aria-label': 'Main' }, nav('/', 'Radar', 'radar'), nav('/watch', 'Watchlist', 'watch', watch.length || null), nav('/methodology', 'Methodology', 'methodology')),

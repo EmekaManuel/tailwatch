@@ -106,6 +106,10 @@ npm run verify -- <snapshotId>  # or any other
 
 The same check is available as the **Verify** button and as `GET /api/verify/<snapshotId>`.
 
+![Verify on live data: the recomputed hash and the memo on Solana match](docs/verify.png)
+
+A real example on devnet: [the memo for snapshot 20261204T203754Z](https://explorer.solana.com/tx/5FezyVKmwKPJQ17cgzQtPgve3ZciZGsLhu3YPEKjouwemNUMNFUmT5ZufkTA98JYVzHsgA7VGsiRyCffRpKw3nJp?cluster=devnet).
+
 It shows that the file has not changed since the transaction was recorded, and who signed it. It
 does not show that the underlying market data is correct.
 

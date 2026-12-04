@@ -6,8 +6,8 @@
 getting quiet before they go dark, and keeps a tamper-evident record of what it saw.
 
 **Repository:** https://github.com/EmekaManuel/chain-health-radar
-**Demo video (2 min):** [ADD VIDEO LINK]
-**Example attestation on Solana:** [ADD EXPLORER LINK]
+**Demo video (under 3 min):** [ADD VIDEO LINK]
+**Example attestation on Solana (devnet):** [snapshot 20261204T203754Z, the memo in Solana Explorer](https://explorer.solana.com/tx/5FezyVKmwKPJQ17cgzQtPgve3ZciZGsLhu3YPEKjouwemNUMNFUmT5ZufkTA98JYVzHsgA7VGsiRyCffRpKw3nJp?cluster=devnet)
 
 ## The problem
 

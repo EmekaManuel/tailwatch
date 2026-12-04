@@ -2,8 +2,9 @@
 
 ## Before recording
 
-1. Fund the devnet attestation address shown in the app at https://faucet.solana.com, then run
-   `npm run attest`. Check that **Verify** shows MATCH and the Explorer link opens.
+1. Check that **Verify** shows MATCH on the latest live snapshot and the Explorer link opens. The
+   devnet wallet was funded on 4 December 2026; if a snapshot is unattested, top it up at
+   https://faucet.solana.com and run `npm run attest`.
 2. Collect real history. Leave the live app running with `REFRESH_MINUTES=360 npm start` for as many
    days as possible before recording. With a week of snapshots, trends and sparklines fill in.
 3. Open two tabs: the live app (`npm start`, port 8787) and the demo
@@ -42,14 +43,14 @@ npm run verify
    inactivity. Data by CoinGecko API.
 3. Flags come with evidence, other explanations and on-chain checks, and a watchlist shows whether
    things improve. [ATTACH docs/segment-evidence.png]
-4. Don't take my word for when something was flagged: [ADD EXPLORER LINK] [ADD VIDEO LINK]
+4. Don't take my word for when something was flagged: https://explorer.solana.com/tx/5FezyVKmwKPJQ17cgzQtPgve3ZciZGsLhu3YPEKjouwemNUMNFUmT5ZufkTA98JYVzHsgA7VGsiRyCffRpKw3nJp?cluster=devnet
+   [ADD VIDEO LINK]
 
 ## Before you submit
 
 - [ ] Re-read the Superteam Earn listing for tracks, rules and required fields.
 - [ ] Claim Analyst access by **12 Dec 2026, 23:59 UTC** if you have not.
 - [ ] **Make the GitHub repository public** (it is private now), after `npm run check-secrets` passes.
-- [ ] Add the video and Explorer links to `SUBMISSION.md` and the thread.
-- [ ] Retake `docs/dashboard.png` once the snapshot shows "Attested on Solana".
+- [ ] Add the video link to `SUBMISSION.md` and the thread.
 - [ ] Update the figures if you quote a newer snapshot.
 - [ ] Submit before **15 Dec 2026, 23:59 UTC**.

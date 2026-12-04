@@ -1,0 +1,19 @@
+{
+  "universe": {
+    "category": "solana-ecosystem",
+    "exclude": ["stablecoins", "wrapped-tokens"]
+  },
+  "segments": [
+    { "key": "memecoins", "name": "Memecoins", "match": ["solana-meme-coins"] },
+    { "key": "pumpfun", "name": "Pump.fun launches", "match": ["pump-fun"] },
+    { "key": "defi", "name": "DeFi", "match": ["decentralized-finance-defi"] },
+    { "key": "dex", "name": "DEX & AMMs", "match": ["decentralized-exchange"] },
+    { "key": "lending", "name": "Lending", "match": ["lending-borrowing"] },
+    { "key": "lst", "name": "Liquid staking", "match": ["liquid-staking-tokens", "liquid-staking-governance-tokens"] },
+    { "key": "ai", "name": "AI & agents", "match": ["artificial-intelligence", "ai-agents"] },
+    { "key": "depin", "name": "DePIN", "match": ["depin"] },
+    { "key": "gaming", "name": "Gaming", "match": ["gaming"] },
+    { "key": "rwa", "name": "RWA", "match": ["real-world-assets-rwa"] },
+    { "key": "infra", "name": "Infrastructure", "match": ["infrastructure"] }
+  ]
+}

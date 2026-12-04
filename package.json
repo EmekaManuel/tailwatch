@@ -1,0 +1,25 @@
+{
+  "name": "chain-health-radar",
+  "version": "1.0.0",
+  "description": "An early-warning radar for the Solana ecosystem, built on the CoinGecko API, with snapshot fingerprints attested on Solana.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "demo": "node src/server.js --demo",
+    "refresh": "node src/cli.js refresh",
+    "attest": "node src/cli.js attest",
+    "verify": "node src/cli.js verify",
+    "brief": "node src/cli.js brief",
+    "test": "node --test test/*.test.js",
+    "check-secrets": "sh scripts/check-secrets.sh"
+  },
+  "dependencies": {
+    "@solana/web3.js": "^1.99.0",
+    "bs58": "^6.0.0"
+  }
+}

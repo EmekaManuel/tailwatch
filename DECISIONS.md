@@ -40,6 +40,7 @@ benchmark turnover and bridged majors would dominate several segments. So:
 | "About 7 days ago" | The snapshot nearest to 7 days old, accepted only between 3.5 and 10.5 days old |
 | Flag confidence | The segment's confidence, lowered to Low when the component rests on fewer than 5 samples |
 | Trend | Improving at +5 or more, Worsening at -5 or less, otherwise Stable |
+| Saturated ramps | On live data about 70% of tokens are dormant or thin, so those components sit at or near full stress for most segments. The spec's starting ramps are kept, and the Methodology page says so |
 
 ## Solana attestation
 
@@ -50,6 +51,26 @@ benchmark turnover and bridged majors would dominate several segments. So:
 | Verify | Recomputes the hash from the stored file, reads the memo from the transaction, and also checks the recorded signer |
 | Retry | A refresh attests the new snapshot and up to 4 older unattested ones. A transaction that was sent but not confirmed is checked before anything is re-sent |
 | Devnet airdrop | On 4 Dec 2026 `api.devnet.solana.com` answered airdrops with `410 Gone: The RPC faucet is closed on this cluster`. The app still tries, then asks you to fund the address at https://faucet.solana.com |
+
+## Server and interface
+
+| Topic | Choice |
+|---|---|
+| Routes beyond the spec | `POST /api/attest`, `GET /api/refresh` (progress) and `GET /api/methodology` |
+| Refresh | `POST /api/refresh` answers 202 and runs in the background; `?wait=1` waits. A 30s cooldown (`REFRESH_COOLDOWN_SECONDS`) guards the call budget |
+| Safety | Binds to 127.0.0.1; writes from another origin are refused; `READ_ONLY=1` refuses all writes; strict content security policy |
+| Token table | Shows 24h trades in the top pool in place of a last-trade time, which the API does not return |
+| Extra files | `public/ui.js`, `public/charts.js`, `src/refresh.js` |
+| Extra settings | `SOLANA_ATTEST`, `DATA_DIR`, `CG_BASE_URL`, `CG_PER_MINUTE`, `UNIVERSE_PAGES`, `SEGMENT_PAGES`, `HISTORY_TOP_N`, `MAX_ONCHAIN_TOKENS`, `SEGMENTS_FILE` |
+
+## Demo mode
+
+| Topic | Choice |
+|---|---|
+| Attribution | A "SAMPLE DATA" chip replaces "Data by CoinGecko API", because none of it is CoinGecko data. No CoinGecko token links |
+| History | 31 daily snapshots, reseeded on every start, with three segments already on the watchlist |
+| Refresh | Moves the story forward one day; only the newest snapshot is attested |
+| Solana | Devnet only, never mainnet |
 
 ## Setup
 

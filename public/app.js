@@ -604,6 +604,7 @@ function tokenTable(segment) {
         );
       }),
     );
+    if (!rows.length) body.append(h('tr', null, h('td', { class: 'muted', colspan: COLUMNS.length }, q ? 'No token matches that filter.' : 'No tokens in this segment.')));
     head.replaceChildren(
       ...COLUMNS.map(([key, label]) =>
         h(

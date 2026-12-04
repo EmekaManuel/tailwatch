@@ -25,7 +25,7 @@ benchmark turnover and bridged majors would dominate several segments. So:
 - **Universe** = `solana-ecosystem` pages (8 × 250) plus members of configured segment categories that have a Solana mint.
 - **Excluded categories** (set in `config/segments.json`): `stablecoins`, `wrapped-tokens`.
 - **Mostly-off-Solana tokens** are excluded: market cap of at least $5M and a Solana-side supply value under 5% of it. The value is `fdv_usd` on-chain, or `normalized_total_supply` × CoinGecko price when a mint has no DEX price (OHM has 9.5 tokens on Solana against a $218M cap; BUIDL, with 24% of its cap issued on Solana and no pools, is kept). In the live data this separates LINK, AAVE, SUSHI and PAXG (about 0-1%) from native Solana tokens (about 90% or more).
-- First live run: 2,872 tokens kept; 69 off-Solana, 61 stablecoin and 20 wrapped tokens excluded.
+- Live run on 4 Dec 2026: 2,823 tokens kept; 119 off-Solana (many of them tokenized stocks and funds mostly issued elsewhere), 61 stablecoin and 20 wrapped tokens excluded.
 
 ## Scoring model
 

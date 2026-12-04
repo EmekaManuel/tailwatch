@@ -131,7 +131,8 @@ export function createClient({
       if (!failure && response.ok) {
         let body;
         try {
-          body = JSON.parse(text);
+          // Redacted before parsing: even an echoed key must not reach a snapshot or a response.
+          body = JSON.parse(redact(text, apiKey));
         } catch {
           failure = 'response was not valid JSON';
         }

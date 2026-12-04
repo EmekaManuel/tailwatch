@@ -135,7 +135,7 @@ function heatRow(segment, index, { benchmark = false } = {}) {
     h(
       'td',
       { class: `heat overall ${status.cls}`, id: `heat-${segment.key}-overall`, role: 'gridcell', tabindex: -1, 'aria-label': `${name}: ${segment.score} ${segment.status}, overall health`, style: heatStyle(segment.score) },
-      h('span', { class: 'cell' }, statusIcon(segment.status, 11), h('strong', { class: 'num' }, segment.score ?? '–'), h('span', { class: 'word' }, segment.status)),
+      h('span', { class: 'cell' }, statusIcon(segment.status, 11), h('strong', { class: 'num' }, segment.score ?? '–'), ' ', h('span', { class: 'word' }, segment.status)),
     ),
     INDICATORS.map(([key]) => heatCell(segment, name, segment.indicators.find((i) => i.key === key))),
     h('td', { class: 'conf' }, confidenceMeter(segment.confidence, { label: segment.confidence === 'Medium' ? 'Med' : segment.confidence, title: `${segment.confidence} confidence · ${segment.tokenCount} tokens` })),

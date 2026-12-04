@@ -727,7 +727,7 @@ table.doc td .num { white-space: nowrap; }
 @media (max-width: 560px) {
   :root { --sticky: 164px; }
   .sample-bar > span { display: none; }
-  .jump, .chip.cluster, .top-actions kbd { display: none; }
+  .top-actions .jump, .chip.cluster, .top-actions kbd { display: none; }
   .topbar nav a { padding: 0 6px; font-size: var(--t-xs); }
   .topbar nav a.active::after { left: 6px; right: 6px; }
   .topbar .badge { padding: 0 4px; }

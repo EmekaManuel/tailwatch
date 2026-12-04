@@ -473,9 +473,22 @@ export function scoreGroup({ key, name, tokens, bench = null, reference = null, 
     confidence,
     coverage: { onchain: metrics.coverage.onchain, history: metrics.coverage.history },
     totals: metrics.totals,
+    performance: performanceOf(tokens),
     indicators,
     flags,
     metrics,
+  };
+}
+
+/** Recent price performance, and how much of the group is a single token. */
+function performanceOf(tokens) {
+  const priced = tokens.filter((t) => isNumber(t.change7d) && t.marketCap > 0);
+  const largest = [...tokens].sort(byCapDesc)[0];
+  const total = sum(tokens.map((t) => t.marketCap ?? 0));
+  return {
+    change7d: weightedMean(priced.map((t) => [Math.min(t.change7d, THRESHOLDS.maxTokenGainPct), t.marketCap])),
+    samples7d: priced.length,
+    leader: largest && total > 0 ? { symbol: largest.symbol, share: (largest.marketCap ?? 0) / total } : null,
   };
 }
 

@@ -1,10 +1,10 @@
 // Investigation briefs (Markdown or printable HTML) and the CSV export of token tables.
 import { formatValue, THRESHOLDS } from './score.js';
 import { explorerUrl } from './attest.js';
+import { buildInsights } from './insights.js';
+import { ATTRIBUTION, SAMPLE_NOTICE, DISCLAIMER } from './notices.js';
 
-export const ATTRIBUTION = 'Data by CoinGecko API';
-export const SAMPLE_NOTICE = 'SAMPLE DATA, not real market data';
-export const DISCLAIMER = 'Market signals from CoinGecko API are indicators, not proof of on-chain activity or project health.';
+export { ATTRIBUTION, SAMPLE_NOTICE, DISCLAIMER };
 
 export const LIMITS = [
   'CoinGecko category membership is curated and incomplete. Segments are only as good as the categories.',
@@ -150,6 +150,8 @@ export function ecosystemBrief(record, { watches = [] } = {}) {
   const counts = Object.entries(record.ecosystem.statusCounts).filter(([, n]) => n > 0).map(([label, n]) => `${n} ${label}`);
   return [
     ...header(record, 'ecosystem brief'),
+    { h2: 'What the numbers say' },
+    { ul: buildInsights(record).map((i) => `${i.title}: ${i.text}`) },
     { h2: 'Summary' },
     {
       ul: [

@@ -325,6 +325,29 @@ function scopeCard() {
   );
 }
 
+function readoutCard() {
+  const { snapshot } = state.data;
+  if (!snapshot.insights.length) return null;
+  const copy = () =>
+    navigator.clipboard
+      .writeText(snapshot.share)
+      .then(() => toast('Post copied', 'ok'))
+      .catch(() => showModal('Copy this post', h('p', null, snapshot.share)));
+  return h(
+    'section',
+    { class: 'card readout' },
+    h('div', { class: 'card-head' }, h('h2', null, 'What this snapshot says'), h('button', { class: 'ghost small', id: 'share-button', onclick: copy, title: snapshot.share }, 'Copy as post')),
+    h(
+      'ul',
+      null,
+      snapshot.insights.map((i) => {
+        const body = [h('b', null, i.title), h('span', null, i.text)];
+        return h('li', null, i.segmentKey ? h('button', { class: 'insight', onclick: () => openSegment(i.segmentKey) }, body) : h('div', { class: 'insight' }, body));
+      }),
+    ),
+  );
+}
+
 function alertsCard() {
   const { snapshot } = state.data;
   const icon = (a) => (a.type === 'new_flag' ? h('span', { class: 'alert-icon flag', 'aria-label': 'New flag' }, '⚑') : h('span', { class: `alert-icon ${a.direction}`, 'aria-label': a.direction === 'worse' ? 'Status worse' : 'Status better' }, a.direction === 'worse' ? '▼' : '▲'));
@@ -397,7 +420,7 @@ function radarPage() {
   const { snapshot } = state.data;
   if (!snapshot) return emptyState();
   return [
-    h('div', { class: 'overview' }, h('div', { class: 'col' }, hero(), heatmap()), h('div', { class: 'col side' }, scopeCard(), alertsCard())),
+    h('div', { class: 'overview' }, h('div', { class: 'col' }, hero(), heatmap()), h('div', { class: 'col side' }, readoutCard(), scopeCard(), alertsCard())),
     watchTeaser(),
     h('h2', { class: 'section-title' }, 'Segments'),
     h('div', { class: 'segment-grid' }, byWorst(snapshot.segments).map(segmentCard)),

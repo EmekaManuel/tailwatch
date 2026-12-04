@@ -10,6 +10,7 @@ import { THRESHOLDS } from './score.js';
 import { attestPending, verifySnapshot, explorerUrl, explorerAddressUrl, safeMessage } from './attest.js';
 import { redact } from './coingecko.js';
 import { ATTRIBUTION, SAMPLE_NOTICE, DISCLAIMER, LIMITS, segmentBrief, ecosystemBrief, toMarkdown, toHtml, tokensCsv } from './brief.js';
+import { buildInsights, shareText } from './insights.js';
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -18,6 +19,7 @@ const MIME = {
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
   '.ico': 'image/x-icon',
+  '.woff2': 'font/woff2',
 };
 
 const SECURITY_HEADERS = {
@@ -162,6 +164,8 @@ export function createApp(config, options = {}) {
       benchmark: compact(record.benchmark),
       segments: record.segments.map(compact),
       alerts: record.alerts,
+      insights: buildInsights(record),
+      share: shareText(record, { url: record.attestation?.status === 'attested' ? attestationView(record).explorerUrl : null }),
       attestation: attestationView(record),
       snapshotCount: history.length,
     };
@@ -325,7 +329,10 @@ export function createApp(config, options = {}) {
     } catch {
       throw new HttpError(404, 'Not found');
     }
-    send(res, 200, body, { 'content-type': MIME[path.extname(file)] ?? 'application/octet-stream', 'cache-control': 'no-cache' });
+    const type = path.extname(file);
+    // Font files never change under the same name; everything else is revalidated.
+    const cache = type === '.woff2' ? 'public, max-age=31536000, immutable' : 'no-cache';
+    send(res, 200, body, { 'content-type': MIME[type] ?? 'application/octet-stream', 'cache-control': cache });
   }
 
   async function handle(req, res) {

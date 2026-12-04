@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT } from '../src/config.js';
 import { seedDemo } from '../src/demo.js';
-import { testConfig, startApp } from './app-harness.js';
+import { testConfig, startApp, filesUnder } from './app-harness.js';
 
 async function demoApp(options = {}, env = {}) {
   const config = testConfig({ demo: true, env });
@@ -65,7 +65,7 @@ test('without a key, refresh explains what to set; a second refresh waits for th
 });
 
 test('shipped text keeps to neutral language', () => {
-  const files = ['src', 'public', 'config'].flatMap((d) => fs.readdirSync(path.join(ROOT, d)).map((f) => path.join(ROOT, d, f)));
+  const files = ['src', 'public', 'config'].flatMap((d) => filesUnder(path.join(ROOT, d))).filter((f) => /\.(js|json|html|css|svg|md|txt)$/.test(f));
   for (const doc of ['README.md', 'SUBMISSION.md', 'DEMO_SCRIPT.md']) if (fs.existsSync(path.join(ROOT, doc))) files.push(path.join(ROOT, doc));
   for (const file of files) assert.doesNotMatch(fs.readFileSync(file, 'utf8'), /\b(dying|rug|rugged|rugpull|proven)\b/i, file);
 });

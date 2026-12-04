@@ -202,6 +202,13 @@ footer > div:first-child { display: flex; align-items: center; gap: 12px; flex-w
 .blip:hover .dot, .blip:focus-visible .dot { stroke: var(--ink); }
 @keyframes ping { 0% { transform: scale(1); opacity: 0.9; } 100% { transform: scale(2.6); opacity: 0; } }
 
+.readout ul { list-style: none; margin: 0 -8px -6px; padding: 0; }
+.insight { display: flex; flex-direction: column; gap: 1px; width: 100%; text-align: left; white-space: normal; background: transparent; border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 6px 8px; font: inherit; font-weight: 400; color: inherit; }
+button.insight:hover { background: var(--surface-2); }
+.insight b { font-size: 12.5px; }
+.insight span { color: var(--ink-2); font-size: 12px; line-height: 1.4; }
+button.small { font-size: 12px; padding: 3px 9px; }
+
 .alerts { flex: 1; position: relative; min-height: 232px; }
 .alerts ul { position: absolute; inset: 46px 7px 8px; overflow: auto; list-style: none; margin: 0; padding: 0; }
 .alerts > p { padding-top: 6px; }
@@ -413,8 +420,8 @@ table.doc th { color: var(--ink-2); font-weight: 600; }
 /* ---------- responsive ---------- */
 @media (max-width: 1180px) {
   .overview { grid-template-columns: minmax(0, 1fr); }
-  .col.side { flex-direction: row; }
-  .col.side > * { flex: 1; min-width: 0; }
+  .col.side { flex-direction: row; flex-wrap: wrap; }
+  .col.side > * { flex: 1 1 320px; min-width: 0; }
   .alerts { min-height: 320px; }
 }
 @media (max-width: 860px) {

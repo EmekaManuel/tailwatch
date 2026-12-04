@@ -75,6 +75,7 @@ export function marketToken(row, mint = null) {
     symbol: String(row.symbol ?? '').toUpperCase(),
     name: String(row.name ?? row.id),
     rank: num(row.market_cap_rank),
+    price: positive(row.current_price),
     marketCap: positive(row.market_cap),
     volume24h: num(row.total_volume),
     change24h: num(row.price_change_percentage_24h_in_currency ?? row.price_change_percentage_24h),
@@ -98,6 +99,7 @@ export function onchainRecord(item, poolsById = new Map()) {
     volume24h: num(a.volume_usd?.h24),
     marketCap: num(a.market_cap_usd),
     supplyValue: num(a.fdv_usd),
+    supply: num(a.normalized_total_supply),
     topPool: top?.address ?? null,
     topPoolName: top?.name ?? null,
     trades24h: buys === null && sells === null ? null : (buys ?? 0) + (sells ?? 0),
@@ -112,10 +114,17 @@ export function dailyVolumes(chart) {
   return points.slice(-31).map((p) => num(p[1]));
 }
 
+/** Value of the supply that exists on Solana: from the chain, or supply × price when it has no on-chain price. */
+export function solanaSupplyValue(token) {
+  const { supplyValue, supply } = token.onchain ?? {};
+  if (supplyValue > 0) return supplyValue;
+  return supply > 0 && token.price > 0 ? supply * token.price : null;
+}
+
 export function isMostlyElsewhere(token, rules = UNIVERSE_RULES) {
-  const supply = token.onchain?.supplyValue;
-  if (!token.marketCap || token.marketCap < rules.bridgedMinMarketCap || !(supply > 0)) return false;
-  return supply / token.marketCap < rules.bridgedMinSupplyShare;
+  if (!token.marketCap || token.marketCap < rules.bridgedMinMarketCap) return false;
+  const value = solanaSupplyValue(token);
+  return value !== null && value / token.marketCap < rules.bridgedMinSupplyShare;
 }
 
 const byMarketCap = (tokens) => (a, b) => (tokens[b]?.marketCap ?? 0) - (tokens[a]?.marketCap ?? 0) || a.localeCompare(b);

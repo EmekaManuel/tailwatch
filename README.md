@@ -4,7 +4,7 @@ An early-warning radar for the Solana ecosystem. It reads CoinGecko API market a
 data, flags the segments that look like they are weakening, tracks whether they recover, and writes
 each snapshot's fingerprint to Solana so that anyone can check what was flagged and when.
 
-![Dashboard on live data: segment heatmap, radar scope and alerts](docs/dashboard.png)
+![Dashboard on live data: ecosystem health, segment heatmap, the written reading and alerts](docs/dashboard.png)
 
 *Live data, 4 Dec 2026. Data by CoinGecko API.*
 
@@ -35,11 +35,15 @@ client throttles to 25 calls a minute, so expect a first refresh of several minu
 
 | Screen | What it answers |
 |---|---|
-| **Radar** | Which of 11 Solana segments look weakest right now, on four indicators, with confidence and new alerts |
-| **Segment detail** | Why: each flag with its value, the benchmark, other possible explanations and what to check on-chain; score history, concentration, every token |
+| **Radar** | Which of 11 Solana segments look weakest right now, on four indicators, with confidence, a plain-language reading you can copy as a post, and an alerts timeline |
+| **Segment detail** | Why: its shape against the benchmark, score history and liquidity concentration; each flag with its value, the benchmark, other possible explanations and what to check on-chain; every indicator component; every token |
 | **Watchlist** | Whether the segments you marked as investigating are improving, unchanged or deteriorating since you marked them |
 | **Methodology** | Every threshold and weight in use, the cleaning rules, category mapping and limits |
 | **Briefs and CSV** | A printable or Markdown brief per segment or for the ecosystem, and the token table as CSV |
+
+Keyboard: `/` or `⌘K` jumps to a segment, `j` `k` and the arrows move through the heatmap, `Enter`
+opens, `Esc` closes, `r` refreshes. It also works on a phone, and status is shown by shape and word
+as well as colour.
 
 ![Segment flags with evidence](docs/segment-evidence.png)
 
@@ -157,6 +161,11 @@ captured from the real API. Solana is replaced by a test double there.
 | `data/` | Snapshots, watchlist, cache, devnet keypair (git-ignored) |
 
 Runtime dependencies: `@solana/web3.js@1` and `bs58`.
+
+## Built during the hackathon
+
+Everything here was written for The Long Tail hackathon (CoinGecko API × Superteam). The first
+commit is dated 4 December 2026.
 
 ## Limits
 

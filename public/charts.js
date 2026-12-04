@@ -177,9 +177,11 @@ export function historyChart(history, { watchedSince = null, flagTitle = (id) =>
     { label: 'Stressed', at: 0, mid: 18 },
   ];
   const ticks = Math.min(5, data.length);
+  // Within two days a date would repeat along the axis: show the time instead.
+  const tickLabel = span < 2 * 86_400_000 ? (iso) => new Date(iso).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) : day;
   const xLabels = Array.from({ length: ticks }, (_, k) => {
     const t = t0 + (span * k) / (ticks - 1);
-    return s('text', { x: x(t), y: height - 6, class: 'tick', 'text-anchor': k === 0 ? 'start' : k === ticks - 1 ? 'end' : 'middle' }, day(new Date(t).toISOString()));
+    return s('text', { x: x(t), y: height - 6, class: 'tick', 'text-anchor': k === 0 ? 'start' : k === ticks - 1 ? 'end' : 'middle' }, tickLabel(new Date(t).toISOString()));
   });
 
   const marks = data

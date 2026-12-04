@@ -59,8 +59,8 @@ benchmark turnover and bridged majors would dominate several segments. So:
 | Routes beyond the spec | `POST /api/attest`, `GET /api/refresh` (progress) and `GET /api/methodology` |
 | Refresh | `POST /api/refresh` answers 202 and runs in the background; `?wait=1` waits. A 30s cooldown (`REFRESH_COOLDOWN_SECONDS`) guards the call budget |
 | Safety | Binds to 127.0.0.1; writes from another origin are refused; `READ_ONLY=1` refuses all writes; strict content security policy |
-| Token table | Shows 24h trades in the top pool in place of a last-trade time, which the API does not return |
-| Extra files | `public/ui.js`, `public/charts.js`, `src/refresh.js` |
+| Token table | Shows 24h trades in the top pool in place of a last-trade time, which the snapshot does not hold |
+| Extra files | `src/refresh.js`, `src/insights.js`, `src/notices.js`, and the interface modules below |
 | Extra settings | `SOLANA_ATTEST`, `DATA_DIR`, `CG_BASE_URL`, `CG_PER_MINUTE`, `UNIVERSE_PAGES`, `SEGMENT_PAGES`, `HISTORY_TOP_N`, `MAX_ONCHAIN_TOKENS`, `SEGMENTS_FILE` |
 
 ## Demo mode
@@ -71,6 +71,22 @@ benchmark turnover and bridged majors would dominate several segments. So:
 | History | 31 daily snapshots, reseeded on every start, with three segments already on the watchlist |
 | Refresh | Moves the story forward one day; only the newest snapshot is attested |
 | Solana | Devnet only, never mainnet |
+
+## Interface redesign
+
+| Topic | Choice |
+|---|---|
+| Modules | `app.js` (boot, routing, keys), `core.js` (state), `ui.js` (components), `charts.js`, `shell.js` (frame and banners), `overlay.js` (focus trap), `actions.js`, and one file per view. Still plain ES modules with no build step |
+| Type | Geist and Geist Mono, self-hosted in `public/fonts/` under the OFL. `src/server.js` serves `.woff2` with a long cache |
+| Radar motif | A small sweep with one blip per segment sits in the header. The heatmap is the main reading surface |
+| Status | Four shapes (circle, half circle, triangle, square) plus a word, so it reads in greyscale |
+| Segment sheet | Four tabs (Overview, Flags, Indicators, Tokens). It carries its own sample bar, disclaimer and attribution, because it covers the page's |
+| Alerts | The latest alerts first, then earlier ones rebuilt from each segment's history |
+| Heatmap tooltips | The driving component comes from the segment detail, fetched on demand and cached per snapshot |
+| Reading and share text | `/api/latest` gained `insights` and `share`, computed on the server from the same snapshot |
+| Printed brief | `src/brief.js` renders a white report with a masthead and a running footer; sample briefs are never attributed to CoinGecko |
+| Stop watching | Asks first, because the baseline is discarded |
+| Social card | `public/og.png` carries no data. `og:image` is a relative path: set an absolute URL if the app is hosted |
 
 ## Setup
 

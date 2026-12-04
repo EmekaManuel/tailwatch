@@ -1,27 +1,30 @@
-# Demo video script (2 minutes)
+# Demo video script (under 3 minutes)
 
 ## Before recording
 
 1. Fund the devnet attestation address shown in the app at https://faucet.solana.com, then run
    `npm run attest`. Check that **Verify** shows MATCH and the Explorer link opens.
 2. Collect real history. Leave the live app running with `REFRESH_MINUTES=360 npm start` for as many
-   days as possible before recording.
+   days as possible before recording. With a week of snapshots, trends and sparklines fill in.
 3. Open two tabs: the live app (`npm start`, port 8787) and the demo
    (`PORT=8788 npm run demo`). The watchlist part uses the demo unless your live history already
    shows a clear change.
-4. Browser at 1280×720 or 1920×1080, zoom 100%, `.env` and terminal history out of frame.
-5. Numbers below are from 4 December 2026. **Read what is on screen on the day.**
+4. Browser at 1440×900 or 1920×1080, zoom 100%, `.env` and terminal history out of frame. Reload
+   just before recording so the opening motion plays.
+5. Useful keys: `/` jumps to a segment, `j` and `k` move through the heatmap, `Esc` closes.
+6. Numbers below are from the 4 December 2026, 20:37 UTC snapshot. **Read what is on screen on the
+   day.**
 
 ## Script
 
 | Time | On screen | Say |
 |---|---|---|
-| 0:00-0:10 | Live dashboard | "Solana has thousands of small tokens. Which corners are getting quiet? Chain Health Radar is a smoke detector for the ecosystem, built on the CoinGecko API." |
-| 0:10-0:30 | Heatmap, then the radar scope | "Eleven segments, worst first, across about 2,800 tokens. Four indicators: value, activity, concentration, depth. Today Lending scores lowest at 23, against 49 for Solana as a whole." |
-| 0:30-1:00 | Click Lending. Radar shape, then a flag; expand "Possible explanations and on-chain checks"; scroll to concentration and tokens | "Every flag shows its evidence against the benchmark. Liquidity here behaves as if only 1.3 projects hold it. This is an indicator, not proof, so it lists other explanations, what to check on-chain, and how confident we are: medium, because the segment is small." |
-| 1:00-1:25 | Mark as investigating on live. Switch to the demo tab, Watchlist, with the SAMPLE DATA banner visible | "I mark it as investigating, and that score becomes the baseline. To show what happens over weeks, here is the demo, on clearly labelled sample data: Gaming was flagged 18 days ago and has recovered; DePIN has deteriorated; Lending has not moved. Scan, flag, investigate, watch, see whether it improved." |
-| 1:25-1:45 | Back to the live tab. Attestation panel, Explorer link, then Verify | "Each snapshot is hashed and written to Solana with the Memo program. Here is the transaction on Explorer. Verify recomputes the hash from the stored data and compares: MATCH. Nobody can quietly rewrite what we flagged, or when." |
-| 1:45-2:00 | Export brief | "For grant programs, ecosystem teams and researchers: a ranked list of where to look next, a brief with the caveats built in, and a record anyone can check." |
+| 0:00-0:20 | Live dashboard, header | "Solana has thousands of small tokens. Which corners are getting quiet? Chain Health Radar is a smoke detector for the ecosystem, built on the CoinGecko API. Today the ecosystem scores 48 out of 100 across about 2,800 tokens: weakening." |
+| 0:20-0:50 | Heatmap, hover one cell, then "What this snapshot says" | "Eleven segments, worst first, on four indicators: value, activity, concentration, depth. And it says what the numbers mean: about 7 in 10 tokens had almost no on-chain trading in the last day. Over seven days, AI and agents did worst, and that is mostly one token." |
+| 0:50-1:30 | Click Lending. Overview: shape and concentration. Flags tab: open "Could mean" and "Check on-chain" | "Lending reads weakest, at 23. Against the benchmark you can see where. Its on-chain liquidity behaves as if only 1.3 projects exist. Each flag shows the evidence, other explanations, what to check on-chain and how confident we are: medium, because the segment is small. These are indicators, not proof." |
+| 1:30-1:55 | "Mark as investigating", type a note, save. Switch to the demo tab, Watchlist, SAMPLE DATA bar visible | "I mark it as investigating, and today's score becomes the baseline. To show what happens over weeks, this is the demo, on clearly labelled sample data: Gaming recovered, DePIN deteriorated, Lending has not moved. Scan, flag, investigate, watch, see whether it improved." |
+| 1:55-2:30 | Live tab. "Attested on Solana", open Explorer, then Verify | "Each snapshot is hashed and written to Solana with the Memo program. Here is the transaction on Explorer. Verify recomputes the hash from the stored data and compares the two, side by side: match. What we flagged, and when, cannot be quietly rewritten." |
+| 2:30-2:50 | Export, segment brief; then "Copy as post" | "For grant programs, ecosystem teams and researchers: a ranked list of where to look next, a printable brief with the caveats built in, a post ready to share, and a record anyone can check." |
 
 ## Optional terminal shot
 
@@ -32,9 +35,9 @@ npm run verify
 ## X thread draft
 
 1. Which parts of Solana are getting quiet? I built Chain Health Radar for the Long Tail hackathon:
-   segment health from the @coingecko API, with each snapshot fingerprinted on Solana.
-   @SuperteamEarn [ATTACH docs/dashboard.png]
-2. One finding from 4 Dec: about 7 in 10 of some 2,800 Solana tokens had under $1k of on-chain
+   segment health from the CoinGecko API, with each snapshot fingerprinted on Solana.
+   @coingecko_api @superteam [ATTACH docs/dashboard.png]
+2. One reading from 4 Dec: about 7 in 10 of some 2,800 Solana tokens had under $1k of on-chain
    volume in 24h, or no trade in their top pool. An indicator worth investigating, not proof of
    inactivity. Data by CoinGecko API.
 3. Flags come with evidence, other explanations and on-chain checks, and a watchlist shows whether
@@ -44,7 +47,9 @@ npm run verify
 ## Before you submit
 
 - [ ] Re-read the Superteam Earn listing for tracks, rules and required fields.
+- [ ] Claim Analyst access by **12 Dec 2026, 23:59 UTC** if you have not.
 - [ ] **Make the GitHub repository public** (it is private now), after `npm run check-secrets` passes.
 - [ ] Add the video and Explorer links to `SUBMISSION.md` and the thread.
+- [ ] Retake `docs/dashboard.png` once the snapshot shows "Attested on Solana".
 - [ ] Update the figures if you quote a newer snapshot.
 - [ ] Submit before **15 Dec 2026, 23:59 UTC**.

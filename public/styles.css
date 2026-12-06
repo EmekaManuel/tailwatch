@@ -291,8 +291,8 @@ body:not([data-page="radar"]) .backdrop { height: 420px; opacity: 0.5; }
 .brand:hover { text-decoration: none; }
 .brand-text { font-size: var(--t-md); font-weight: 600; letter-spacing: -0.015em; white-space: nowrap; }
 .glyph-tile { fill: url(#glyph-grad); }
-.glyph-ring { fill: none; stroke: rgba(8, 9, 12, 0.55); stroke-width: 1.6; }
-.glyph-wedge { fill: rgba(8, 9, 12, 0.6); }
+.glyph-curve { fill: none; stroke: #08090c; stroke-width: 2.6; stroke-linecap: round; }
+.glyph-ping { fill: none; stroke: rgba(8, 9, 12, 0.5); stroke-width: 1.4; }
 .glyph-core { fill: #08090c; }
 .nav-links { display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 999px; background: rgba(255, 255, 255, 0.035); border: 1px solid rgba(255, 255, 255, 0.05); }
 .nav-link { display: inline-flex; align-items: center; gap: var(--s2); min-height: 36px; padding: 0 var(--s4); border-radius: 999px; color: var(--ink-2); font-size: var(--t-sm); font-weight: 500; transition: background var(--fast), color var(--fast); }

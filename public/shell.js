@@ -8,9 +8,9 @@ export const glyph = (size = 28) =>
     { class: 'glyph', viewBox: '0 0 32 32', width: size, height: size, 'aria-hidden': 'true' },
     s('defs', null, s('linearGradient', { id: 'glyph-grad', x1: 0, y1: 0, x2: 1, y2: 1 }, s('stop', { offset: '0', 'stop-color': '#9945ff' }), s('stop', { offset: '1', 'stop-color': '#14f195' }))),
     s('rect', { x: 0.5, y: 0.5, width: 31, height: 31, rx: 9, class: 'glyph-tile' }),
-    s('circle', { cx: 16, cy: 16, r: 9.5, class: 'glyph-ring' }),
-    s('path', { d: 'M16 16V6.5A9.5 9.5 0 0 1 24.2 11.2Z', class: 'glyph-wedge' }),
-    s('circle', { cx: 16, cy: 16, r: 2, class: 'glyph-core' }),
+    s('path', { d: 'M7 7.5C8 15.5 10.5 20.6 15 21.7c2.6.6 5 .8 8 .8', class: 'glyph-curve' }),
+    s('circle', { cx: 23, cy: 22.5, r: 4.8, class: 'glyph-ping' }),
+    s('circle', { cx: 23, cy: 22.5, r: 2.2, class: 'glyph-core' }),
   );
 
 export const sampleBar = (app) =>

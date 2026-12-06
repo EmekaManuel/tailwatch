@@ -28,7 +28,7 @@ export async function startRefresh() {
 function paintProgress() {
   document.getElementById('progress')?.replaceWith(progressBar(state.data.refresh));
   document.getElementById('refresh-button')?.replaceWith(refreshButton(startRefresh));
-  const badge = document.querySelector('.overview-card .attest');
+  const badge = document.querySelector('.ov-attest .attest');
   if (badge && /attest/i.test(state.data.refresh.stage ?? '')) badge.replaceWith(attestationBadge(state.data.snapshot.attestation, state.data.snapshot.id, { compact: true }));
 }
 

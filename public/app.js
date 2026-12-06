@@ -1,5 +1,5 @@
 // Chain Health Radar front end: boot, routing and keyboard. No framework, no build step.
-import { h, api, isNum, statusIcon, tickTimes, hideTip, stateCard } from './ui.js';
+import { h, api, isNum, statusIcon, tickTimes, hideTip, stateCard, reducedMotion } from './ui.js';
 import { state, hooks, navigate, openSegment, segmentKey, pageName } from './core.js';
 import { openDialog, layerOpen, dialogOpen } from './overlay.js';
 import { chrome, footer, progressBar } from './shell.js';
@@ -14,8 +14,16 @@ const app = document.getElementById('app');
 function title() {
   const key = segmentKey();
   const segment = key && state.data.snapshot?.segments.find((s) => s.key === key);
-  const view = segment?.name ?? { watch: 'Watchlist', methodology: 'Methodology', radar: null }[pageName()];
+  const view = segment?.name ?? { watch: 'Watchlist', methodology: 'Methodology', radar: null, missing: 'Not found' }[pageName()];
   document.title = `${view ? `${view} · ` : ''}Chain Health Radar${state.data.app.mode === 'demo' ? ' (SAMPLE DATA)' : ''}`;
+}
+
+/** The nebula behind the radar: it plays only there, and never for people who asked for less motion. */
+function backdrop(page) {
+  const video = document.getElementById('backdrop-video');
+  if (!video) return;
+  if (page === 'radar' && !reducedMotion() && !document.hidden) video.play().catch(() => {});
+  else video.pause();
 }
 
 async function render() {
@@ -30,6 +38,8 @@ async function render() {
     } catch (err) {
       content = stateCard({ kind: 'error', title: 'Methodology did not load', body: err.message, actions: h('button', { type: 'button', class: 'primary', onclick: render }, 'Retry') });
     }
+  } else if (page === 'missing') {
+    content = stateCard({ kind: 'empty', title: 'There is no page at this address', body: `Nothing lives at ${location.pathname}. The radar, watchlist and methodology are in the bar at the top.`, actions: h('button', { type: 'button', class: 'primary', onclick: () => navigate('/') }, 'Back to the radar') });
   } else content = dashboard();
 
   const intro = state.intro && page === 'radar' && Boolean(state.data.snapshot);
@@ -37,6 +47,8 @@ async function render() {
   // Re-rendering must not move the page or drop the keyboard.
   const { scrollY } = window;
   const focused = app.contains(document.activeElement) ? document.activeElement.id : null;
+  document.body.dataset.page = page;
+  backdrop(page);
   app.replaceChildren(chrome({ onRefresh: startRefresh, onJump: jump }), main, footer());
   window.scrollTo(0, scrollY);
   if (focused) document.getElementById(focused)?.focus({ preventScroll: true });
@@ -63,6 +75,7 @@ async function route() {
     window.scrollTo(0, 0);
     if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
   }
+  document.querySelector('.chrome')?.replaceWith(chrome({ onRefresh: startRefresh, onJump: jump }));
   await syncDrawer();
   title();
 }
@@ -161,6 +174,9 @@ setInterval(async () => {
     /* the server may be restarting */
   }
 }, 30_000);
+
+document.addEventListener('visibilitychange', () => backdrop(pageName()));
+window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', () => backdrop(pageName()));
 
 async function boot() {
   app.querySelector('main')?.replaceChildren(dashboardSkeleton());

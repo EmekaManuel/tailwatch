@@ -14,15 +14,18 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#070b14">
+  <meta name="theme-color" content="#05040a">
   <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/media/nebula.jpg" as="image">
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
+  <div class="backdrop" aria-hidden="true">
+    <video id="backdrop-video" muted loop playsinline preload="auto" poster="/media/nebula.jpg"><source src="/media/nebula.mp4" type="video/mp4"></video>
+  </div>
   <div id="app">
-    <header class="chrome"><div class="topbar"></div><div class="disclaimer-bar"><p class="disclaimer">Market signals from CoinGecko API are indicators, not proof of on-chain activity or project health.</p></div></header>
-    <main></main>
+    <header class="chrome"><div class="navbar"></div></header><main></main>
   </div>
   <div id="overlay-root"></div>
   <div id="tooltip" role="tooltip" hidden></div>

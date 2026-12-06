@@ -69,3 +69,36 @@ test('shipped text keeps to neutral language', () => {
   for (const doc of ['README.md', 'SUBMISSION.md', 'DEMO_SCRIPT.md']) if (fs.existsSync(path.join(ROOT, doc))) files.push(path.join(ROOT, doc));
   for (const file of files) assert.doesNotMatch(fs.readFileSync(file, 'utf8'), /\b(dying|rug|rugged|rugpull|proven)\b/i, file);
 });
+
+test('a mistyped page address gets the app with a 404; missing files stay plain 404s', async () => {
+  const app = await demoApp();
+  try {
+    const page = await app.call('/does-not-exist', { headers: { accept: 'text/html' } });
+    assert.equal(page.status, 404);
+    assert.match(page.text, /<div id="app">/);
+    assert.equal((await app.call('/missing.js', { headers: { accept: 'text/html' } })).status, 404);
+    assert.equal((await app.call('/does-not-exist', { headers: { accept: 'application/json' } })).status, 404);
+    assert.equal((await app.call('/segment/defi', { headers: { accept: 'text/html' } })).status, 200);
+  } finally {
+    await app.close();
+  }
+});
+
+test('the backdrop video is served in byte ranges, as video players ask for it', async () => {
+  const app = await demoApp();
+  try {
+    const whole = await app.call('/media/nebula.mp4');
+    assert.equal(whole.status, 200);
+    assert.equal(whole.headers.get('content-type'), 'video/mp4');
+    assert.equal(whole.headers.get('accept-ranges'), 'bytes');
+    const size = fs.statSync(path.join(ROOT, 'public/media/nebula.mp4')).size;
+    const part = await app.call('/media/nebula.mp4', { headers: { range: 'bytes=0-99' } });
+    assert.equal(part.status, 206);
+    assert.equal(part.headers.get('content-range'), `bytes 0-99/${size}`);
+    assert.equal(part.headers.get('content-length'), '100');
+    assert.equal((await app.call('/media/nebula.mp4', { headers: { range: `bytes=${size + 10}-` } })).status, 416);
+    assert.equal((await app.call('/media/nebula.jpg')).headers.get('content-type'), 'image/jpeg');
+  } finally {
+    await app.close();
+  }
+});

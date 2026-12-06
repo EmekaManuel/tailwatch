@@ -36,7 +36,13 @@ export const FLAG_NAMES = {
 export const flagName = (id) => FLAG_NAMES[String(id).split(':')[1]] ?? String(id);
 
 export const segmentKey = () => location.pathname.match(/^\/segment\/([A-Za-z0-9_-]+)/)?.[1] ?? null;
-export const pageName = () => (location.pathname.startsWith('/watch') ? 'watch' : location.pathname.startsWith('/methodology') ? 'methodology' : 'radar');
+export function pageName() {
+  const path = location.pathname.replace(/\/$/, '') || '/';
+  if (path === '/watch') return 'watch';
+  if (path === '/methodology') return 'methodology';
+  if (path === '/' || /^\/segment\/[A-Za-z0-9_-]+$/.test(path)) return 'radar';
+  return 'missing';
+}
 
 export function navigate(path) {
   if (path !== location.pathname) history.pushState({}, '', path);

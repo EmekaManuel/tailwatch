@@ -1,50 +1,9 @@
-// Hand-rolled SVG charts: radar sweep, sparkline, spider, score history, concentration bar.
+// Hand-rolled SVG charts: sparkline, spider, score history, concentration bar.
 import { h, s, isNum, usd, day, dateTime, statusFor, STATUS, showTip, hideTip, withTip } from './ui.js';
 
 const polar = (cx, cy, r, angle) => [cx + r * Math.sin(angle), cy - r * Math.cos(angle)];
 const points = (list) => list.map((p) => p.map((v) => v.toFixed(1)).join(',')).join(' ');
 const clsFor = (score) => STATUS[statusFor(score)].cls;
-
-/** The header motif: a slow sweep over one blip per segment. Further from the centre is more stress. */
-export function radarSweep(segments, onOpen) {
-  const size = 168;
-  const c = size / 2;
-  const R = c - 4;
-  const radius = (score) => R * (0.16 + 0.8 * ((100 - score) / 100));
-  const step = (Math.PI * 2) / Math.max(1, segments.length);
-  const blips = segments.map((segment, i) => {
-    if (!isNum(segment.score)) return null;
-    const [x, y] = polar(c, c, radius(segment.score), i * step + step / 2);
-    const status = STATUS[segment.status] ?? STATUS['No data'];
-    const blip = s(
-      'g',
-      {
-        class: `blip ${status.cls}`,
-        tabindex: 0,
-        role: 'button',
-        'aria-label': `${segment.name}: ${segment.score}, ${segment.status}`,
-        onclick: () => onOpen(segment.key),
-        onkeydown: (e) => e.key === 'Enter' && onOpen(segment.key),
-      },
-      s('circle', { cx: x, cy: y, r: 11, class: 'hit' }),
-      segment.status === 'Stressed' && s('circle', { cx: x, cy: y, r: 7, class: 'halo' }),
-      s('g', { transform: `translate(${(x - 5.5).toFixed(1)} ${(y - 5.5).toFixed(1)}) scale(0.69)` }, status.glyph()),
-    );
-    return withTip(blip, [segment.name, `Health ${segment.score} · ${segment.status}`, `${segment.confidence} confidence`]);
-  });
-  return h(
-    'div',
-    { class: 'mini-radar' },
-    h('div', { class: 'radar-sweep', 'aria-hidden': 'true' }),
-    s(
-      'svg',
-      { viewBox: `0 0 ${size} ${size}`, role: 'group', 'aria-label': 'Radar: one mark per segment. Marks further from the centre are under more stress.' },
-      [1, 0.68, 0.36].map((k) => s('circle', { cx: c, cy: c, r: R * k, class: 'radar-ring' })),
-      s('path', { d: `M${c} ${c - R}V${c + R}M${c - R} ${c}H${c + R}`, class: 'radar-ring' }),
-      blips,
-    ),
-  );
-}
 
 export function sparkline(series, { width = 132, height = 36, label = 'Score history', draw = false } = {}) {
   const data = series.filter((p) => isNum(p.score));
@@ -160,9 +119,10 @@ export function historyChart(history, { watchedSince = null, flagTitle = (id) =>
   if (data.length < 2) {
     return h('p', { class: 'muted' }, 'Score history appears after the second snapshot.');
   }
-  const width = 640;
-  const height = 220;
-  const pad = { l: 28, r: 74, t: 16, b: 24 };
+  const small = window.innerWidth < 720;
+  const width = small ? 360 : 640;
+  const height = small ? 200 : 220;
+  const pad = { l: 28, r: small ? 62 : 74, t: 16, b: 24 };
   const times = data.map((p) => Date.parse(p.createdAt));
   const t0 = times[0];
   const span = Math.max(1, times.at(-1) - t0);

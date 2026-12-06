@@ -1,16 +1,16 @@
 // The frame around every view: sample bar, navigation, disclaimer, progress and footer.
-import { h, s, shortHash, extLink } from './ui.js';
-import { state, link, pageName } from './core.js';
+import { h, s, shortHash, extLink, isNum, relTime, statusIcon, STATUS } from './ui.js';
+import { state, link, pageName, segmentKey } from './core.js';
 
 export const glyph = (size = 28) =>
   s(
     'svg',
     { class: 'glyph', viewBox: '0 0 32 32', width: size, height: size, 'aria-hidden': 'true' },
-    s('circle', { cx: 16, cy: 16, r: 13.5, class: 'glyph-ring' }),
-    s('circle', { cx: 16, cy: 16, r: 7.5, class: 'glyph-ring' }),
-    s('path', { d: 'M16 16V2.5A13.5 13.5 0 0 1 27.7 9.25Z', class: 'glyph-wedge' }),
+    s('defs', null, s('linearGradient', { id: 'glyph-grad', x1: 0, y1: 0, x2: 1, y2: 1 }, s('stop', { offset: '0', 'stop-color': '#9945ff' }), s('stop', { offset: '1', 'stop-color': '#14f195' }))),
+    s('rect', { x: 0.5, y: 0.5, width: 31, height: 31, rx: 9, class: 'glyph-tile' }),
+    s('circle', { cx: 16, cy: 16, r: 9.5, class: 'glyph-ring' }),
+    s('path', { d: 'M16 16V6.5A9.5 9.5 0 0 1 24.2 11.2Z', class: 'glyph-wedge' }),
     s('circle', { cx: 16, cy: 16, r: 2, class: 'glyph-core' }),
-    s('circle', { cx: 22.5, cy: 20.5, r: 2.2, class: 'glyph-blip' }),
   );
 
 export const sampleBar = (app) =>
@@ -25,7 +25,7 @@ export const attribution = (app) =>
 const disclaimer = (app) => h('p', { class: 'disclaimer', role: 'note' }, app.disclaimer);
 
 /** What must travel with the data into every sheet and dialog. */
-export const provenance = (app) => h('div', { class: 'provenance' }, sampleBar(app), h('div', { class: 'provenance-line' }, disclaimer(app), attribution(app)));
+export const provenance = (app) => h('div', { class: 'provenance' }, h('div', { class: 'provenance-line' }, disclaimer(app), attribution(app)));
 
 export function refreshButton(onRefresh) {
   const { app, refresh } = state.data;
@@ -45,28 +45,41 @@ export function refreshButton(onRefresh) {
   );
 }
 
+/** Line icons drawn on a 20px grid, 1.6 stroke, so every icon in the app shares one weight. */
+const ICONS = {
+  radar: 'M10 10 15.6 4.4M10 17.5a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15ZM10 13.5a3.5 3.5 0 1 1 0-7',
+  watch: 'M1.8 10S4.8 4.2 10 4.2 18.2 10 18.2 10 15.2 15.8 10 15.8 1.8 10 1.8 10ZM10 12.4a2.4 2.4 0 1 0 0-4.8 2.4 2.4 0 0 0 0 4.8Z',
+  method: 'M4 3h9l3 3v11H4zM13 3v3h3M7 9.5h6M7 12.5h6M7 15.5h3.5',
+  search: 'M9 15.2a6.2 6.2 0 1 0 0-12.4 6.2 6.2 0 0 0 0 12.4ZM13.5 13.5 17.5 17.5',
+  refresh: 'M16.5 9.5A6.5 6.5 0 1 1 14.6 5M16.5 3v4h-4',
+};
+export const icon = (name, size = 18) =>
+  s('svg', { class: 'icon', viewBox: '0 0 20 20', width: size, height: size, 'aria-hidden': 'true' }, s('path', { d: ICONS[name] }));
+
+/** The floating pill: brand, pages, search and refresh. Every view shares it. */
 export function chrome({ onRefresh, onJump }) {
-  const { app, refresh, watch } = state.data;
+  const { app, watch, refresh, snapshot } = state.data;
+  const page = pageName();
+  const open = segmentKey();
   const nav = (href, label, id, badge) =>
-    link(href, { class: pageName() === id ? 'active' : null, 'aria-current': pageName() === id ? 'page' : null }, label, badge ? h('span', { class: 'badge' }, badge) : null);
+    link(href, { class: `nav-link ${page === id && !open ? 'active' : ''}`, 'aria-current': page === id && !open ? 'page' : null }, label, badge ? h('span', { class: 'badge' }, badge) : null);
   return h(
     'header',
     { class: 'chrome' },
     sampleBar(app),
     h(
       'div',
-      { class: 'topbar' },
-      link('/', { class: 'brand', 'aria-label': 'Chain Health Radar, home' }, glyph(), h('span', null, 'Chain Health Radar')),
-      h('nav', { 'aria-label': 'Main' }, nav('/', 'Radar', 'radar'), nav('/watch', 'Watchlist', 'watch', watch.length || null), nav('/methodology', 'Methodology', 'methodology')),
+      { class: 'navbar' },
+      link('/', { class: 'brand', 'aria-label': 'Chain Health Radar, home' }, glyph(26), h('span', { class: 'brand-text' }, 'Chain Health Radar')),
+      h('nav', { class: 'nav-links', 'aria-label': 'Main' }, nav('/', 'Radar', 'radar'), nav('/watch', 'Watchlist', 'watch', watch.length || null), nav('/methodology', 'Methodology', 'methodology')),
       h(
         'div',
-        { class: 'top-actions' },
-        state.data.snapshot && h('button', { type: 'button', class: 'ghost jump', id: 'jump-button', onclick: onJump, title: 'Jump to a segment (/ or ⌘K)' }, h('span', null, 'Jump to'), h('kbd', null, '/')),
-        h('span', { class: 'chip cluster', title: 'Solana cluster used for attestations' }, h('i', { 'aria-hidden': 'true' }), app.cluster),
+        { class: 'nav-actions' },
+        snapshot && h('button', { type: 'button', class: 'search-btn', id: 'jump-button', onclick: onJump, title: 'Jump to a segment (/ or ⌘K)', 'aria-label': 'Jump to a segment' }, icon('search', 16), h('span', { class: 'search-label' }, 'Search'), h('kbd', null, '⌘K')),
         refreshButton(onRefresh),
       ),
     ),
-    h('div', { class: 'disclaimer-bar' }, disclaimer(app), attribution(app)),
+    page !== 'radar' && h('p', { class: 'chrome-note' }, snapshot && [h('i', { class: 'live-dot', 'aria-hidden': 'true' }), 'Updated ', relTime(snapshot.createdAt), ' · '], app.disclaimer),
     progressBar(refresh),
   );
 }

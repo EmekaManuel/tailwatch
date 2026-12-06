@@ -20,6 +20,8 @@ const MIME = {
   '.png': 'image/png',
   '.ico': 'image/x-icon',
   '.woff2': 'font/woff2',
+  '.jpg': 'image/jpeg',
+  '.mp4': 'video/mp4',
 };
 
 const SECURITY_HEADERS = {
@@ -321,7 +323,9 @@ export function createApp(config, options = {}) {
     if (req.method !== 'GET' && req.method !== 'HEAD') throw new HttpError(405, 'Method not allowed');
     const pathname = decodeURIComponent(url.pathname);
     const isPage = pathname === '/' || /^\/(watch|methodology|segment\/[A-Za-z0-9_-]+)\/?$/.test(pathname);
-    const file = path.join(config.publicDir, isPage ? 'index.html' : pathname);
+    // An unknown address with no file extension is a mistyped page: answer 404 with the app, which says so.
+    const isMissingPage = !isPage && !path.extname(pathname) && /text\/html/.test(req.headers.accept ?? '');
+    const file = path.join(config.publicDir, isPage || isMissingPage ? 'index.html' : pathname);
     if (!file.startsWith(config.publicDir + path.sep)) throw new HttpError(404, 'Not found');
     let body;
     try {
@@ -329,10 +333,22 @@ export function createApp(config, options = {}) {
     } catch {
       throw new HttpError(404, 'Not found');
     }
+    if (isMissingPage) return send(res, 404, body, { 'content-type': MIME['.html'] });
     const type = path.extname(file);
     // Font files never change under the same name; everything else is revalidated.
     const cache = type === '.woff2' ? 'public, max-age=31536000, immutable' : 'no-cache';
-    send(res, 200, body, { 'content-type': MIME[type] ?? 'application/octet-stream', 'cache-control': cache });
+    const headers = { 'content-type': MIME[type] ?? 'application/octet-stream', 'cache-control': cache, 'accept-ranges': 'bytes' };
+    // Video players (Safari in particular) ask for byte ranges and will not play without them.
+    const range = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range ?? '');
+    if (range && (range[1] || range[2])) {
+      const size = body.length;
+      let start = range[1] ? Number(range[1]) : size - Number(range[2]);
+      let end = range[1] && range[2] ? Math.min(Number(range[2]), size - 1) : size - 1;
+      start = Math.max(0, start);
+      if (start > end || start >= size) return send(res, 416, '', { ...headers, 'content-range': `bytes */${size}` });
+      return send(res, 206, body.subarray(start, end + 1), { ...headers, 'content-length': String(end - start + 1), 'content-range': `bytes ${start}-${end}/${size}` });
+    }
+    send(res, 200, body, { ...headers, 'content-length': String(body.length) });
   }
 
   async function handle(req, res) {

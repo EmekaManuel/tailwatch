@@ -12,7 +12,7 @@ Network: **Solana devnet** · Hackathon: The Long Tail (CoinGecko API × Superte
 Repository: private until submission · Example attestation:
 [snapshot 20261204T203754Z on Solana Explorer](https://explorer.solana.com/tx/5FezyVKmwKPJQ17cgzQtPgve3ZciZGsLhu3YPEKjouwemNUMNFUmT5ZufkTA98JYVzHsgA7VGsiRyCffRpKw3nJp?cluster=devnet)
 
-![Tailwatch dashboard on live CoinGecko data: ecosystem score 50, Watch, with Lending stressed](docs/dashboard.png)
+![Tailwatch on live CoinGecko data: ecosystem score 50 of 100 (Watch), Lending the one segment slipping, and the snapshot attested on Solana](docs/readme/hero.png)
 
 *Live data, 6 Dec 2026, 2,822 Solana tokens. Data by CoinGecko API.*
 
@@ -75,9 +75,11 @@ npm run verify      # MATCH, with the Explorer link
 6. **Verify and share.** Verify recomputes the hash and compares it with the memo. Export a printable
    or Markdown brief, a CSV, or a short post.
 
-![A segment's flags, each with value, benchmark and other possible explanations](docs/segment-evidence.png)
+![The heatmap: 11 segments weakest first, scored on four indicators with a confidence level and a 30-day trend](docs/readme/heatmap.png)
 
-![Watchlist in demo mode: baseline to now for each flagged segment](docs/watchlist.png)
+![Lending's first flag: the observation, the evidence against the benchmark, other explanations, on-chain checks and confidence](docs/readme/flags.png)
+
+![Watchlist in demo mode on sample data: each flagged segment from its baseline to now, and which indicator moved](docs/readme/watch.png)
 
 *The watchlist is shown in demo mode on sample data, not real market data. Live history was two days
 old when this was written, so the live watchlist is still empty.*
@@ -118,7 +120,7 @@ earlier working name and is kept so existing attestations still verify.)
 Verify returns `MATCH`, `MISMATCH`, `UNATTESTED` or `ERROR`. It shows that the stored file is
 unchanged since the transaction and who signed it. It does not show that the market data was right.
 
-![Verify on live data: the recomputed hash and the memo on Solana match](docs/verify.png)
+![Verify on live data: the untouched snapshot matches the memo on Solana; with one number changed in a local copy, every hash chunk changes and Verify returns MISMATCH](docs/readme/verify.png)
 
 ## Architecture and where keys live
 

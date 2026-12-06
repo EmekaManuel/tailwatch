@@ -31,6 +31,7 @@ npm run mix         # narration + ducked music + effects, -16 LUFS, mux -> out/f
 npm run srt         # final-demo.srt from word timings
 npm run qa          # speech-to-text of every line, the mix and the music; loudness
 npm run stills      # review stills -> out/stills
+node scripts/readme-images.mjs  # designed README images -> ../docs/readme (real UI, framed and annotated)
 ```
 
 Audio-only change (a line, a cue, levels)? Edit, then `node scripts/audio.mjs && npm run mix`; no re-render is needed

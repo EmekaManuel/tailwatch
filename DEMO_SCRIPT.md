@@ -37,12 +37,12 @@ npm run verify
 
 1. Which parts of Solana are getting quiet? I built Tailwatch for the Long Tail hackathon:
    segment health from the CoinGecko API, with each snapshot fingerprinted on Solana.
-   @coingecko_api @superteam [ATTACH docs/dashboard.png]
+   @coingecko_api @superteam [ATTACH docs/readme/hero.png]
 2. One reading from 4 Dec: about 7 in 10 of some 2,800 Solana tokens had under $1k of on-chain
    volume in 24h, or no trade in their top pool. An indicator worth investigating, not proof of
    inactivity. Data by CoinGecko API.
 3. Flags come with evidence, other explanations and on-chain checks, and a watchlist shows whether
-   things improve. [ATTACH docs/segment-evidence.png]
+   things improve. [ATTACH docs/readme/flags.png, docs/readme/verify.png]
 4. Don't take my word for when something was flagged: https://explorer.solana.com/tx/5FezyVKmwKPJQ17cgzQtPgve3ZciZGsLhu3YPEKjouwemNUMNFUmT5ZufkTA98JYVzHsgA7VGsiRyCffRpKw3nJp?cluster=devnet
    [ADD VIDEO LINK]
 

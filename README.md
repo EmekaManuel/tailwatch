@@ -1,4 +1,4 @@
-# Chain Health Radar
+# Tailwatch
 
 An early-warning radar for the Solana ecosystem. It reads CoinGecko API market and on-chain DEX
 data, flags the segments that look like they are weakening, tracks whether they recover, and writes

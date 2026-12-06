@@ -391,7 +391,7 @@ async function main() {
   });
   app.server.listen(config.port, config.host, () => {
     const shown = config.host === '0.0.0.0' ? 'localhost' : config.host;
-    console.log(`Chain Health Radar (${config.demo ? 'SAMPLE DATA' : `live, ${config.plan} plan`}) → http://${shown}:${config.port}`);
+    console.log(`Tailwatch (${config.demo ? 'SAMPLE DATA' : `live, ${config.plan} plan`}) → http://${shown}:${config.port}`);
     if (!config.demo && !config.apiKey) console.log('No CoinGecko key found. Set CG_API_KEY in .env, or run npm run demo.');
     app.schedule();
   });

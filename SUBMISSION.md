@@ -1,4 +1,4 @@
-# Chain Health Radar
+# Tailwatch
 
 **Track:** Analytics, data and media
 
@@ -18,7 +18,7 @@ when someone says "we flagged this a month ago", nobody can check.
 
 ## The solution
 
-Chain Health Radar scans the Solana ecosystem through the CoinGecko API, groups it into 11 segments
+Tailwatch scans the Solana ecosystem through the CoinGecko API, groups it into 11 segments
 and scores each on four indicators: market value, trading activity, liquidity concentration and
 liquidity depth. The core loop is **Scan → Flag → Investigate → Watch → See whether it improved.**
 

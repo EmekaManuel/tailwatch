@@ -33,7 +33,7 @@ const trendText = (trend) =>
 function header(record, title) {
   const sample = record.mode === 'demo';
   return [
-    { h1: `Chain Health Radar: ${title}` },
+    { h1: `Tailwatch: ${title}` },
     ...(sample ? [{ quote: `${SAMPLE_NOTICE}. Every number below is synthetic.` }] : []),
     { quote: DISCLAIMER },
     { p: `Snapshot ${record.id} · taken ${when(record.createdAt)} · ${sample ? SAMPLE_NOTICE : ATTRIBUTION}` },
@@ -249,12 +249,12 @@ a{color:#0e7490}
 @media (max-width:640px){body{margin:0;padding:24px 18px}}
 @media print{html{background:#fff}body{margin:0;max-width:none;padding:0;box-shadow:none}.mast small{display:none}h2,h3{break-after:avoid}tr,li,blockquote{break-inside:avoid}}`;
 
-export function toHtml(blocks, title = 'Chain Health Radar brief') {
+export function toHtml(blocks, title = 'Tailwatch brief') {
   const sample = blocks.some((b) => b.quote?.startsWith(SAMPLE_NOTICE));
   const body = blocks
     .map((b) => {
       if (b.h1) {
-        const heading = b.h1.replace(/^Chain Health Radar: /, '');
+        const heading = b.h1.replace(/^Tailwatch: /, '');
         return `<h1>${inline(heading.charAt(0).toUpperCase() + heading.slice(1))}</h1>`;
       }
       for (const tag of ['h2', 'h3']) if (b[tag]) return `<${tag}>${inline(b[tag])}</${tag}>`;
@@ -276,7 +276,7 @@ export function toHtml(blocks, title = 'Chain Health Radar brief') {
 <style>${STYLE}
 @page{margin:16mm 14mm 18mm;@bottom-left{content:"${running}";font:9px sans-serif;color:#64748b}@bottom-right{content:counter(page);font:9px sans-serif;color:#64748b}}
 </style></head><body>
-<header class="mast">${GLYPH}<span>Chain Health Radar</span><small>Print or save as PDF with Ctrl+P or ⌘P</small></header>
+<header class="mast">${GLYPH}<span>Tailwatch</span><small>Print or save as PDF with Ctrl+P or ⌘P</small></header>
 <main>
 ${body}
 </main>

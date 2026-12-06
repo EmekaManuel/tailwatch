@@ -15,7 +15,7 @@ web
 
 ## Product Purpose
 
-Chain Health Radar is an early-warning radar for the Solana long tail. It:
+Tailwatch is an early-warning radar for the Solana long tail. It:
 - reads CoinGecko API market data and on-chain DEX data;
 - scores 11 ecosystem segments against the whole Solana universe;
 - flags the segments that look like they are weakening;
@@ -51,7 +51,7 @@ Success: the visitor sees at once where the ecosystem is going quiet, can open t
 
 ## Brand Commitments
 
-- The name is Chain Health Radar.
+- The name is Tailwatch.
 - This caveat must stay visible: "Market signals from CoinGecko API are indicators, not proof of on-chain activity or project health."
 - The attribution "Data by CoinGecko API" stays.
 

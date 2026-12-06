@@ -147,7 +147,7 @@ test('pages and assets are served, with a content security policy', async () => 
   for (const page of ['/', '/watch', '/methodology', '/segment/defi']) {
     const res = await app.call(page);
     assert.equal(res.status, 200, page);
-    assert.match(res.text, /Chain Health/);
+    assert.match(res.text, /Tailwatch/);
     assert.match(res.headers.get('content-security-policy'), /default-src 'self'/);
   }
   for (const asset of ['/app.js', '/ui.js', '/charts.js', '/styles.css']) assert.equal((await app.call(asset)).status, 200, asset);

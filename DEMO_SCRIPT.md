@@ -20,7 +20,7 @@
 
 | Time | On screen | Say |
 |---|---|---|
-| 0:00-0:20 | Live dashboard, header | "Solana has thousands of small tokens. Which corners are getting quiet? Chain Health Radar is a smoke detector for the ecosystem, built on the CoinGecko API. Today the ecosystem scores 48 out of 100 across about 2,800 tokens: weakening." |
+| 0:00-0:20 | Live dashboard, header | "Solana has thousands of small tokens. Which corners are getting quiet? Tailwatch is a smoke detector for the ecosystem, built on the CoinGecko API. Today the ecosystem scores 48 out of 100 across about 2,800 tokens: weakening." |
 | 0:20-0:50 | Heatmap, hover one cell, then "What this snapshot says" | "Eleven segments, worst first, on four indicators: value, activity, concentration, depth. And it says what the numbers mean: about 7 in 10 tokens had almost no on-chain trading in the last day. Over seven days, AI and agents did worst, and that is mostly one token." |
 | 0:50-1:30 | Click Lending. Overview: shape and concentration. Flags tab: open "Could mean" and "Check on-chain" | "Lending reads weakest, at 23. Against the benchmark you can see where. Its on-chain liquidity behaves as if only 1.3 projects exist. Each flag shows the evidence, other explanations, what to check on-chain and how confident we are: medium, because the segment is small. These are indicators, not proof." |
 | 1:30-1:55 | "Mark as investigating", type a note, save. Switch to the demo tab, Watchlist, SAMPLE DATA bar visible | "I mark it as investigating, and today's score becomes the baseline. To show what happens over weeks, this is the demo, on clearly labelled sample data: Gaming recovered, DePIN deteriorated, Lending has not moved. Scan, flag, investigate, watch, see whether it improved." |
@@ -35,7 +35,7 @@ npm run verify
 
 ## X thread draft
 
-1. Which parts of Solana are getting quiet? I built Chain Health Radar for the Long Tail hackathon:
+1. Which parts of Solana are getting quiet? I built Tailwatch for the Long Tail hackathon:
    segment health from the CoinGecko API, with each snapshot fingerprinted on Solana.
    @coingecko_api @superteam [ATTACH docs/dashboard.png]
 2. One reading from 4 Dec: about 7 in 10 of some 2,800 Solana tokens had under $1k of on-chain

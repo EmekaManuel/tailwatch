@@ -1,5 +1,5 @@
 {
-  "name": "chain-health-radar",
+  "name": "tailwatch",
   "version": "1.0.0",
   "description": "An early-warning radar for the Solana ecosystem, built on the CoinGecko API, with snapshot fingerprints attested on Solana.",
   "private": true,

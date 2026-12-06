@@ -1,4 +1,4 @@
-// Chain Health Radar front end: boot, routing and keyboard. No framework, no build step.
+// Tailwatch front end: boot, routing and keyboard. No framework, no build step.
 import { h, api, isNum, statusIcon, tickTimes, hideTip, stateCard, reducedMotion } from './ui.js';
 import { state, hooks, navigate, openSegment, segmentKey, pageName } from './core.js';
 import { openDialog, layerOpen, dialogOpen } from './overlay.js';
@@ -15,7 +15,7 @@ function title() {
   const key = segmentKey();
   const segment = key && state.data.snapshot?.segments.find((s) => s.key === key);
   const view = segment?.name ?? { watch: 'Watchlist', methodology: 'Methodology', radar: null, missing: 'Not found' }[pageName()];
-  document.title = `${view ? `${view} · ` : ''}Chain Health Radar${state.data.app.mode === 'demo' ? ' (SAMPLE DATA)' : ''}`;
+  document.title = `${view ? `${view} · ` : ''}Tailwatch${state.data.app.mode === 'demo' ? ' (SAMPLE DATA)' : ''}`;
 }
 
 /** The nebula behind the radar: it plays only there, and never for people who asked for less motion. */

@@ -70,7 +70,7 @@ export function chrome({ onRefresh, onJump }) {
     h(
       'div',
       { class: 'navbar' },
-      link('/', { class: 'brand', 'aria-label': 'Chain Health Radar, home' }, glyph(26), h('span', { class: 'brand-text' }, 'Chain Health Radar')),
+      link('/', { class: 'brand', 'aria-label': 'Tailwatch, home' }, glyph(26), h('span', { class: 'brand-text' }, 'Tailwatch')),
       h('nav', { class: 'nav-links', 'aria-label': 'Main' }, nav('/', 'Radar', 'radar'), nav('/watch', 'Watchlist', 'watch', watch.length || null), nav('/methodology', 'Methodology', 'methodology')),
       h(
         'div',

@@ -1,0 +1,49 @@
+{
+  "voice": { "id": "JBFqnCBsd6RMkjVDRZzb", "name": "George", "model": "eleven_multilingual_v2", "stability": 0.5, "similarity": 0.75, "style": 0.25 },
+  "scenes": [
+    { "id": "cold", "segments": [
+      { "id": "c1", "text": "Amara runs grants for a Solana ecosystem fund. Tomorrow, her committee decides where the next round goes." },
+      { "id": "c2", "text": "She opens a price page. It shows one token." },
+      { "id": "c3", "text": "Eleven corners to cover. Last quarter, one of them went quiet, and nobody saw it until the volume was gone." }
+    ]},
+    { "id": "problem", "segments": [
+      { "id": "p1", "text": "Price pages show one token at a time." },
+      { "id": "p2", "text": "Across 2,800 Solana tokens, seven in ten had almost no on-chain trading in the last day." },
+      { "id": "p3", "text": "And when someone says, we flagged this early, nobody can check." }
+    ]},
+    { "id": "reveal", "segments": [
+      { "id": "r1", "text": "This is Tailwatch. A smoke detector for the Solana long tail." },
+      { "id": "r2", "text": "The CoinGecko API supplies the market data. Solana keeps the receipts." }
+    ]},
+    { "id": "scan", "segments": [
+      { "id": "s1", "text": "Tailwatch scans about 2,800 tokens through the CoinGecko API, and sorts them into eleven segments." },
+      { "id": "s2", "text": "Each gets a score out of one hundred, on four indicators: value, activity, concentration and depth." },
+      { "id": "s3", "text": "Today, the whole ecosystem reads 50: Watch. Lending reads lowest, at 33." }
+    ]},
+    { "id": "flag", "segments": [
+      { "id": "f1", "text": "Open Lending. Its on-chain liquidity behaves as if only 1.4 projects exist. Three tokens hold ninety-five percent." },
+      { "id": "f2", "text": "Each flag shows its evidence, what else it could mean, and what to check on-chain." },
+      { "id": "f3", "text": "Confidence is medium, because the segment is small. These are indicators, not proof." }
+    ]},
+    { "id": "watch", "segments": [
+      { "id": "w1", "text": "Amara marks Lending as investigating. Today's score becomes her baseline." },
+      { "id": "w2", "text": "Weeks later, the watchlist shows whether it improved. This is labelled sample data: DePIN deteriorated, Lending hasn't moved, Gaming recovered." },
+      { "id": "w3", "text": "Scan. Flag. Investigate. Watch." }
+    ]},
+    { "id": "hero", "segments": [
+      { "id": "h1", "text": "Anyone can say they saw it early. So every snapshot is hashed, and written to Solana." },
+      { "id": "h2", "text": "Change one number, and the match breaks." }
+    ]},
+    { "id": "proof", "segments": [
+      { "id": "l1", "text": "Here is the whole loop, running on the real build." },
+      { "id": "l2", "text": "Real build. Real snapshot. Real devnet check." }
+    ]},
+    { "id": "hood", "segments": [
+      { "id": "u1", "text": "Under the hood: five CoinGecko endpoints, about 180 calls a refresh, joined into scores no single endpoint returns." },
+      { "id": "u2", "text": "A SHA-256 fingerprint goes on Solana through the Memo program. Verify recomputes it." }
+    ]},
+    { "id": "close", "segments": [
+      { "id": "k1", "text": "Tailwatch. Know which corner went quiet, before the money does." }
+    ]}
+  ]
+}

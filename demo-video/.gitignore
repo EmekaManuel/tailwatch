@@ -1,0 +1,10 @@
+.env
+node_modules/
+out/
+cache/
+assets/clips/
+assets/audio/
+*.mp4
+*.wav
+*.mp3
+public/clips/

@@ -1,0 +1,239 @@
+1
+00:00:00,700 --> 00:00:03,943
+Amara runs grants for a Solana ecosystem fund.
+
+2
+00:00:04,264 --> 00:00:07,647
+Tomorrow, her committee decides where the next round goes.
+
+3
+00:00:07,977 --> 00:00:09,443
+She opens a price page.
+
+4
+00:00:09,463 --> 00:00:11,023
+It shows one token.
+
+5
+00:00:11,353 --> 00:00:12,936
+Eleven corners to cover.
+
+6
+00:00:13,094 --> 00:00:15,083
+Last quarter, one of them went quiet,
+
+7
+00:00:15,103 --> 00:00:17,650
+and nobody saw it until the volume was gone.
+
+8
+00:00:19,033 --> 00:00:21,661
+Price pages show one token at a time.
+
+9
+00:00:21,941 --> 00:00:26,263
+Across 2,800 Solana tokens, seven in ten had almost no
+
+10
+00:00:26,283 --> 00:00:28,423
+on-chain trading in the last day.
+
+11
+00:00:28,703 --> 00:00:31,133
+And when someone says, we flagged this early,
+
+12
+00:00:31,164 --> 00:00:32,492
+nobody can check.
+
+13
+00:00:34,300 --> 00:00:35,511
+This is Tailwatch.
+
+14
+00:00:35,600 --> 00:00:38,275
+A smoke detector for the Solana long tail.
+
+15
+00:00:38,505 --> 00:00:41,678
+The CoinGecko API supplies the market data.
+
+16
+00:00:41,942 --> 00:00:43,780
+Solana keeps the receipts.
+
+17
+00:00:45,267 --> 00:00:49,276
+Tailwatch scans about 2,800 tokens through the CoinGecko
+
+18
+00:00:49,296 --> 00:00:52,446
+API, and sorts them into eleven segments.
+
+19
+00:00:52,676 --> 00:00:54,606
+Each gets a score out of one hundred,
+
+20
+00:00:54,626 --> 00:00:57,683
+on four indicators: value, activity,
+
+21
+00:00:57,703 --> 00:00:59,483
+concentration and depth.
+
+22
+00:00:59,713 --> 00:01:02,318
+Today, the whole ecosystem reads 50:
+
+23
+00:01:02,639 --> 00:01:03,235
+Watch.
+
+24
+00:01:03,289 --> 00:01:05,777
+Lending reads lowest, at 33.
+
+25
+00:01:06,667 --> 00:01:07,716
+Open Lending.
+
+26
+00:01:07,747 --> 00:01:11,361
+Its on-chain liquidity behaves as if only 1.4 projects
+
+27
+00:01:11,381 --> 00:01:12,093
+exist.
+
+28
+00:01:12,414 --> 00:01:14,960
+Three tokens hold ninety-five percent.
+
+29
+00:01:15,190 --> 00:01:16,993
+Each flag shows its evidence,
+
+30
+00:01:17,048 --> 00:01:18,154
+what else it could mean,
+
+31
+00:01:18,174 --> 00:01:20,000
+and what to check on-chain.
+
+32
+00:01:20,230 --> 00:01:23,287
+Confidence is medium, because the segment is small.
+
+33
+00:01:23,446 --> 00:01:25,923
+These are indicators, not proof.
+
+34
+00:01:26,833 --> 00:01:29,240
+Amara marks Lending as investigating.
+
+35
+00:01:29,329 --> 00:01:31,690
+Today's score becomes her baseline.
+
+36
+00:01:34,433 --> 00:01:37,618
+Weeks later, the watchlist shows whether it improved.
+
+37
+00:01:37,939 --> 00:01:39,836
+This is labelled sample data:
+
+38
+00:01:39,994 --> 00:01:44,305
+DePIN deteriorated, Lending hasn't moved, Gaming recovered.
+
+39
+00:01:44,535 --> 00:01:45,200
+Scan.
+
+40
+00:01:45,220 --> 00:01:45,792
+Flag.
+
+41
+00:01:45,812 --> 00:01:46,768
+Investigate.
+
+42
+00:01:46,799 --> 00:01:47,627
+Watch.
+
+43
+00:01:48,733 --> 00:01:50,629
+Anyone can say they saw it early.
+
+44
+00:01:50,753 --> 00:01:52,417
+So every snapshot is hashed,
+
+45
+00:01:52,437 --> 00:01:54,008
+and written to Solana.
+
+46
+00:02:01,733 --> 00:02:04,221
+Change one number, and the match breaks.
+
+47
+00:02:05,433 --> 00:02:06,737
+Here is the whole loop,
+
+48
+00:02:06,768 --> 00:02:08,339
+running on the real build.
+
+49
+00:02:22,133 --> 00:02:23,054
+Real build.
+
+50
+00:02:23,085 --> 00:02:24,169
+Real snapshot.
+
+51
+00:02:24,200 --> 00:02:25,690
+Real devnet check.
+
+52
+00:02:27,100 --> 00:02:29,867
+Under the hood: five CoinGecko endpoints,
+
+53
+00:02:29,898 --> 00:02:32,189
+about 180 calls a refresh,
+
+54
+00:02:32,313 --> 00:02:35,533
+joined into scores no single endpoint returns.
+
+55
+00:02:35,813 --> 00:02:39,473
+A SHA-256 fingerprint goes on Solana through the Memo
+
+56
+00:02:39,493 --> 00:02:40,240
+program.
+
+57
+00:02:40,631 --> 00:02:42,481
+Verify recomputes it.
+
+58
+00:02:44,167 --> 00:02:45,030
+Tailwatch.
+
+59
+00:02:45,235 --> 00:02:46,550
+Know which corner went quiet,
+
+60
+00:02:46,570 --> 00:02:48,002
+before the money does.

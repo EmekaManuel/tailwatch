@@ -1,0 +1,1727 @@
+{
+ "voice": "George",
+ "segments": {
+  "c1": {
+   "scene": "cold",
+   "text": "Amara runs grants for a Solana ecosystem fund. Tomorrow, her committee decides where the next round goes.",
+   "file": "c1.mp3",
+   "duration": 6.827,
+   "words": [
+    {
+     "w": "Amara",
+     "start": 0,
+     "end": 0.488
+    },
+    {
+     "w": "runs",
+     "start": 0.546,
+     "end": 0.789
+    },
+    {
+     "w": "grants",
+     "start": 0.848,
+     "end": 1.196
+    },
+    {
+     "w": "for",
+     "start": 1.242,
+     "end": 1.358
+    },
+    {
+     "w": "a",
+     "start": 1.405,
+     "end": 1.428
+    },
+    {
+     "w": "Solana",
+     "start": 1.474,
+     "end": 1.892
+    },
+    {
+     "w": "ecosystem",
+     "start": 1.962,
+     "end": 2.624
+    },
+    {
+     "w": "fund.",
+     "start": 2.694,
+     "end": 3.123
+    },
+    {
+     "w": "Tomorrow,",
+     "start": 3.564,
+     "end": 4.052
+    },
+    {
+     "w": "her",
+     "start": 4.087,
+     "end": 4.191
+    },
+    {
+     "w": "committee",
+     "start": 4.238,
+     "end": 4.574
+    },
+    {
+     "w": "decides",
+     "start": 4.621,
+     "end": 5.097
+    },
+    {
+     "w": "where",
+     "start": 5.132,
+     "end": 5.306
+    },
+    {
+     "w": "the",
+     "start": 5.329,
+     "end": 5.399
+    },
+    {
+     "w": "next",
+     "start": 5.445,
+     "end": 5.689
+    },
+    {
+     "w": "round",
+     "start": 5.747,
+     "end": 6.002
+    },
+    {
+     "w": "goes.",
+     "start": 6.072,
+     "end": 6.827
+    }
+   ]
+  },
+  "c2": {
+   "scene": "cold",
+   "text": "She opens a price page. It shows one token.",
+   "file": "c2.mp3",
+   "duration": 2.926,
+   "words": [
+    {
+     "w": "She",
+     "start": 0,
+     "end": 0.174
+    },
+    {
+     "w": "opens",
+     "start": 0.244,
+     "end": 0.522
+    },
+    {
+     "w": "a",
+     "start": 0.557,
+     "end": 0.58
+    },
+    {
+     "w": "price",
+     "start": 0.627,
+     "end": 0.906
+    },
+    {
+     "w": "page.",
+     "start": 0.94,
+     "end": 1.416
+    },
+    {
+     "w": "It",
+     "start": 1.486,
+     "end": 1.602
+    },
+    {
+     "w": "shows",
+     "start": 1.637,
+     "end": 1.881
+    },
+    {
+     "w": "one",
+     "start": 1.962,
+     "end": 2.159
+    },
+    {
+     "w": "token.",
+     "start": 2.206,
+     "end": 2.926
+    }
+   ]
+  },
+  "c3": {
+   "scene": "cold",
+   "text": "Eleven corners to cover. Last quarter, one of them went quiet, and nobody saw it until the volume was gone.",
+   "file": "c3.mp3",
+   "duration": 6.177,
+   "words": [
+    {
+     "w": "Eleven",
+     "start": 0,
+     "end": 0.406
+    },
+    {
+     "w": "corners",
+     "start": 0.488,
+     "end": 0.836
+    },
+    {
+     "w": "to",
+     "start": 0.882,
+     "end": 0.94
+    },
+    {
+     "w": "cover.",
+     "start": 1.01,
+     "end": 1.463
+    },
+    {
+     "w": "Last",
+     "start": 1.741,
+     "end": 2.02
+    },
+    {
+     "w": "quarter,",
+     "start": 2.078,
+     "end": 2.461
+    },
+    {
+     "w": "one",
+     "start": 2.519,
+     "end": 2.67
+    },
+    {
+     "w": "of",
+     "start": 2.694,
+     "end": 2.752
+    },
+    {
+     "w": "them",
+     "start": 2.786,
+     "end": 2.902
+    },
+    {
+     "w": "went",
+     "start": 2.937,
+     "end": 3.077
+    },
+    {
+     "w": "quiet,",
+     "start": 3.146,
+     "end": 3.634
+    },
+    {
+     "w": "and",
+     "start": 3.75,
+     "end": 3.901
+    },
+    {
+     "w": "nobody",
+     "start": 3.959,
+     "end": 4.238
+    },
+    {
+     "w": "saw",
+     "start": 4.296,
+     "end": 4.493
+    },
+    {
+     "w": "it",
+     "start": 4.551,
+     "end": 4.621
+    },
+    {
+     "w": "until",
+     "start": 4.679,
+     "end": 4.888
+    },
+    {
+     "w": "the",
+     "start": 4.934,
+     "end": 5.004
+    },
+    {
+     "w": "volume",
+     "start": 5.05,
+     "end": 5.364
+    },
+    {
+     "w": "was",
+     "start": 5.387,
+     "end": 5.492
+    },
+    {
+     "w": "gone.",
+     "start": 5.55,
+     "end": 6.177
+    }
+   ]
+  },
+  "p1": {
+   "scene": "problem",
+   "text": "Price pages show one token at a time.",
+   "file": "p1.mp3",
+   "duration": 2.508,
+   "words": [
+    {
+     "w": "Price",
+     "start": 0,
+     "end": 0.325
+    },
+    {
+     "w": "pages",
+     "start": 0.36,
+     "end": 0.731
+    },
+    {
+     "w": "show",
+     "start": 0.778,
+     "end": 0.952
+    },
+    {
+     "w": "one",
+     "start": 1.045,
+     "end": 1.219
+    },
+    {
+     "w": "token",
+     "start": 1.265,
+     "end": 1.579
+    },
+    {
+     "w": "at",
+     "start": 1.637,
+     "end": 1.707
+    },
+    {
+     "w": "a",
+     "start": 1.753,
+     "end": 1.788
+    },
+    {
+     "w": "time.",
+     "start": 1.846,
+     "end": 2.508
+    }
+   ]
+  },
+  "p2": {
+   "scene": "problem",
+   "text": "Across 2,800 Solana tokens, seven in ten had almost no on-chain trading in the last day.",
+   "file": "p2.mp3",
+   "duration": 6.362,
+   "words": [
+    {
+     "w": "Across",
+     "start": 0,
+     "end": 0.383
+    },
+    {
+     "w": "2,800",
+     "start": 0.441,
+     "end": 1.498
+    },
+    {
+     "w": "Solana",
+     "start": 1.567,
+     "end": 1.939
+    },
+    {
+     "w": "tokens,",
+     "start": 1.985,
+     "end": 2.566
+    },
+    {
+     "w": "seven",
+     "start": 2.775,
+     "end": 3.077
+    },
+    {
+     "w": "in",
+     "start": 3.111,
+     "end": 3.193
+    },
+    {
+     "w": "ten",
+     "start": 3.251,
+     "end": 3.483
+    },
+    {
+     "w": "had",
+     "start": 3.541,
+     "end": 3.646
+    },
+    {
+     "w": "almost",
+     "start": 3.692,
+     "end": 3.971
+    },
+    {
+     "w": "no",
+     "start": 4.063,
+     "end": 4.249
+    },
+    {
+     "w": "on-chain",
+     "start": 4.342,
+     "end": 4.818
+    },
+    {
+     "w": "trading",
+     "start": 4.876,
+     "end": 5.213
+    },
+    {
+     "w": "in",
+     "start": 5.248,
+     "end": 5.306
+    },
+    {
+     "w": "the",
+     "start": 5.341,
+     "end": 5.41
+    },
+    {
+     "w": "last",
+     "start": 5.457,
+     "end": 5.689
+    },
+    {
+     "w": "day.",
+     "start": 5.747,
+     "end": 6.362
+    }
+   ]
+  },
+  "p3": {
+   "scene": "problem",
+   "text": "And when someone says, we flagged this early, nobody can check.",
+   "file": "p3.mp3",
+   "duration": 3.669,
+   "words": [
+    {
+     "w": "And",
+     "start": 0,
+     "end": 0.151
+    },
+    {
+     "w": "when",
+     "start": 0.197,
+     "end": 0.325
+    },
+    {
+     "w": "someone",
+     "start": 0.372,
+     "end": 0.673
+    },
+    {
+     "w": "says,",
+     "start": 0.708,
+     "end": 1.033
+    },
+    {
+     "w": "we",
+     "start": 1.149,
+     "end": 1.277
+    },
+    {
+     "w": "flagged",
+     "start": 1.335,
+     "end": 1.637
+    },
+    {
+     "w": "this",
+     "start": 1.66,
+     "end": 1.8
+    },
+    {
+     "w": "early,",
+     "start": 1.869,
+     "end": 2.31
+    },
+    {
+     "w": "nobody",
+     "start": 2.461,
+     "end": 2.775
+    },
+    {
+     "w": "can",
+     "start": 2.821,
+     "end": 2.937
+    },
+    {
+     "w": "check.",
+     "start": 2.995,
+     "end": 3.669
+    }
+   ]
+  },
+  "r1": {
+   "scene": "reveal",
+   "text": "This is Tailwatch. A smoke detector for the Solana long tail.",
+   "file": "r1.mp3",
+   "duration": 3.855,
+   "words": [
+    {
+     "w": "This",
+     "start": 0,
+     "end": 0.232
+    },
+    {
+     "w": "is",
+     "start": 0.29,
+     "end": 0.372
+    },
+    {
+     "w": "Tailwatch.",
+     "start": 0.441,
+     "end": 1.091
+    },
+    {
+     "w": "A",
+     "start": 1.3,
+     "end": 1.37
+    },
+    {
+     "w": "smoke",
+     "start": 1.44,
+     "end": 1.718
+    },
+    {
+     "w": "detector",
+     "start": 1.753,
+     "end": 2.171
+    },
+    {
+     "w": "for",
+     "start": 2.218,
+     "end": 2.299
+    },
+    {
+     "w": "the",
+     "start": 2.334,
+     "end": 2.403
+    },
+    {
+     "w": "Solana",
+     "start": 2.45,
+     "end": 2.856
+    },
+    {
+     "w": "long",
+     "start": 2.914,
+     "end": 3.088
+    },
+    {
+     "w": "tail.",
+     "start": 3.158,
+     "end": 3.855
+    }
+   ]
+  },
+  "r2": {
+   "scene": "reveal",
+   "text": "The CoinGecko API supplies the market data. Solana keeps the receipts.",
+   "file": "r2.mp3",
+   "duration": 5.155,
+   "words": [
+    {
+     "w": "The",
+     "start": 0,
+     "end": 0.163
+    },
+    {
+     "w": "CoinGecko",
+     "start": 0.221,
+     "end": 0.813
+    },
+    {
+     "w": "API",
+     "start": 0.894,
+     "end": 1.393
+    },
+    {
+     "w": "supplies",
+     "start": 1.521,
+     "end": 1.974
+    },
+    {
+     "w": "the",
+     "start": 2.032,
+     "end": 2.101
+    },
+    {
+     "w": "market",
+     "start": 2.148,
+     "end": 2.473
+    },
+    {
+     "w": "data.",
+     "start": 2.531,
+     "end": 3.053
+    },
+    {
+     "w": "Solana",
+     "start": 3.437,
+     "end": 3.866
+    },
+    {
+     "w": "keeps",
+     "start": 3.924,
+     "end": 4.168
+    },
+    {
+     "w": "the",
+     "start": 4.203,
+     "end": 4.272
+    },
+    {
+     "w": "receipts.",
+     "start": 4.331,
+     "end": 5.155
+    }
+   ]
+  },
+  "s1": {
+   "scene": "scan",
+   "text": "Tailwatch scans about 2,800 tokens through the CoinGecko API, and sorts them into eleven segments.",
+   "file": "s1.mp3",
+   "duration": 7.059,
+   "words": [
+    {
+     "w": "Tailwatch",
+     "start": 0,
+     "end": 0.592
+    },
+    {
+     "w": "scans",
+     "start": 0.639,
+     "end": 1.045
+    },
+    {
+     "w": "about",
+     "start": 1.08,
+     "end": 1.3
+    },
+    {
+     "w": "2,800",
+     "start": 1.358,
+     "end": 2.334
+    },
+    {
+     "w": "tokens",
+     "start": 2.38,
+     "end": 2.879
+    },
+    {
+     "w": "through",
+     "start": 2.972,
+     "end": 3.216
+    },
+    {
+     "w": "the",
+     "start": 3.251,
+     "end": 3.32
+    },
+    {
+     "w": "CoinGecko",
+     "start": 3.367,
+     "end": 3.947
+    },
+    {
+     "w": "API,",
+     "start": 4.029,
+     "end": 4.737
+    },
+    {
+     "w": "and",
+     "start": 4.946,
+     "end": 5.074
+    },
+    {
+     "w": "sorts",
+     "start": 5.132,
+     "end": 5.41
+    },
+    {
+     "w": "them",
+     "start": 5.445,
+     "end": 5.573
+    },
+    {
+     "w": "into",
+     "start": 5.619,
+     "end": 5.759
+    },
+    {
+     "w": "eleven",
+     "start": 5.84,
+     "end": 6.142
+    },
+    {
+     "w": "segments.",
+     "start": 6.211,
+     "end": 7.059
+    }
+   ]
+  },
+  "s2": {
+   "scene": "scan",
+   "text": "Each gets a score out of one hundred, on four indicators: value, activity, concentration and depth.",
+   "file": "s2.mp3",
+   "duration": 6.687,
+   "words": [
+    {
+     "w": "Each",
+     "start": 0,
+     "end": 0.279
+    },
+    {
+     "w": "gets",
+     "start": 0.337,
+     "end": 0.534
+    },
+    {
+     "w": "a",
+     "start": 0.569,
+     "end": 0.592
+    },
+    {
+     "w": "score",
+     "start": 0.662,
+     "end": 1.01
+    },
+    {
+     "w": "out",
+     "start": 1.057,
+     "end": 1.184
+    },
+    {
+     "w": "of",
+     "start": 1.219,
+     "end": 1.265
+    },
+    {
+     "w": "one",
+     "start": 1.347,
+     "end": 1.498
+    },
+    {
+     "w": "hundred,",
+     "start": 1.544,
+     "end": 1.916
+    },
+    {
+     "w": "on",
+     "start": 1.95,
+     "end": 2.09
+    },
+    {
+     "w": "four",
+     "start": 2.171,
+     "end": 2.403
+    },
+    {
+     "w": "indicators:",
+     "start": 2.473,
+     "end": 3.228
+    },
+    {
+     "w": "value,",
+     "start": 3.669,
+     "end": 4.145
+    },
+    {
+     "w": "activity,",
+     "start": 4.18,
+     "end": 4.934
+    },
+    {
+     "w": "concentration",
+     "start": 5.027,
+     "end": 5.759
+    },
+    {
+     "w": "and",
+     "start": 5.817,
+     "end": 5.909
+    },
+    {
+     "w": "depth.",
+     "start": 5.979,
+     "end": 6.687
+    }
+   ]
+  },
+  "s3": {
+   "scene": "scan",
+   "text": "Today, the whole ecosystem reads 50: Watch. Lending reads lowest, at 33.",
+   "file": "s3.mp3",
+   "duration": 5.944,
+   "words": [
+    {
+     "w": "Today,",
+     "start": 0,
+     "end": 0.43
+    },
+    {
+     "w": "the",
+     "start": 0.453,
+     "end": 0.534
+    },
+    {
+     "w": "whole",
+     "start": 0.58,
+     "end": 0.801
+    },
+    {
+     "w": "ecosystem",
+     "start": 0.859,
+     "end": 1.498
+    },
+    {
+     "w": "reads",
+     "start": 1.579,
+     "end": 1.834
+    },
+    {
+     "w": "50:",
+     "start": 1.892,
+     "end": 2.485
+    },
+    {
+     "w": "Watch.",
+     "start": 2.926,
+     "end": 3.402
+    },
+    {
+     "w": "Lending",
+     "start": 3.576,
+     "end": 3.947
+    },
+    {
+     "w": "reads",
+     "start": 4.017,
+     "end": 4.261
+    },
+    {
+     "w": "lowest,",
+     "start": 4.319,
+     "end": 4.748
+    },
+    {
+     "w": "at",
+     "start": 4.783,
+     "end": 4.911
+    },
+    {
+     "w": "33.",
+     "start": 4.969,
+     "end": 5.944
+    }
+   ]
+  },
+  "f1": {
+   "scene": "flag",
+   "text": "Open Lending. Its on-chain liquidity behaves as if only 1.4 projects exist. Three tokens hold ninety-five percent.",
+   "file": "f1.mp3",
+   "duration": 8.173,
+   "words": [
+    {
+     "w": "Open",
+     "start": 0,
+     "end": 0.325
+    },
+    {
+     "w": "Lending.",
+     "start": 0.406,
+     "end": 0.929
+    },
+    {
+     "w": "Its",
+     "start": 1.08,
+     "end": 1.265
+    },
+    {
+     "w": "on-chain",
+     "start": 1.324,
+     "end": 1.8
+    },
+    {
+     "w": "liquidity",
+     "start": 1.858,
+     "end": 2.334
+    },
+    {
+     "w": "behaves",
+     "start": 2.403,
+     "end": 2.844
+    },
+    {
+     "w": "as",
+     "start": 2.879,
+     "end": 2.949
+    },
+    {
+     "w": "if",
+     "start": 3.007,
+     "end": 3.1
+    },
+    {
+     "w": "only",
+     "start": 3.17,
+     "end": 3.39
+    },
+    {
+     "w": "1.4",
+     "start": 3.46,
+     "end": 4.145
+    },
+    {
+     "w": "projects",
+     "start": 4.214,
+     "end": 4.656
+    },
+    {
+     "w": "exist.",
+     "start": 4.714,
+     "end": 5.306
+    },
+    {
+     "w": "Three",
+     "start": 5.747,
+     "end": 6.002
+    },
+    {
+     "w": "tokens",
+     "start": 6.049,
+     "end": 6.444
+    },
+    {
+     "w": "hold",
+     "start": 6.49,
+     "end": 6.699
+    },
+    {
+     "w": "ninety-five",
+     "start": 6.769,
+     "end": 7.326
+    },
+    {
+     "w": "percent.",
+     "start": 7.361,
+     "end": 8.173
+    }
+   ]
+  },
+  "f2": {
+   "scene": "flag",
+   "text": "Each flag shows its evidence, what else it could mean, and what to check on-chain.",
+   "file": "f2.mp3",
+   "duration": 4.69,
+   "words": [
+    {
+     "w": "Each",
+     "start": 0,
+     "end": 0.29
+    },
+    {
+     "w": "flag",
+     "start": 0.337,
+     "end": 0.65
+    },
+    {
+     "w": "shows",
+     "start": 0.708,
+     "end": 0.94
+    },
+    {
+     "w": "its",
+     "start": 0.987,
+     "end": 1.103
+    },
+    {
+     "w": "evidence,",
+     "start": 1.149,
+     "end": 1.683
+    },
+    {
+     "w": "what",
+     "start": 1.858,
+     "end": 2.032
+    },
+    {
+     "w": "else",
+     "start": 2.078,
+     "end": 2.252
+    },
+    {
+     "w": "it",
+     "start": 2.287,
+     "end": 2.345
+    },
+    {
+     "w": "could",
+     "start": 2.38,
+     "end": 2.531
+    },
+    {
+     "w": "mean,",
+     "start": 2.577,
+     "end": 2.926
+    },
+    {
+     "w": "and",
+     "start": 2.984,
+     "end": 3.146
+    },
+    {
+     "w": "what",
+     "start": 3.193,
+     "end": 3.32
+    },
+    {
+     "w": "to",
+     "start": 3.355,
+     "end": 3.413
+    },
+    {
+     "w": "check",
+     "start": 3.471,
+     "end": 3.692
+    },
+    {
+     "w": "on-chain.",
+     "start": 3.762,
+     "end": 4.69
+    }
+   ]
+  },
+  "f3": {
+   "scene": "flag",
+   "text": "Confidence is medium, because the segment is small. These are indicators, not proof.",
+   "file": "f3.mp3",
+   "duration": 5.573,
+   "words": [
+    {
+     "w": "Confidence",
+     "start": 0,
+     "end": 0.604
+    },
+    {
+     "w": "is",
+     "start": 0.65,
+     "end": 0.731
+    },
+    {
+     "w": "medium,",
+     "start": 0.813,
+     "end": 1.347
+    },
+    {
+     "w": "because",
+     "start": 1.428,
+     "end": 1.718
+    },
+    {
+     "w": "the",
+     "start": 1.753,
+     "end": 1.823
+    },
+    {
+     "w": "segment",
+     "start": 1.881,
+     "end": 2.252
+    },
+    {
+     "w": "is",
+     "start": 2.299,
+     "end": 2.38
+    },
+    {
+     "w": "small.",
+     "start": 2.415,
+     "end": 2.937
+    },
+    {
+     "w": "These",
+     "start": 3.216,
+     "end": 3.471
+    },
+    {
+     "w": "are",
+     "start": 3.506,
+     "end": 3.611
+    },
+    {
+     "w": "indicators,",
+     "start": 3.669,
+     "end": 4.458
+    },
+    {
+     "w": "not",
+     "start": 4.574,
+     "end": 4.748
+    },
+    {
+     "w": "proof.",
+     "start": 4.818,
+     "end": 5.573
+    }
+   ]
+  },
+  "w1": {
+   "scene": "watch",
+   "text": "Amara marks Lending as investigating. Today's score becomes her baseline.",
+   "file": "w1.mp3",
+   "duration": 4.737,
+   "words": [
+    {
+     "w": "Amara",
+     "start": 0,
+     "end": 0.488
+    },
+    {
+     "w": "marks",
+     "start": 0.557,
+     "end": 0.836
+    },
+    {
+     "w": "Lending",
+     "start": 0.894,
+     "end": 1.231
+    },
+    {
+     "w": "as",
+     "start": 1.289,
+     "end": 1.358
+    },
+    {
+     "w": "investigating.",
+     "start": 1.428,
+     "end": 2.287
+    },
+    {
+     "w": "Today's",
+     "start": 2.496,
+     "end": 2.891
+    },
+    {
+     "w": "score",
+     "start": 2.926,
+     "end": 3.286
+    },
+    {
+     "w": "becomes",
+     "start": 3.332,
+     "end": 3.634
+    },
+    {
+     "w": "her",
+     "start": 3.692,
+     "end": 3.773
+    },
+    {
+     "w": "baseline.",
+     "start": 3.831,
+     "end": 4.737
+    }
+   ]
+  },
+  "w2": {
+   "scene": "watch",
+   "text": "Weeks later, the watchlist shows whether it improved. This is labelled sample data: DePIN deteriorated, Lending hasn't moved, Gaming recovered.",
+   "file": "w2.mp3",
+   "duration": 9.752,
+   "words": [
+    {
+     "w": "Weeks",
+     "start": 0,
+     "end": 0.325
+    },
+    {
+     "w": "later,",
+     "start": 0.395,
+     "end": 0.824
+    },
+    {
+     "w": "the",
+     "start": 0.906,
+     "end": 1.01
+    },
+    {
+     "w": "watchlist",
+     "start": 1.057,
+     "end": 1.544
+    },
+    {
+     "w": "shows",
+     "start": 1.614,
+     "end": 1.927
+    },
+    {
+     "w": "whether",
+     "start": 1.974,
+     "end": 2.206
+    },
+    {
+     "w": "it",
+     "start": 2.252,
+     "end": 2.322
+    },
+    {
+     "w": "improved.",
+     "start": 2.368,
+     "end": 3.065
+    },
+    {
+     "w": "This",
+     "start": 3.506,
+     "end": 3.704
+    },
+    {
+     "w": "is",
+     "start": 3.762,
+     "end": 3.843
+    },
+    {
+     "w": "labelled",
+     "start": 3.913,
+     "end": 4.284
+    },
+    {
+     "w": "sample",
+     "start": 4.342,
+     "end": 4.725
+    },
+    {
+     "w": "data:",
+     "start": 4.772,
+     "end": 5.283
+    },
+    {
+     "w": "DePIN",
+     "start": 5.561,
+     "end": 5.968
+    },
+    {
+     "w": "deteriorated,",
+     "start": 6.037,
+     "end": 6.978
+    },
+    {
+     "w": "Lending",
+     "start": 7.152,
+     "end": 7.5
+    },
+    {
+     "w": "hasn't",
+     "start": 7.546,
+     "end": 7.814
+    },
+    {
+     "w": "moved,",
+     "start": 7.883,
+     "end": 8.348
+    },
+    {
+     "w": "Gaming",
+     "start": 8.522,
+     "end": 8.882
+    },
+    {
+     "w": "recovered.",
+     "start": 8.951,
+     "end": 9.752
+    }
+   ]
+  },
+  "w3": {
+   "scene": "watch",
+   "text": "Scan. Flag. Investigate. Watch.",
+   "file": "w3.mp3",
+   "duration": 2.972,
+   "words": [
+    {
+     "w": "Scan.",
+     "start": 0,
+     "end": 0.569
+    },
+    {
+     "w": "Flag.",
+     "start": 0.685,
+     "end": 1.196
+    },
+    {
+     "w": "Investigate.",
+     "start": 1.277,
+     "end": 2.113
+    },
+    {
+     "w": "Watch.",
+     "start": 2.264,
+     "end": 2.972
+    }
+   ]
+  },
+  "h1": {
+   "scene": "hero",
+   "text": "Anyone can say they saw it early. So every snapshot is hashed, and written to Solana.",
+   "file": "h1.mp3",
+   "duration": 5.155,
+   "words": [
+    {
+     "w": "Anyone",
+     "start": 0,
+     "end": 0.395
+    },
+    {
+     "w": "can",
+     "start": 0.43,
+     "end": 0.546
+    },
+    {
+     "w": "say",
+     "start": 0.604,
+     "end": 0.766
+    },
+    {
+     "w": "they",
+     "start": 0.813,
+     "end": 0.929
+    },
+    {
+     "w": "saw",
+     "start": 0.975,
+     "end": 1.115
+    },
+    {
+     "w": "it",
+     "start": 1.173,
+     "end": 1.242
+    },
+    {
+     "w": "early.",
+     "start": 1.3,
+     "end": 1.776
+    },
+    {
+     "w": "So",
+     "start": 2.02,
+     "end": 2.171
+    },
+    {
+     "w": "every",
+     "start": 2.241,
+     "end": 2.496
+    },
+    {
+     "w": "snapshot",
+     "start": 2.543,
+     "end": 3.019
+    },
+    {
+     "w": "is",
+     "start": 3.065,
+     "end": 3.146
+    },
+    {
+     "w": "hashed,",
+     "start": 3.216,
+     "end": 3.646
+    },
+    {
+     "w": "and",
+     "start": 3.704,
+     "end": 3.855
+    },
+    {
+     "w": "written",
+     "start": 3.901,
+     "end": 4.156
+    },
+    {
+     "w": "to",
+     "start": 4.191,
+     "end": 4.261
+    },
+    {
+     "w": "Solana.",
+     "start": 4.331,
+     "end": 5.155
+    }
+   ]
+  },
+  "h2": {
+   "scene": "hero",
+   "text": "Change one number, and the match breaks.",
+   "file": "h2.mp3",
+   "duration": 2.368,
+   "words": [
+    {
+     "w": "Change",
+     "start": 0,
+     "end": 0.383
+    },
+    {
+     "w": "one",
+     "start": 0.441,
+     "end": 0.604
+    },
+    {
+     "w": "number,",
+     "start": 0.65,
+     "end": 1.022
+    },
+    {
+     "w": "and",
+     "start": 1.057,
+     "end": 1.184
+    },
+    {
+     "w": "the",
+     "start": 1.231,
+     "end": 1.3
+    },
+    {
+     "w": "match",
+     "start": 1.335,
+     "end": 1.567
+    },
+    {
+     "w": "breaks.",
+     "start": 1.614,
+     "end": 2.368
+    }
+   ]
+  },
+  "l1": {
+   "scene": "proof",
+   "text": "Here is the whole loop, running on the real build.",
+   "file": "l1.mp3",
+   "duration": 2.786,
+   "words": [
+    {
+     "w": "Here",
+     "start": 0,
+     "end": 0.279
+    },
+    {
+     "w": "is",
+     "start": 0.325,
+     "end": 0.406
+    },
+    {
+     "w": "the",
+     "start": 0.453,
+     "end": 0.522
+    },
+    {
+     "w": "whole",
+     "start": 0.569,
+     "end": 0.755
+    },
+    {
+     "w": "loop,",
+     "start": 0.801,
+     "end": 1.184
+    },
+    {
+     "w": "running",
+     "start": 1.335,
+     "end": 1.602
+    },
+    {
+     "w": "on",
+     "start": 1.637,
+     "end": 1.707
+    },
+    {
+     "w": "the",
+     "start": 1.741,
+     "end": 1.811
+    },
+    {
+     "w": "real",
+     "start": 1.858,
+     "end": 2.055
+    },
+    {
+     "w": "build.",
+     "start": 2.113,
+     "end": 2.786
+    }
+   ]
+  },
+  "l2": {
+   "scene": "proof",
+   "text": "Real build. Real snapshot. Real devnet check.",
+   "file": "l2.mp3",
+   "duration": 3.437,
+   "words": [
+    {
+     "w": "Real",
+     "start": 0,
+     "end": 0.313
+    },
+    {
+     "w": "build.",
+     "start": 0.383,
+     "end": 0.801
+    },
+    {
+     "w": "Real",
+     "start": 0.952,
+     "end": 1.196
+    },
+    {
+     "w": "snapshot.",
+     "start": 1.254,
+     "end": 1.916
+    },
+    {
+     "w": "Real",
+     "start": 2.067,
+     "end": 2.276
+    },
+    {
+     "w": "devnet",
+     "start": 2.345,
+     "end": 2.74
+    },
+    {
+     "w": "check.",
+     "start": 2.786,
+     "end": 3.437
+    }
+   ]
+  },
+  "u1": {
+   "scene": "hood",
+   "text": "Under the hood: five CoinGecko endpoints, about 180 calls a refresh, joined into scores no single endpoint returns.",
+   "file": "u1.mp3",
+   "duration": 8.313,
+   "words": [
+    {
+     "w": "Under",
+     "start": 0,
+     "end": 0.255
+    },
+    {
+     "w": "the",
+     "start": 0.302,
+     "end": 0.372
+    },
+    {
+     "w": "hood:",
+     "start": 0.43,
+     "end": 0.755
+    },
+    {
+     "w": "five",
+     "start": 0.929,
+     "end": 1.265
+    },
+    {
+     "w": "CoinGecko",
+     "start": 1.3,
+     "end": 1.881
+    },
+    {
+     "w": "endpoints,",
+     "start": 1.962,
+     "end": 2.647
+    },
+    {
+     "w": "about",
+     "start": 2.798,
+     "end": 3.077
+    },
+    {
+     "w": "180",
+     "start": 3.146,
+     "end": 3.785
+    },
+    {
+     "w": "calls",
+     "start": 3.866,
+     "end": 4.156
+    },
+    {
+     "w": "a",
+     "start": 4.203,
+     "end": 4.226
+    },
+    {
+     "w": "refresh,",
+     "start": 4.307,
+     "end": 4.969
+    },
+    {
+     "w": "joined",
+     "start": 5.213,
+     "end": 5.503
+    },
+    {
+     "w": "into",
+     "start": 5.538,
+     "end": 5.7
+    },
+    {
+     "w": "scores",
+     "start": 5.77,
+     "end": 6.165
+    },
+    {
+     "w": "no",
+     "start": 6.246,
+     "end": 6.397
+    },
+    {
+     "w": "single",
+     "start": 6.478,
+     "end": 6.827
+    },
+    {
+     "w": "endpoint",
+     "start": 6.885,
+     "end": 7.349
+    },
+    {
+     "w": "returns.",
+     "start": 7.419,
+     "end": 8.313
+    }
+   ]
+  },
+  "u2": {
+   "scene": "hood",
+   "text": "A SHA-256 fingerprint goes on Solana through the Memo program. Verify recomputes it.",
+   "file": "u2.mp3",
+   "duration": 6.548,
+   "words": [
+    {
+     "w": "A",
+     "start": 0,
+     "end": 0.093
+    },
+    {
+     "w": "SHA-256",
+     "start": 0.174,
+     "end": 1.358
+    },
+    {
+     "w": "fingerprint",
+     "start": 1.428,
+     "end": 1.974
+    },
+    {
+     "w": "goes",
+     "start": 2.183,
+     "end": 2.403
+    },
+    {
+     "w": "on",
+     "start": 2.45,
+     "end": 2.531
+    },
+    {
+     "w": "Solana",
+     "start": 2.589,
+     "end": 2.995
+    },
+    {
+     "w": "through",
+     "start": 3.042,
+     "end": 3.251
+    },
+    {
+     "w": "the",
+     "start": 3.286,
+     "end": 3.355
+    },
+    {
+     "w": "Memo",
+     "start": 3.402,
+     "end": 3.622
+    },
+    {
+     "w": "program.",
+     "start": 3.68,
+     "end": 4.307
+    },
+    {
+     "w": "Verify",
+     "start": 4.818,
+     "end": 5.306
+    },
+    {
+     "w": "recomputes",
+     "start": 5.399,
+     "end": 5.991
+    },
+    {
+     "w": "it.",
+     "start": 6.049,
+     "end": 6.548
+    }
+   ]
+  },
+  "k1": {
+   "scene": "close",
+   "text": "Tailwatch. Know which corner went quiet, before the money does.",
+   "file": "k1.mp3",
+   "duration": 3.715,
+   "words": [
+    {
+     "w": "Tailwatch.",
+     "start": 0,
+     "end": 0.743
+    },
+    {
+     "w": "Know",
+     "start": 1.068,
+     "end": 1.254
+    },
+    {
+     "w": "which",
+     "start": 1.3,
+     "end": 1.463
+    },
+    {
+     "w": "corner",
+     "start": 1.521,
+     "end": 1.765
+    },
+    {
+     "w": "went",
+     "start": 1.811,
+     "end": 1.95
+    },
+    {
+     "w": "quiet,",
+     "start": 2.02,
+     "end": 2.368
+    },
+    {
+     "w": "before",
+     "start": 2.403,
+     "end": 2.67
+    },
+    {
+     "w": "the",
+     "start": 2.705,
+     "end": 2.775
+    },
+    {
+     "w": "money",
+     "start": 2.81,
+     "end": 2.995
+    },
+    {
+     "w": "does.",
+     "start": 3.042,
+     "end": 3.715
+    }
+   ]
+  }
+ }
+}

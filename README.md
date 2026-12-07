@@ -6,12 +6,12 @@ going quiet, shows the evidence, and writes each reading to Solana so the call c
 Tailwatch reads market and on-chain DEX data for about 2,800 Solana tokens from the CoinGecko API,
 scores 11 segments (Lending, DePIN, Gaming and so on) on four indicators, and flags the weak ones
 with their evidence. **Status:** the market data is real and live; the proof is written to
-**Solana devnet** (free test transactions, no real money). There is no hosted instance; it runs
-locally with one command.
+**Solana devnet** (free test transactions, no real money). A read-only hosted instance runs at
+<https://tailwatch.io>, and it also runs locally with one command.
 
 | | |
 |---|---|
-| Live demo | No hosted instance. Run it locally in one command: [Run it](#run-it) |
+| Live app | <https://tailwatch.io> (live CoinGecko data, read-only). Or run it locally: [Run it](#run-it) |
 | Demo video | TODO(video link) |
 | Proof on Solana | [4 snapshot fingerprints on devnet](#proof), e.g. [this transaction](https://explorer.solana.com/tx/5FezyVKmwKPJQ17cgzQtPgve3ZciZGsLhu3YPEKjouwemNUMNFUmT5ZufkTA98JYVzHsgA7VGsiRyCffRpKw3nJp?cluster=devnet) |
 | Docs | [DECISIONS.md](DECISIONS.md) (choices made), [one-page summary (PDF)](docs/Tailwatch-TLDR.pdf), the Methodology page in the app |
@@ -80,6 +80,8 @@ days, so the live watchlist has no verdicts yet.*
 
 About five minutes. **No API key, no wallet, no funds.**
 
+0. **Open the live app** at <https://tailwatch.io>: the Radar on today's CoinGecko data. It is
+   read-only, so writes are refused with HTTP 403 (`This instance is read-only`).
 1. **See a finished record on Solana.** Open
    [snapshot 20261204T203754Z on Solana Explorer](https://explorer.solana.com/tx/5FezyVKmwKPJQ17cgzQtPgve3ZciZGsLhu3YPEKjouwemNUMNFUmT5ZufkTA98JYVzHsgA7VGsiRyCffRpKw3nJp?cluster=devnet).
    The memo is `chr:v1:20261204T203754Z:08e9eafa…c1bd3`: the snapshot id and its SHA-256 hash,
@@ -287,7 +289,8 @@ Command line: `npm run refresh`, `npm run attest`, `npm run verify [-- <snapshot
 | Demo mode | **Simulated** (seeded sample data), labelled on every screen |
 | Mainnet attestation | Built, **never run** |
 | Scheduled refresh (`REFRESH_MINUTES`) | Built, not run for long |
-| Hosted instance, alert agent, Solana Action | **Not built** |
+| Hosted instance | **Live** at <https://tailwatch.io>, read-only, live data. TODO(fund its devnet wallet `3qBqp6AzmDQxmazEgPkf4vXMuf55noEXjkaBzupWbDb2`: its snapshots are `UNATTESTED` until then) |
+| Alert agent, Solana Action | **Not built** |
 
 ## Limitations
 
@@ -319,7 +322,7 @@ Command line: `npm run refresh`, `npm run attest`, `npm run verify [-- <snapshot
 - **Traction:** TODO(outside users or feedback, with who and when).
 - **Next:**
   1. Recalibrate the saturated thresholds against a few weeks of long-tail history.
-  2. A scheduled hosted instance with mainnet attestations.
+  2. Mainnet attestations from the hosted instance.
   3. A Solana Action (Blink) so anyone can verify a snapshot from a post.
   4. An alert agent that posts new flags, with their caveats, to a team channel.
 

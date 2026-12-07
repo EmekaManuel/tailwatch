@@ -1,84 +1,71 @@
 # Tailwatch
 
-**Tailwatch shows which corners of the Solana ecosystem are going quiet, so grant programs and
-ecosystem teams can step in before a segment goes dark, and it writes each reading to Solana so the
-call can be checked later.**
+**Tailwatch tells Solana grant programs and ecosystem teams which segments of the ecosystem are
+going quiet, shows the evidence, and writes each reading to Solana so the call can be checked later.**
 
-Teams that fund Solana projects spread attention across hundreds of small tokens, but price pages
-show one token at a time and mostly the top of the market. By the time a segment's decline is
-obvious, the trading and liquidity have already left. And when someone says "we flagged this a
-month ago", nobody can check.
+Tailwatch reads market and on-chain DEX data for about 2,800 Solana tokens from the CoinGecko API,
+scores 11 segments (Lending, DePIN, Gaming and so on) on four indicators, and flags the weak ones
+with their evidence. **Status:** the market data is real and live; the proof is written to
+**Solana devnet** (free test transactions, no real money). There is no hosted instance; it runs
+locally with one command.
 
-## What it found
+| | |
+|---|---|
+| Live demo | No hosted instance. Run it locally in one command: [Run it](#run-it) |
+| Demo video | TODO(video link) |
+| Proof on Solana | [4 snapshot fingerprints on devnet](#proof), e.g. [this transaction](https://explorer.solana.com/tx/5FezyVKmwKPJQ17cgzQtPgve3ZciZGsLhu3YPEKjouwemNUMNFUmT5ZufkTA98JYVzHsgA7VGsiRyCffRpKw3nJp?cluster=devnet) |
+| Docs | [DECISIONS.md](DECISIONS.md) (choices made), [one-page summary (PDF)](docs/Tailwatch-TLDR.pdf), the Methodology page in the app |
 
-On live CoinGecko data for **6 December 2026**, across **2,822 Solana tokens**:
+The Long Tail hackathon (CoinGecko API × Superteam), **Analytics** track.
 
-- **71% had almost no on-chain trading in the last 24 hours,** and 70% were down more than 20% over
-  30 days.
-- The ecosystem scored **50 of 100 (Watch)**, and **Lending was the one segment of 11 slipping.**
-  Its on-chain liquidity behaved as if only 1.3 projects held it (4 Dec snapshot).
-- Each snapshot was hashed and written to **Solana devnet**; three were later verified `MATCH`
-  against the chain.
+**Contents:** [Problem](#the-problem) · [Result](#the-headline-result) ·
+[What it does](#what-it-does) · [Check it yourself](#check-it-yourself) ·
+[How it works](#how-it-works) · [Track mapping](#track-mapping) · [Proof](#proof) ·
+[Run it](#run-it) · [Status](#status-what-is-real-and-what-is-not-yet) ·
+[Limitations](#limitations) · [Costs and next](#costs-traction-next) · [Layout](#layout) ·
+[Disclosure](#disclosure)
+
+**Judging? Start at [Check it yourself](#check-it-yourself).**
+
+## The problem
+
+A grant program manager funding Solana projects has to decide where to look across thousands of
+small tokens. Price pages show one token at a time, mostly from the top of the market. On
+6 Dec 2026, 71% of the Solana tokens with on-chain data had no trade in their top pool in 24 hours,
+or under $1,000 of on-chain volume. In a market that quiet, a segment's decline is obvious only
+after its trading and liquidity have already gone. And when someone says "we flagged this a month
+ago", nobody can check.
+
+## The headline result
+
+On live data, Tailwatch flagged **Lending as the weakest of 11 segments**, then showed part of that
+signal easing two days later. Both readings are fingerprinted on Solana devnet.
+
+| | 4 Dec 2026, 20:37 UTC | 6 Dec 2026, 19:57 UTC |
+|---|---|---|
+| Lending score (0 to 100, higher is healthier) | **23, Stressed** (lowest of 11) | **33, Stressed** (still lowest) |
+| Share of Lending's DEX liquidity in one token (Kamino) | 86% | 85% |
+| Effective number of projects holding that liquidity | 1.3 | 1.4 |
+| Last-7-day volume of its largest tokens (5 with 30-day data), vs days 8 to 30 | 0.50× ("Trading volume is fading") | 0.85× (that flag cleared) |
+| Whole Solana universe | 48, Weakening, 2,830 tokens | 50, Watch, 2,822 tokens |
+| On Solana | [tx 5Fezy…3nJp](https://explorer.solana.com/tx/5FezyVKmwKPJQ17cgzQtPgve3ZciZGsLhu3YPEKjouwemNUMNFUmT5ZufkTA98JYVzHsgA7VGsiRyCffRpKw3nJp?cluster=devnet) | [tx 5y5x…T9Hk](https://explorer.solana.com/tx/5y5x4gpj9KwgYu9EA5UHZ12EymGrqdwo7JjVhUCXjeRu9E33kdim3UhaVmbaqsPnrSPHoop2ZCUMeSQA2eecT9Hk?cluster=devnet) |
+
+Both snapshots returned `MATCH` against the chain again on 7 Dec 2026 (`npm run verify`). The
+snapshot files themselves are not in the repo (see [Limitations](#limitations)); with a CoinGecko
+key, `npm start` and **Refresh** produce today's version of this table.
 
 Data by CoinGecko API.
 
 > Market signals from CoinGecko API are indicators, not proof of on-chain activity or project health.
 
-## Check it yourself (under a minute)
+## What it does
 
-1. **Read the record on Solana.** Open
-   [snapshot 20261204T203754Z on Solana Explorer](https://explorer.solana.com/tx/5FezyVKmwKPJQ17cgzQtPgve3ZciZGsLhu3YPEKjouwemNUMNFUmT5ZufkTA98JYVzHsgA7VGsiRyCffRpKw3nJp?cluster=devnet).
-   The memo reads `chr:v1:<snapshotId>:<sha256>`: the snapshot's fingerprint and its time, signed by
-   `2cn6CH8vypaumohtGr1HzaWS3yXX97uHPx5Lzi4SAWj9`.
-2. **Run the tests.** `npm test` runs 87 tests offline in a few seconds, including the full
-   collect, score, attest and verify pipeline against a mock CoinGecko and a fake chain.
-3. **See tampering caught.** In the app, **Verify** recomputes the hash from the stored file and
-   compares it with the memo: `MATCH` if untouched, `MISMATCH` if one number changed.
-
-**Links:** Demo video: *coming soon* ·
-Repository: <https://github.com/EmekaManuel/chain-health-radar> · Live URL: *none, run it locally* ·
-Network: **Solana devnet** · Hackathon: The Long Tail (CoinGecko API × Superteam), Analytics track
-
-## Run it (no key, no wallet)
-
-Needs Node 20 or later.
-
-```sh
-git clone https://github.com/EmekaManuel/chain-health-radar && cd chain-health-radar
-npm i && npm run demo      # open http://127.0.0.1:8787
-```
-
-This runs on a **seeded synthetic dataset** with 30 days of history. Every screen carries a yellow
-**SAMPLE DATA, not real market data** bar. Try, in this order:
-
-1. **Radar:** read the headline, then the heatmap. DePIN is the weakest segment.
-2. Click **DePIN**. Open the **Flags** tab and expand "Could mean" and "Check on-chain".
-3. Open **Watchlist** (press `/` to jump anywhere). DePIN has deteriorated since it was flagged,
-   Gaming has recovered, Lending is unchanged.
-4. **Export** a brief from the Radar page.
-
-### What needs keys or funds
-
-| To do this | You need | How |
-|---|---|---|
-| Live market data | A CoinGecko API key (a Demo key works with `CG_PLAN=demo`, but is slow) | `cp .env.example .env`, set `CG_API_KEY`, `npm start`, press **Refresh** |
-| Attest a snapshot on devnet | A little devnet SOL | Press **Attest now**; it fails and shows the wallet address. Fund it at <https://faucet.solana.com> (the public RPC faucet is closed as of 6 Dec 2026), then `npm run attest` and `npm run verify` |
-| Attest on mainnet | Your own funded keypair | `SOLANA_CLUSTER=mainnet-beta`, `SOLANA_KEYPAIR=<path>`. Untested |
-
-## How it works
-
-1. **Scan.** A refresh pulls the Solana universe and 11 segments from the CoinGecko API, adds
-   on-chain liquidity and trades, and drops stablecoins, wrapped tokens and mostly off-Solana assets.
-2. **Score and flag.** Each segment gets four indicators (0 to 100, higher is healthier) from 12
-   components. A flag fires when a component's stress is 0.6 or more, and carries its evidence, the
-   benchmark, other possible explanations and what to check on-chain.
-3. **Investigate.** Open a segment for its shape against the benchmark, score history, liquidity
-   concentration, every component and every token. Mark it as investigating, with a note.
-4. **Watch.** Marking saves today's score as a baseline. Later snapshots show Improving, No change or
-   Deteriorating (a move of 5 points or more).
-5. **Attest.** The snapshot is hashed and the hash goes on Solana in an SPL Memo transaction.
-6. **Verify and share.** Verify recomputes the hash and compares it with the memo. Export a printable
-   or Markdown brief, a CSV, or a short post.
+| Who | What they can do |
+|---|---|
+| Grant program manager | See 11 segments ranked weakest first, each with a confidence level, and open the evidence behind every flag |
+| Ecosystem or BD lead | Mark a segment as investigating; later snapshots say whether it is Improving, No change or Deteriorating since then |
+| Researcher or DAO member | Export a brief (printable or Markdown), a CSV, or a post under 280 characters with the caveat and source built in |
+| Anyone else | Check on Solana that a past snapshot has not been edited since it was recorded |
 
 ![The heatmap: 11 segments weakest first, scored on four indicators with a confidence level and a 30-day trend](docs/readme/heatmap.png)
 
@@ -86,179 +73,285 @@ This runs on a **seeded synthetic dataset** with 30 days of history. Every scree
 
 ![Watchlist in demo mode on sample data: each flagged segment from its baseline to now, and which indicator moved](docs/readme/watch.png)
 
-*The watchlist is shown in demo mode on sample data, not real market data. Live history was two days
-old when this was written, so the live watchlist is still empty.*
+*The watchlist image is demo mode on sample data, not real market data. Live history covers two
+days, so the live watchlist has no verdicts yet.*
 
-## CoinGecko API
+## Check it yourself
 
-Every number comes from these calls, made by the server (`src/coingecko.js`, `src/collect.js`).
-Without them there is no product: demo mode exists only to show the interface.
+About five minutes. **No API key, no wallet, no funds.**
+
+1. **See a finished record on Solana.** Open
+   [snapshot 20261204T203754Z on Solana Explorer](https://explorer.solana.com/tx/5FezyVKmwKPJQ17cgzQtPgve3ZciZGsLhu3YPEKjouwemNUMNFUmT5ZufkTA98JYVzHsgA7VGsiRyCffRpKw3nJp?cluster=devnet).
+   The memo is `chr:v1:20261204T203754Z:08e9eafa…c1bd3`: the snapshot id and its SHA-256 hash,
+   signed by `2cn6CH8vypaumohtGr1HzaWS3yXX97uHPx5Lzi4SAWj9`.
+
+2. **Don't trust our site or Explorer.** Ask a Solana RPC node directly:
+
+   ```sh
+   curl -s https://api.devnet.solana.com -H 'content-type: application/json' -d '{"jsonrpc":"2.0","id":1,"method":"getTransaction","params":["5FezyVKmwKPJQ17cgzQtPgve3ZciZGsLhu3YPEKjouwemNUMNFUmT5ZufkTA98JYVzHsgA7VGsiRyCffRpKw3nJp",{"encoding":"jsonParsed","maxSupportedTransactionVersion":0}]}' \
+     | grep -o 'chr:v1:[0-9TZ]*:[0-9a-f]*' | head -1
+   ```
+
+   You should see
+   `chr:v1:20261204T203754Z:08e9eafac13448eed04bbede2345d4f70a9b76b4561f09e8f2646890816c1bd3`.
+
+3. **Watch it refuse.** Change one number in a snapshot and verification fails; writes from another
+   site or to a read-only instance are refused.
+
+   ```sh
+   git clone https://github.com/EmekaManuel/chain-health-radar && cd chain-health-radar && npm i
+   node --test test/e2e.test.js test/server.test.js
+   ```
+
+   You should see `ℹ pass 13` and `ℹ fail 0`, including
+   `editing the stored file turns verification into MISMATCH`,
+   `writes from another origin, without JSON, or with bad input are refused` (HTTP 403,
+   `Cross-origin requests are not allowed`) and
+   `a read-only instance serves data and refuses every write` (HTTP 403,
+   `This instance is read-only`). The same tamper on real data, in the interface:
+
+   ![Verify on live data: the untouched snapshot matches the memo on Solana; with one number changed in a local copy, Verify returns MISMATCH](docs/readme/verify.png)
+
+4. **Run everything offline.**
+
+   ```sh
+   npm test          # You should see "ℹ tests 87", "ℹ pass 87", "ℹ fail 0" (about 4 s)
+   npm run demo      # You should see "Tailwatch (SAMPLE DATA) → http://127.0.0.1:8787"
+   ```
+
+   The tests use a local mock CoinGecko and a fake chain. Demo mode runs on seeded sample data and
+   says so on every screen.
+
+## How it works
+
+```
+CoinGecko API (REST + on-chain DEX data)
+  │  src/coingecko.js: throttle, retry, disk cache, key server-side
+  ▼
+src/collect.js ─► src/score.js ─► src/snapshot.js ─► data/snapshots/
+                                  │
+                                  ├─► src/attest.js ─► Solana devnet (SPL Memo)
+                                  ▼
+            src/server.js (JSON API) ─► public/ (browser UI, no build)
+```
+
+1. **Scan** (`src/collect.js`). Pull the Solana universe and 11 segments from CoinGecko, add each
+   token's on-chain liquidity and trades by its Solana mint address, and drop stablecoins, wrapped
+   tokens and tokens that mostly live on other chains.
+2. **Score and flag** (`src/score.js`). Each segment gets four indicators (value, activity,
+   concentration, depth), 0 to 100, from 12 components, compared with the whole Solana universe as
+   a benchmark. A flag fires when a component's stress reaches 0.6, and carries its evidence, other
+   possible explanations, what to check on-chain, and a confidence level.
+3. **Explain** (`src/insights.js`, `src/brief.js`). Write what the snapshot says in plain sentences,
+   and the brief, CSV and post.
+4. **Watch** (`src/snapshot.js`). Marking a segment saves its score as a baseline; later snapshots
+   report a verdict (a move of 5 points or more).
+5. **Attest** (`src/attest.js`). Hash the snapshot (SHA-256 of canonical JSON) and write
+   `chr:v1:<snapshotId>:<sha256>` to Solana with **SPL Memo** (a standard Solana program that
+   records a short text in a transaction). There is no custom on-chain program.
+6. **Verify**. Recompute the hash from the stored file, fetch the transaction, compare hash and
+   signer: `MATCH`, `MISMATCH`, `UNATTESTED` or `ERROR`. This proves the file is unchanged since the
+   transaction. It does not prove the market data was right.
+
+Two terms used above: **HHI** (Herfindahl-Hirschman index, the sum of squared liquidity shares) and
+**effective number of projects** (1 ÷ HHI: how many equal-sized projects would give the same
+concentration).
+
+### CoinGecko API calls
 
 | Product step | Endpoint | What breaks without it |
 |---|---|---|
-| Resolve segments such as "DePIN" to categories | `/coins/categories/list` | Segments cannot be built; they are skipped and listed as unresolved |
-| Universe and segment members: market cap, volume, 24h / 7d / 30d change | `/coins/markets?category=…` | No universe, no value indicator |
-| Find each token's Solana mint address | `/coins/list?include_platform=true` | No on-chain data; confidence drops and on-chain components are dropped |
-| On-chain liquidity, volume, supply, top-pool trades | `/onchain/networks/solana/tokens/multi/{addresses}?include=top_pools` | No concentration or depth indicators, no "dormant" or "thin" flags |
-| 30-day volume trend for the 8 largest tokens per segment | `/coins/{id}/market_chart?days=31&interval=daily` | The volume-trend component is dropped |
+| Resolve segments to categories | `/coins/categories/list` | Segments cannot be built |
+| Universe and members: market cap, volume, 24h / 7d / 30d change | `/coins/markets?category=…` | No universe, no value indicator |
+| Each token's Solana mint | `/coins/list?include_platform=true` | No on-chain data |
+| On-chain liquidity, volume, top-pool trades | `/onchain/networks/solana/tokens/multi/{addresses}?include=top_pools` | No concentration or depth, no dormant or thin flags |
+| 30-day volume for the 8 largest tokens per segment | `/coins/{id}/market_chart?days=31&interval=daily` | No volume trend |
 
-Pro plan: `https://pro-api.coingecko.com/api/v3`, header `x-cg-pro-api-key`. Demo plan:
-`api.coingecko.com`, `x-cg-demo-api-key`, throttled to 25 calls a minute. Responses are cached on
-disk (10 minutes to 24 hours by endpoint). On a paid plan the first refresh took about 70 seconds and
-180 calls (4 Dec 2026). The attribution **Data by CoinGecko API** appears on every screen that shows
-real data, and never on sample data.
+Pro plan: `pro-api.coingecko.com`, header `x-cg-pro-api-key`. Demo plan: `api.coingecko.com`,
+`x-cg-demo-api-key`, throttled to 25 calls a minute. Responses are cached on disk for 10 minutes to
+24 hours by endpoint.
 
-## Solana
+### Where keys live
 
-Solana is how a snapshot becomes checkable by someone who does not trust the person showing it.
-
-| Product step | What the code calls | What breaks without it |
-|---|---|---|
-| Attest | `@solana/web3.js` v1 builds a transaction with one **SPL Memo** instruction (`MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr`), memo `chr:v1:<snapshotId>:<sha256>`, signed by the attester wallet (`src/attest.js`) | No tamper-evident record. Scoring, flags and briefs still work, and a failed attestation never fails a refresh |
-| Verify | `getTransaction` for the signature, then compare memo hash, signer and recomputed hash | "Check what was flagged and when" is no longer possible |
-| Fund (devnet) | Airdrop request, falling back to <https://faucet.solana.com> | Attestation waits until the wallet has SOL |
-
-Remove Solana and the radar still runs; what disappears is the proof that a record was not edited.
-That makes Solana the trust layer, not the data source. (The memo prefix `chr:` comes from an
-earlier working name and is kept so existing attestations still verify.)
-
-Verify returns `MATCH`, `MISMATCH`, `UNATTESTED` or `ERROR`. It shows that the stored file is
-unchanged since the transaction and who signed it. It does not show that the market data was right.
-
-![Verify on live data: the untouched snapshot matches the memo on Solana; with one number changed in a local copy, every hash chunk changes and Verify returns MISMATCH](docs/readme/verify.png)
-
-## Architecture and where keys live
-
-```
-CoinGecko API ──► src/coingecko.js (throttle, retry, cache) ──► src/collect.js ──► src/score.js
-                                                                                        │
-public/ (plain JS, no build) ◄── src/server.js (node:http, JSON API) ◄── src/snapshot.js (data/)
-                                                  │
-                                                  └─► src/attest.js ──► Solana devnet, SPL Memo
-```
-
-- **Network:** Solana **devnet** by default. Mainnet needs `SOLANA_CLUSTER=mainnet-beta` and your own
-  funded keypair. Mainnet has not been tested.
-- **Programs:** only the SPL Memo program. There is no custom on-chain program.
-- **Attester wallet used for the example:** `2cn6CH8vypaumohtGr1HzaWS3yXX97uHPx5Lzi4SAWj9` (devnet).
-- **Keys:** the CoinGecko key is read from `.env` by the server only. It is never sent to the
-  browser, logged or written under `data/`; API responses are redacted before parsing. The devnet
-  keypair is generated in `data/devnet-keypair.json`, which is git-ignored.
-- **Checks:** tests run the app against a mock server that echoes the key and search every response,
-  log line and file under `data/` for it. `npm run check-secrets` scans tracked files and git history,
-  runs in CI and as a pre-commit hook (`git config core.hooksPath .githooks`).
+- The CoinGecko key is read from `.env` by the server only. It is never sent to the browser, logged
+  or written under `data/`. Test: `a server that echoes the key cannot get it into responses, logs or data/`.
+- The devnet keypair is generated in `data/devnet-keypair.json`, which is git-ignored.
+- `npm run check-secrets` scans tracked files and git history. It runs in
+  [CI](.github/workflows/ci.yml) and as a pre-commit hook (`git config core.hooksPath .githooks`).
 - The app has no user accounts. Keep `HOST=127.0.0.1`, or set `READ_ONLY=1` before exposing it.
 
-## Things worth knowing about the data
+### Reading the numbers
 
-- **Real data, devnet proof.** The market data is real Solana mainnet data from CoinGecko. The
-  attestation of it is written to **devnet**, so the transaction is a free test record, not a
-  mainnet one.
-- **Demo mode is synthetic.** Tokens, numbers and history are generated. It is labelled on every
-  screen, is never attributed to CoinGecko, and has no CoinGecko links.
+- **Real data, devnet proof.** Market data is real Solana mainnet data from CoinGecko; its
+  fingerprint goes to devnet.
 - **Price change stands in for market-cap change.** Supply changes and unlocks can distort it.
-- **Most of the long tail is quiet.** On 6 Dec 2026, 71% of 2,822 tokens had almost no on-chain
-  trading in 24 hours, and 70% were down more than 20% over 30 days. The dormant, thin and
-  breadth components sit near full stress in most segments, so segments differ mainly on the others.
+- **Most of the long tail is quiet.** On 6 Dec 2026, 71% of 2,667 tokens with on-chain data were
+  dormant (no top-pool trade in 24 hours, or under $1,000 volume), and 70% of 2,751 tokens with
+  30-day data were down more than 20%. These components sit near full stress in most segments, so
+  segments differ mainly on the others.
 - **Cleaning rules change scores.** Stablecoins, wrapped tokens and tokens with under 5% of their
   value on Solana (at $5M market cap or more) are excluded. One token's 30-day gain counts for at
-  most +200% in weighted averages. Details: [DECISIONS.md](DECISIONS.md) and the Methodology page.
-- **Thresholds are judgement-based starting points,** not calibrated against known failures.
+  most +200% in weighted averages. Details in [DECISIONS.md](DECISIONS.md).
 
-## Setup
+## Track mapping
 
-Backend and interface are one Node process. There is nothing to build and no contracts to deploy.
+Analytics track. Requirements are quoted from the hackathon listing.
+
+| Requirement (listing's words) | Evidence | Code |
+|---|---|---|
+| "Coingecko API data must be a core part of the product." | 5 endpoint families joined per refresh: 181 calls on 6 Dec. Without them there is no product; demo mode only shows the interface | `src/coingecko.js`, `src/collect.js` |
+| "The project must use Solana: Solana onchain data, or … uses a Solana program." | Solana DEX data keyed by mint; snapshots written with the SPL Memo program, [4 devnet transactions](#proof) | `src/collect.js`, `src/attest.js` |
+| "Never commit API keys. Leaked keys or fabricated results take an entry out of the running." | `check-secrets` in CI and pre-commit. Refused: `check-secrets fails when a key-like string or a secret file is tracked`. Sample data never carries CoinGecko attribution: `demo mode needs no key and never presents itself as CoinGecko data` | `scripts/check-secrets.sh`, `test/secrets.test.js`, `test/demo.test.js` |
+| "Projects must be built during the hackathon." | First commit 4 Dec 2026 ([f79ad2c](https://github.com/EmekaManuel/chain-health-radar/commit/f79ad2c)); no earlier code | git history |
+| "Execution: … a judge can run it from the README." | `npm i && npm run demo`, no key; CI green on every push | [Run it](#run-it) |
+| "Show what the numbers mean, not just the numbers." | A plain-language reading of each snapshot; each flag lists other explanations and on-chain checks. Test: `the reading covers standing and the weakest segment, and appears in the brief` | `src/insights.js`, `src/score.js` |
+| "Is the insight … accurate, and would people share it?" | Confidence on every score; missing data dropped, never counted as zero (`missing components are dropped, weights renormalised and coverage reported`). Shareable post: `the post always carries its caveat and source, within 280 characters` | `src/score.js`, `src/brief.js` |
+| "Usefulness: a real problem for a specific user." | Ranked where-to-look list, and the watchlist answers "did it get better since we stepped in?" | `src/snapshot.js`, `public/watch.js` |
+
+Correctly refused, from the test suite: `editing the stored file turns verification into MISMATCH`,
+`a read-only instance serves data and refuses every write`,
+`a rejected key produces an error that does not repeat it`,
+`no sample flag, alert or brief uses accusatory language`.
+
+## Proof
+
+Every live snapshot so far, each re-verified `MATCH` against devnet on 7 Dec 2026 with
+`npm run verify -- <snapshotId>` (about 1 s each).
+
+| Snapshot | Universe score | Lending | Attested (block time, UTC) | Check it |
+|---|---|---|---|---|
+| 20261204T174133Z | 50 | 29 | 4 Dec, 20:47:08 | [tx](https://explorer.solana.com/tx/44Nq4zN7H5FL6vVE7sC9EVYj2KkinfgNuZgsKJKzQ9JWda5wGNAxgWBbyMBcf1srCaYeehMgDNeC8oTU6jrErKws?cluster=devnet) |
+| 20261204T174832Z | 49 | 23 | 4 Dec, 20:47:05 | [tx](https://explorer.solana.com/tx/34KJYkDAEoNMVM79VWLPkT4gjj3ChXrRLNMXdbdr1WnJ1smX7ZGojRJ1JpoR8VEGLSoKiJ62qvv5VFMbHNNiyPQJ?cluster=devnet) |
+| 20261204T203754Z | 48, Weakening | 23, Stressed | 4 Dec, 20:47:02 | [tx](https://explorer.solana.com/tx/5FezyVKmwKPJQ17cgzQtPgve3ZciZGsLhu3YPEKjouwemNUMNFUmT5ZufkTA98JYVzHsgA7VGsiRyCffRpKw3nJp?cluster=devnet) |
+| 20261206T195723Z | 50, Watch | 33, Stressed | 6 Dec, 19:57:25 | [tx](https://explorer.solana.com/tx/5y5x4gpj9KwgYu9EA5UHZ12EymGrqdwo7JjVhUCXjeRu9E33kdim3UhaVmbaqsPnrSPHoop2ZCUMeSQA2eecT9Hk?cluster=devnet) |
+
+The three 4 Dec snapshots were attested together once the devnet wallet was funded, which is why
+their block times are seconds apart and later than the snapshot times.
+
+| Other run | Result | Where |
+|---|---|---|
+| Full refresh, cold cache | 181 CoinGecko calls, 50 s, 0 retries (6 Dec) | `stats` in the snapshot |
+| Refresh, warm cache | 105 calls and 74 cache hits, 30 s (4 Dec) | `stats` in the snapshot |
+| Tamper test on real data | One score changed in a local copy: `MISMATCH`; original file: `MATCH` | [verify image](docs/readme/verify.png) |
+| Test suite | 87 of 87 pass, about 4 s (7 Dec) | `npm test` |
+
+## Run it
+
+Needs **Node 20 or later**. No key, no wallet:
 
 ```sh
-npm i
-cp .env.example .env     # add CG_API_KEY for live data
-npm start                # live data, http://127.0.0.1:8787
-npm run demo             # synthetic data, no key needed
+git clone https://github.com/EmekaManuel/chain-health-radar && cd chain-health-radar
+npm i            # two runtime dependencies: @solana/web3.js, bs58
+npm run demo     # sample data; open http://127.0.0.1:8787
 ```
 
-| Variable | Required? | What it does |
+| Do this | See this |
+|---|---|
+| Open the Radar | A yellow **SAMPLE DATA, not real market data** bar; DePIN is the weakest segment |
+| Click **DePIN**, then the **Flags** tab, open "Could mean" and "Check on-chain" | Evidence, other explanations, what to check on-chain, confidence |
+| Open **Watchlist** (press `/` to jump anywhere) | DePIN deteriorated, Lending no change, Gaming recovered |
+| Press **Export** on the Radar | A segment brief with the caveats built in |
+
+### Steps that need a key or funds
+
+These use `.env` (copy it from [.env.example](.env.example); never commit it).
+
+| To do this | You need | Commands |
 |---|---|---|
-| `CG_API_KEY` | For live data | CoinGecko API key, server side only (`COINGECKO_API_KEY` also accepted) |
-| `CG_PLAN` | No, default `pro` | `pro` (Analyst and above) or `demo` |
-| `SOLANA_CLUSTER` | No, default `devnet` | `devnet` or `mainnet-beta` |
-| `SOLANA_RPC_URL` | No | Custom RPC endpoint |
-| `SOLANA_KEYPAIR` | Mainnet only | Path to a funded keypair file |
-| `SOLANA_SECRET_KEY` | No | Base58 secret key, instead of a keypair file |
-| `SOLANA_ATTEST` | No, default on | `0` turns attestation off |
-| `REFRESH_MINUTES` | No, default `0` | Refresh on a schedule, in minutes |
-| `PORT`, `HOST` | No, `8787`, `127.0.0.1` | Where the server listens |
-| `READ_ONLY` | No | `1` refuses refresh, attest and watchlist changes |
+| Live market data | A CoinGecko API key (a Demo key works with `CG_PLAN=demo`, but is slow) | Set `CG_API_KEY`, then `npm start` and press **Refresh**, or `npm run refresh` |
+| Attest on devnet | A little devnet SOL | Press **Attest now**: it fails and shows the wallet address. Fund it at <https://faucet.solana.com> (the RPC faucet was closed on 6 Dec 2026), then `npm run attest` and `npm run verify` |
+| Attest on mainnet | Your own funded keypair | `SOLANA_CLUSTER=mainnet-beta`, `SOLANA_KEYPAIR=<path>`. Never tested |
+
+| Variable | Default | What it does |
+|---|---|---|
+| `CG_API_KEY` | none | CoinGecko key, server side only (`COINGECKO_API_KEY` also accepted) |
+| `CG_PLAN` | `pro` | `pro` (Analyst and above) or `demo` |
+| `SOLANA_CLUSTER` | `devnet` | `devnet` or `mainnet-beta` |
+| `SOLANA_RPC_URL` | public RPC | Custom RPC endpoint |
+| `SOLANA_KEYPAIR`, `SOLANA_SECRET_KEY` | generated on devnet | Keypair file path, or base58 secret key |
+| `SOLANA_ATTEST` | on | `0` turns attestation off |
+| `REFRESH_MINUTES` | `0` | Refresh on a schedule |
+| `PORT`, `HOST` | `8787`, `127.0.0.1` | Where the server listens |
+| `READ_ONLY` | off | `1` refuses refresh, attest and watchlist changes |
 
 Command line: `npm run refresh`, `npm run attest`, `npm run verify [-- <snapshotId>]`,
 `npm run brief -- <segment>`.
 
-## Tests
+## Status: what is real and what is not yet
 
-```sh
-npm test
-```
-
-**87 tests, 87 passing** on 6 Dec 2026 (about 10 seconds). They cover each metric and component,
-including missing data; collection against recorded API responses; the whole pipeline (collect,
-score, snapshot, attest, verify) against a local mock CoinGecko; the API-key leak checks; the server;
-and demo mode. **Solana is replaced by a test double in these tests.** The real chain was exercised
-by hand, not by the test suite: three snapshots were verified `MATCH` against devnet (two with `npm run verify` on 4 Dec, one in the interface on 6 Dec).
-The browser interface has no automated tests. I checked it by hand in Chromium, and with an
-accessibility checker on an earlier build of the interface.
-
-## Limitations, and what you are trusting
-
-- **Verify cannot be repeated by a stranger on my snapshots.** The snapshot files are in `data/`,
-  which is not committed (1.6 MB each, and derived from CoinGecko data). A judge can read the memo on
-  Explorer, but to see `MATCH` they must run their own refresh or demo and attest it.
-- **A fresh clone cannot attest without devnet SOL,** and the public RPC faucet is closed. The web
-  faucet may ask you to sign in. I have not tested that path.
-- **No hosted instance.** There is no live URL; the app runs locally.
-- **Live history is short.** Trends, the week-on-week change and the live watchlist need snapshots
-  from about 7 days ago. At the time of writing there are four, over two days.
-- **Browsers:** only Chromium was tested. Layouts for phones were checked in an emulator, not on a
-  device, and I have not re-checked them since the latest interface redesign.
-- **Mainnet attestation is untested.**
-- **Coverage depends on CoinGecko's categories,** which are curated and incomplete. The volume trend
-  covers only the 8 largest tokens per segment. Trade counts come from each token's top pool only.
-  DEX reserves exclude centralised exchanges.
-- **Market indicators cannot see** users, revenue, developer activity or treasury health.
-
-What you are trusting:
-
-- **CoinGecko's data and categories.** Tailwatch does not check prices or pool reserves itself.
-- **My thresholds.** They are judgement-based starting points, not calibrated against known failures,
-  and they saturate for most segments on live long-tail data.
-- **The attester wallet.** Verify proves a file is unchanged since it was written and who signed it.
-  It does not prove the market data was right, and the attestations are on devnet, not mainnet.
-
-## What's next
-
-1. Recalibrate the saturated thresholds against a few weeks of long-tail history.
-2. A scheduled hosted instance with mainnet attestations.
-3. A Solana Action (Blink) so anyone can verify a snapshot from a post.
-4. An alert agent that posts new flags, with their caveats, to a team channel.
-
-## Repository layout
-
-| Path | Contents |
+| Part | State |
 |---|---|
-| `src/` | CoinGecko client, collector, scoring, snapshot store, attestation, server, CLI, briefs, demo data |
-| `public/` | Interface: plain HTML, CSS and ES modules with hand-written SVG charts; no build step |
+| CoinGecko collection, scoring, flags, briefs | **Live data**, run 4 times by hand (4 and 6 Dec 2026) |
+| Attestation and verify | **Live on Solana devnet**, 4 transactions, all `MATCH` |
+| Watchlist verdicts | Built and tested; **shown on sample data**, because live history is 2 days |
+| Demo mode | **Simulated** (seeded sample data), labelled on every screen |
+| Mainnet attestation | Built, **never run** |
+| Scheduled refresh (`REFRESH_MINUTES`) | Built, not run for long |
+| Hosted instance, alert agent, Solana Action | **Not built** |
+
+## Limitations
+
+- **A stranger cannot re-run `MATCH` on our snapshots.** The snapshot files (1.6 MB each, derived
+  from CoinGecko data) are not committed. You can read each memo on-chain, but to see `MATCH`
+  yourself you must make and attest your own snapshot.
+- **The attester wallet is ours.** Verify proves a file is unchanged since the transaction and who
+  signed it, not that the market data was right. The proof is on devnet, not mainnet.
+- **We trust CoinGecko's data and categories.** Categories are curated and incomplete. DEX reserves
+  exclude centralised exchanges. The volume trend covers only the 8 largest tokens per segment;
+  trade counts come from each token's top pool only.
+- **Thresholds are judgement-based,** not calibrated against known failures, and the dormant, thin
+  and breadth measures saturate for most segments on live data.
+- **Live history is short:** four snapshots over two days. Trends and the live watchlist need about
+  seven days.
+- **A fresh clone cannot attest without devnet SOL.** The web faucet may ask you to sign in; we have
+  not tested that path.
+- **Market indicators cannot see** users, revenue, developer activity or treasury health.
+- **Testing gaps:** Solana is a test double in the suite (the real chain was checked by hand). The
+  browser interface has no automated tests. Only Chromium was tested; phone layouts only in an
+  emulator.
+
+## Costs, traction, next
+
+- **Costs:** a full refresh is about 180 CoinGecko calls (181 on 6 Dec, inside the Analyst plan's
+  500 calls a minute). Each attestation costs a 5,000-lamport (0.000005 SOL) fee, paid by the
+  attester wallet; on devnet that SOL is free.
+- **Who pays us:** nobody yet. There is no revenue model built.
+- **Traction:** TODO(outside users or feedback, with who and when).
+- **Next:**
+  1. Recalibrate the saturated thresholds against a few weeks of long-tail history.
+  2. A scheduled hosted instance with mainnet attestations.
+  3. A Solana Action (Blink) so anyone can verify a snapshot from a post.
+  4. An alert agent that posts new flags, with their caveats, to a team channel.
+
+## Layout
+
+| Path | What it is |
+|---|---|
+| `src/` | CoinGecko client, collector, scoring, insights, snapshot store, attestation, server, CLI, briefs, demo data |
+| `public/` | Interface: plain HTML, CSS and ES modules, hand-written SVG charts, no build step |
 | `config/segments.json` | Universe and segment definitions |
 | `test/` | `node:test` suites, mock CoinGecko, fake chain, recorded fixtures |
-| `scripts/check-secrets.sh` | Secret scan used by CI and the pre-commit hook |
-| `docs/` | README images in `docs/readme/`, brand assets in `docs/brand/`, one-page PDF summary |
+| `scripts/check-secrets.sh` | Secret scan for CI and the pre-commit hook |
+| `demo-video/` | The demo video project (screen recordings of the real app, scenes, narration, mix) |
+| `docs/` | README images, brand assets, one-page PDF |
 | `data/` | Snapshots, watchlist, cache, devnet keypair (git-ignored) |
-| `DECISIONS.md`, `SUBMISSION.md`, `DEMO_SCRIPT.md`, `PROGRESS.md` | Choices made, submission text, demo script, status |
 
-Runtime dependencies: `@solana/web3.js@1` and `bs58`. Fonts: Geist, self-hosted under the SIL Open
-Font License.
+## Disclosure
 
-## Built during the hackathon
+- **Built during the hackathon.** The first commit is 4 Dec 2026
+  ([f79ad2c](https://github.com/EmekaManuel/chain-health-radar/commit/f79ad2c)). No earlier code is
+  reused.
+- **AI use.** Written with help from an AI coding assistant, reviewed and tested by me. The demo
+  video's narration, music and sound effects are AI-generated (ElevenLabs); its screen footage is
+  recorded from the real app.
+- **Libraries.** Runtime: `@solana/web3.js` v1 and `bs58`. Fonts: Geist, self-hosted under the SIL
+  Open Font License. Demo video: Remotion and Playwright.
+- **Data.** Market data from the CoinGecko API, under its terms. The memo prefix `chr:` comes from
+  an earlier working name and is kept so existing attestations still verify.
 
-Written for The Long Tail hackathon (CoinGecko API × Superteam). The first commit is dated
-4 December 2026.
+## License
+
+MIT, see [LICENSE](LICENSE).
 
 ---
 

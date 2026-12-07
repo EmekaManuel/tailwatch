@@ -50,7 +50,7 @@ npm run verify
 
 - [ ] Re-read the Superteam Earn listing for tracks, rules and required fields.
 - [ ] Claim Analyst access by **12 Dec 2026, 23:59 UTC** if you have not.
-- [ ] **Make the GitHub repository public** (it is private now), after `npm run check-secrets` passes.
+- [x] **Make the GitHub repository public** (done 7 Dec 2026, after `npm run check-secrets` passed).
 - [ ] Add the video link to `SUBMISSION.md` and the thread.
 - [ ] Update the figures if you quote a newer snapshot.
 - [ ] Submit before **15 Dec 2026, 23:59 UTC**.
